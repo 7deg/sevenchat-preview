@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<script>/*phone-redirect*/if((matchMedia('(max-width:720px)').matches||screen.width<=720)&&!/[?&]full=1/.test(location.search)){location.replace('seven-m.html'+location.hash)}</script>
 <title>SevenDegrees · Introducing SevenChat</title>
 <meta name="description" content="Introducing SevenChat, from SevenDegrees. Message, call and run groups without giving anyone your phone number. Every person verified. End-to-end encrypted. On iPhone and Android.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23045A7C'/%3E%3Ctext x='30' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' fill='%237BEAF4'%3E7%3C/text%3E%3Ccircle cx='47' cy='19' r='5' fill='none' stroke='%237BEAF4' stroke-width='3'/%3E%3C/svg%3E">
@@ -689,407 +688,288 @@ html[data-pal] .about-box h2 .t{background:linear-gradient(90deg,#045A7C 0%,#009
 @media(min-width:1001px) and (max-height:920px){.exhibits{zoom:.82}}
 @media(min-width:1001px) and (max-height:760px){.exhibits{zoom:.72}}
 </style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<canvas id="dots" aria-hidden="true"></canvas>
-<div class="rail l" aria-hidden="true"><div class="strip-w"><div class="strip">say.hello · say.namaste · say.namaskara · say.vanakkam · say.marhaba · say.hola · no number · no username · smile · clink · chat · say.hello · say.namaste · say.namaskara · say.vanakkam · say.marhaba · say.hola · no number · no username · smile · clink · chat</div></div></div>
-<div class="rail r" aria-hidden="true"><div class="idx"></div></div>
-<div class="pal" role="group" aria-label="Draft only: compare two colour directions"><b>draft · colour</b><button data-p="carib">Caribbean</button><button data-p="fusion">Fusion</button><button data-p="teal">Teal</button><button data-p="aqua2">Aqua</button></div>
-<script>
-/* DRAFT tool: remove the .pal bar before launch. */
-window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:function(k){return getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim()||k},
-  set:function(p){document.documentElement.setAttribute('data-pal',p);this.main='rgba('+this.css('rgb-main')+',';this.bright='rgba('+this.css('rgb-bright')+',';document.body.style.backgroundColor=this.css(this.key);
-    [].forEach.call(document.querySelectorAll('.pal button'),function(b){b.classList.toggle('on',b.getAttribute('data-p')===p)});try{localStorage.setItem('sev-pal',p)}catch(e){}}};
-(function(){var saved=null;try{saved=localStorage.getItem('sev-pal')}catch(e){} SEV.set({'#teal':'teal','#aqua':'aqua2','#caribbean':'carib','#fusion':'fusion'}[location.hash]||(document.querySelector('.pal [data-p="'+saved+'"]')?saved:'carib'));document.querySelector('.pal').addEventListener('click',function(e){var b=e.target.closest('button');if(b)SEV.set(b.getAttribute('data-p'))});})();
-</script>
 
+<style>
+/* ===== phone deck: one idea per card, each card snaps into place ===== */
+html,body{height:100%;overflow:hidden;background:#FBFBFA}
+body::before,body::after{display:none!important}
+.deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.card{min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:84px 24px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;background:#FBFBFA;border-top:1px solid var(--hair)}
+.card:first-child{border-top:0}
+.card.tint{background:#F0FBFD}
+.card.dk{background:radial-gradient(120% 70% at 90% 0%,rgba(35,213,224,.28),transparent 60%),linear-gradient(165deg,#0A6E8F,#045A7C 42%,#052B3D 88%);color:#fff;border-top:0}
+.card .kicker{font-size:12px}
+.card.dk .kicker{color:#7BEAF4}
+.card h1{font-size:clamp(44px,13.5vw,60px);line-height:1;letter-spacing:-.04em;margin:14px 0 0}
+.card h2{font-size:clamp(32px,9.6vw,42px);line-height:1.04;letter-spacing:-.035em;margin:12px 0 0}
+.card h2 .t,.card h1 em,.hl2{font-style:normal;background:linear-gradient(90deg,#045A7C 0%,#0091B5 45%,#19C3DA 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.card.dk h2 .t{background:none;color:#7BEAF4;-webkit-text-fill-color:#7BEAF4}
+.card h2 .t{background:none;color:var(--teal);-webkit-text-fill-color:var(--teal)}
+.card.dk h2 .t{color:#7BEAF4;-webkit-text-fill-color:#7BEAF4}
+.card.vis h2 .t{background:linear-gradient(90deg,#045A7C 0%,#0091B5 45%,#19C3DA 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.card .sub{font-size:17px;line-height:1.45;color:var(--ink-2,#56666D);margin:14px 0 0;max-width:30rem}
+.card.dk .sub{color:#D3E0E4}
+.hl2{font-size:24px;font-weight:500;letter-spacing:-.01em;margin:16px 0 0;display:inline-block}
+.card .btn{align-self:flex-start;margin-top:26px;padding:15px 24px;font-size:16px}
+.more{display:inline-block;margin-top:20px;font-size:16px;color:var(--teal-deep);font-weight:500;padding:8px 0}
+.card.dk .more{color:#7BEAF4}
+/* hero chat */
+.mc{margin-top:30px;background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px var(--hair),0 18px 40px -24px rgba(5,43,61,.35);padding:14px 14px 16px}
+.mc .hd{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--hair);font-size:15px}
+.mc .hd i{width:32px;height:32px;border-radius:50%;background:var(--teal-200);display:grid;place-items:center;font-style:normal;color:var(--teal-deep);font-size:14px}
+.mc .hd small{display:block;font-family:var(--mono);font-size:11px;color:var(--teal);margin-top:2px}
+.mc p{margin:10px 0 0;font-size:14.5px;line-height:1.3;padding:9px 13px;border-radius:16px;background:#F0FBFD;max-width:78%;width:fit-content}
+.mc p.me{margin-left:auto;background:var(--teal);color:#fff}
+/* problem */
+.bigno{font-size:clamp(76px,25vw,112px);line-height:.9;letter-spacing:-.05em;font-weight:500;margin:22px 0 0;color:var(--teal-deep)}
+.mbar{margin-top:14px}.mbar b{font-size:20px;font-weight:500;margin-right:8px}.mbar span{font-size:15px;color:var(--ink-2,#56666D)}
+.mbar u{display:block;height:6px;border-radius:6px;background:var(--teal-100);margin-top:7px;position:relative;text-decoration:none;overflow:hidden}
+.mbar u::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,#045A7C,#19C3DA);border-radius:6px}
+.fine2{font-size:12px;line-height:1.4;color:#6B7B82;margin:16px 0 0}
+/* rows */
+.rows{margin:20px 0 0;padding:0;list-style:none}
+.rows li{padding:14px 0;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.rows li:last-child{border-bottom:1px solid var(--hair)}
+.rows b{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.rows span{grid-column:1/-1;font-size:15px;line-height:1.35;color:var(--ink-2,#56666D)}
+.rows em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep);background:var(--teal-100);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.rows small{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.card.dk .rows li{border-color:rgba(255,255,255,.16)}.card.dk .rows span{color:#D3E0E4}
+.rows a,.rows i{grid-column:1/-1;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.02em;color:var(--teal);padding:5px 0 1px;text-decoration:underline;text-decoration-color:rgba(0,111,143,.35);text-underline-offset:3px}
+.rows i{text-decoration:none}
+.card.dk .rows a,.card.dk .rows i{color:#7BEAF4;text-decoration-color:rgba(123,234,244,.4)}
+.safe2 .rows b{font-size:17px;line-height:1.25}
+.natl{margin-top:16px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
+.natl b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--teal-deep)}
+.natl span{display:block;font-size:14.5px;line-height:1.35;color:var(--ink-2,#56666D);margin-top:2px}
+.natl a{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--teal);padding:7px 0 0;text-decoration:underline;text-underline-offset:3px}
+/* consent */
+.card.cons{text-align:center;align-items:center}
+.card.cons h2{font-size:clamp(46px,14.5vw,66px);line-height:.98}
+.card.cons h2 u{text-decoration:underline;text-decoration-color:#4FDDEB;text-decoration-thickness:.07em;text-underline-offset:.14em}
+/* film */
+.mfilm{margin:20px -8px 0;border-radius:20px;overflow:hidden;background:#052B3D;box-shadow:0 22px 44px -26px rgba(5,43,61,.5)}
+.mfilm video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.mfilm.sq{margin:18px auto 0;width:min(100%,46vh);border-radius:24px}.mfilm.sq video{aspect-ratio:1/1}
+.card.noise h2{font-size:clamp(30px,8.8vw,38px)}
+.card .hsub{font-size:19px;line-height:1.35;color:var(--ink);margin:16px 0 0;max-width:19em}
+.core2{font-size:21px;font-weight:500;letter-spacing:-.01em;margin:18px 0 0;color:var(--ink)}
+/* coming soon */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.mgrid .prod.soon{min-height:132px!important;padding:14px 6px!important;gap:12px;opacity:1!important;transform:none!important;border-radius:22px}
+.mgrid .prod.soon .ic{width:46px;height:46px;border-radius:15px}.mgrid .prod.soon .ic svg{width:23px;height:23px}
+.card.vis h2{font-size:clamp(26px,7.6vw,32px);line-height:1.1}
+.card.vis .sub{font-size:15.5px;margin-top:12px}
+.card.vis .mgrid{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.card.vis .mgrid .prod.soon{min-height:0!important;padding:10px 12px!important;gap:10px;border-radius:16px;flex-direction:row!important;justify-content:flex-start!important}
+.card.vis .mgrid .prod.soon .ic{width:34px;height:34px;border-radius:11px;flex:none}.card.vis .mgrid .prod.soon .ic svg{width:17px;height:17px}
+.card.vis .mgrid .hang{font-size:12px!important;gap:3px!important}.card.vis .mgrid .hang.long{font-size:7.6px!important;gap:1.6px!important}
+.card.vis .mgrid .tag{display:none}
+.sig{font-size:14.5px;color:var(--teal-deep);margin:18px 0 0}.sig b{font-weight:600}
+.core{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin:16px 0 0;color:var(--ink)}
+.core span{background:linear-gradient(90deg,#045A7C,#0091B5 45%,#19C3DA);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* get */
+.card.get{text-align:center;align-items:center}
+.card.get>svg{width:min(78%,300px);height:auto;fill:#7BEAF4}
+.card.get .sub{margin-left:auto;margin-right:auto}
+.card.get form{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:22px}
+.card.get input{font:inherit;font-size:16px;padding:15px 18px;border-radius:99px;border:0;background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.card.get input::placeholder{color:#B9CDD4}
+.card.get form .btn{align-self:stretch;margin:0;background:#fff;color:var(--teal-deep);justify-content:center}
+.card.get #ok{min-height:1.4em;font-size:14px;color:#7BEAF4;margin:10px 0 0}
+.mfoot{margin-top:26px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;font-size:14px}
+.mfoot a{color:#D3E0E4;padding:10px 0}
+.mfoot p{flex-basis:100%;margin:6px 0 0;font-size:12px;color:#9DB4BC}
+/* place marker */
+.pips{position:fixed;right:9px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:40;pointer-events:none}
+.pips i{width:4px;height:4px;border-radius:4px;background:var(--teal);opacity:.3;transition:height .25s ease,opacity .25s ease,background .25s ease}
+.pips i.on{height:18px;opacity:1}
+.pips.dk i{background:#7BEAF4}
+.count{position:fixed;left:24px;bottom:16px;z-index:40;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--teal);pointer-events:none}
+.count.dk{color:#7BEAF4}
+.nudge{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);animation:nud 1.8s ease-in-out infinite}
+@keyframes nud{50%{transform:translateY(5px);opacity:.5}}
+@media(prefers-reduced-motion:reduce){.nudge{animation:none}.deck{scroll-behavior:auto}}
+@media(max-height:690px){.card.vis h2{font-size:22px}.core{font-size:16px;margin-top:10px}.card.vis .v1{display:none}.card.vis .sub{font-size:14.5px;margin-top:9px}.card.vis .mgrid{margin-top:12px}.sig{margin-top:12px}.card{padding-top:72px;padding-bottom:38px}.mc p:nth-of-type(2){display:none}.card h1{font-size:44px}.card h2{font-size:30px}.rows li{padding:10px 0}.rows b{font-size:17px}.rows span{font-size:14px}.rows{margin-top:12px}.safe2 .rows b{font-size:15.5px}.safe2 .rows span{font-size:13.5px}.natl{margin-top:10px;padding:10px 14px}.natl b{font-size:22px}.rows a,.rows i{padding-top:3px}.bigno{font-size:56px!important;margin-top:8px!important}.card#why .more{display:none}.card#security .more{margin-top:6px}.card#security h2{font-size:27px}.fine2{margin-top:10px}.more{margin-top:10px}.mbar{margin-top:10px}.card .sub{font-size:16px}}
+
+.card>.ca,.card>.cb{display:contents}
+.wide-only{display:none}.nudge i{font-style:normal}.nudge .nd{display:none}
+.deck:focus{outline:none}
+@media(min-width:900px){
+  .card{padding:100px max(56px,calc((100vw - 1140px)/2)) 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,104px);align-items:center;align-content:center}
+  .card>.ca,.card>.cb{display:block;min-width:0}
+  .card.one{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .wide-only{display:block}.nudge .np{display:none}.nudge .nd{display:inline}
+  .card h1{font-size:clamp(46px,4.8vw,68px);margin-top:16px}
+  .card h2{font-size:clamp(30px,3vw,44px);line-height:1.08;margin-top:0}
+  .card .hsub{font-size:20px;max-width:22em}
+  .card .sub{font-size:17.5px;line-height:1.5}
+  .card .btn{margin-top:30px}
+  .mc{max-width:420px;margin:0 auto}.mc p{font-size:15.5px}
+  .bigno{font-size:clamp(64px,7vw,104px)!important;margin-top:22px!important}
+  .mbar{margin-top:0}.mbar b{font-size:24px}.mbar span{font-size:16px}
+  .natl{margin-top:22px;padding:20px 22px}.natl b{font-size:30px}
+  .card.noise h2{font-size:clamp(34px,3.6vw,52px)}
+  .mfilm.sq{width:min(100%,62vh);margin:0 auto}
+  .rows.w4,.rows.w3{display:grid;gap:16px;width:100%;margin-top:40px;text-align:left}
+  .rows.w4{grid-template-columns:repeat(4,minmax(0,1fr))}.rows.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rows.w4 li,.rows.w3 li{border:0!important;background:#fff;border-radius:22px;box-shadow:inset 0 0 0 1px var(--hair);padding:24px 22px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .rows.w4 li b{font-size:20px;order:1}.rows.w4 li em{order:0}.rows.w4 li span{order:2;font-size:15.5px}
+  .rows.w3 li b{font-size:19px!important;line-height:1.25}.rows.w3 li span{font-size:15.5px!important}.rows.w3 li a{padding:0}
+  .card#how h2{margin-top:6px}
+  .card#how .mfilm{width:min(100%,calc((100vh - 330px)*16/9));margin:24px auto 0}
+  .card.cons h2{font-size:clamp(54px,6.6vw,92px)}.card.cons .sub{font-size:20px;margin-top:22px}
+  .card.dk .rows{margin-top:0}.card.dk .rows b{font-size:20px}.card.dk .rows span{font-size:16px}
+  .card.vis h2{font-size:clamp(28px,2.7vw,38px)}.card.vis .sub{font-size:17px}.core{font-size:22px;margin-top:22px}
+  .card.vis .mgrid{margin-top:0;gap:14px}
+  .card.vis .mgrid .prod.soon{padding:26px 20px!important;gap:16px}
+  .card.vis .mgrid .prod.soon .ic{width:46px;height:46px}.card.vis .mgrid .prod.soon .ic svg{width:22px;height:22px}
+  .card.vis .mgrid .hang{font-size:14px!important;gap:4px!important}.card.vis .mgrid .hang.long{font-size:9.5px!important;gap:2.2px!important}
+  .sig{font-size:15.5px;margin-top:22px}
+  .card.get>svg{width:min(44%,400px)}.card.get h2{font-size:30px!important}
+  .pips{right:22px}.count{left:max(56px,calc((100vw - 1140px)/2));bottom:22px}
+  .fine2{font-size:12.5px}
+}
+@media(min-width:900px) and (max-height:700px){
+  .card{padding-top:84px;padding-bottom:44px}.card h1{font-size:46px}.card h2{font-size:30px}.card.cons h2{font-size:60px}
+  .rows.w4,.rows.w3{margin-top:24px}.rows.w4 li,.rows.w3 li{padding:16px}.bigno{font-size:64px!important}
+  .card.vis .sub{font-size:15px}.card.vis .mgrid .prod.soon{padding:14px!important}
+}
+#nav{position:fixed;top:0;left:0;right:0;z-index:80;background:rgba(251,251,250,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#nav.dark{background:rgba(5,43,61,.55)}
+</style>
+</head>
+<body class="m">
 <nav id="nav"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="SevenDegrees home"><span class="m">7<sup>°</sup></span>SevenDegrees</a>
   <input type="checkbox" id="mnav" class="mnav" aria-label="Open the menu"><label for="mnav" class="mbtn" aria-hidden="true"><i></i><i></i><i></i></label>
   <div class="nav-links" onclick="document.getElementById('mnav').checked=false">
-    <a href="#why">Why</a><a href="#help">How it helps</a><a href="#how">How it works</a><a href="#security">Security</a><a href="seven-technology.html">Technology</a><a href="seven-contact.html">Contact</a>
+    <a href="#why">Why</a><a href="#help">How to connect</a><a href="#security">Security</a><a href="#safe">Who it protects</a><a href="seven-technology.html">Technology</a><a href="seven-contact.html">Contact</a><a href="seven-art.html">Artists</a>
     <a class="btn" href="#get">Get the app</a>
   </div>
 </div></nav>
 
-<main id="main">
-<!-- HERO -->
-<section class="hero" id="top" data-bg="page">
-  <div class="wrap hero-c">
-    <p class="kicker intro-k">Introducing <b>SevenChat</b></p>
-    <h1>Stop <em>the noise.</em></h1>
-    <p class="lede hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
-    <div class="cta">
-      <a class="btn" href="#get">Get SevenChat</a>
-      <a class="link" href="#why">See why it matters <span aria-hidden="true">↓</span></a>
-    </div>
-  </div>
-  <div class="hero-stage">
-  <div class="phone" aria-label="A SevenChat group conversation" role="img">
-    <div class="screen">
-      <div class="bar"><div class="av">G</div><div><b>Goa trip 🌴</b><small>6 people · 0 numbers shared</small></div></div>
-      <div class="msgs" id="msgs">
-        <div class="b sys">Riya joined with a clink</div>
-        <div class="b them"><span class="who">Arjun</span>who's booking the scooters?</div>
-        <div class="b them"><span class="who">Riya</span>me! also hi everyone 👋</div>
-        <div class="b me">wait, do I need to save all your numbers?</div>
-        <div class="b them"><span class="who">Arjun</span>nope. there aren't any 😌</div>
-        <div class="b me">say.hello to that</div>
-      </div>
-      <div class="compose">Message</div>
-    </div>
-  </div>
-  </div>
+<main class="deck" id="deck" tabindex="-1">
+
+<section class="card" id="top">
+  <div class="ca"><p class="kicker" style="text-transform:none;letter-spacing:.05em;font-size:14px">Introducing <span style="color:var(--ink)">SevenChat</span></p>
+  <h1>Stop <em>the noise.</em></h1>
+  <p class="hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
+  <a class="btn" href="#get">Get SevenChat</a></div>
+  <div class="cb"><div class="mc" aria-hidden="true">
+    <div class="hd"><i>G</i><div>Goa trip 🌴<small>6 people · 0 numbers shared</small></div></div>
+    <p>who's booking the scooters?</p><p>me! also hi everyone 👋</p><p class="me">wait, do I need to save all your numbers?</p>
+  </div></div>
+  <span class="nudge" aria-hidden="true"><i class="np">swipe up</i><i class="nd">scroll</i></span>
 </section>
 
-<!-- SAY.HELLO -->
-<section class="hello" aria-label="say hello in many languages" data-bg="page">
-  <div class="mq a" aria-hidden="true"><span>say<i>.</i>hello</span> <span>say<i>.</i>namaste</span> <span>say<i>.</i>namaskara</span> <span>say<i>.</i>vanakkam</span> <span>say<i>.</i>marhaba</span> <span>say<i>.</i>hola</span> <span>say<i>.</i>hello</span> <span>say<i>.</i>namaste</span> <span>say<i>.</i>namaskara</span> <span>say<i>.</i>vanakkam</span> <span>say<i>.</i>marhaba</span> <span>say<i>.</i>hola</span></div>
+<section class="card tint" id="why">
+  <div class="ca"><h2>Block them. <span class="t">They come back.</span></h2>
+  <p class="bigno" style="font-size:clamp(60px,19vw,84px);margin-top:16px">8 in 10</p>
+  <p class="sub" style="margin-top:6px">people we asked had this happen in the last three months.</p></div>
+  <div class="cb">  <div class="mbar"><b>58%</b><span>messaged by people they don't know</span><u style="--w:58%"></u></div>
+  <p class="fine2">SevenDegrees survey, 30 September to 6 October 2026. 362 responses from our wider network in India. It is not a national sample.</p>
+  <div class="natl"><b>₹55,050 crore</b><span>or more, reported lost to financial cyber fraud in India, 2021 to 2025.</span>
+    <a href="https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf" target="_blank" rel="noopener">Ministry of Home Affairs, Lok Sabha, 21 July 2026 ↗</a></div>
+  <a class="more" href="seven.html#evidence">See all the evidence →</a></div>
 </section>
 
-<!-- PROBLEM -->
-<section class="problem" id="why" data-bg="soft">
-  <div class="wrap intro">
-<h2 data-r>Your phone number was meant for calls.<br><span>It became the key to you.</span></h2>
-    <p class="lede" data-r>Every group you join hands it to everyone inside. From there it gets saved, sold and misused. You can't take it back.</p>
-  </div>
-  <div class="exhibits" aria-label="Three illustrations of the problem">
-    <figure class="ex" data-r>
-      <div class="pphone" role="img" aria-label="A group information screen where every member's phone number is visible"><div class="ps">
-        <div class="ph-bar"><b>Group info</b></div>
-        <div class="ph-g"><span class="pav big">O</span><b>Office · All hands</b><small>312 members</small></div>
-        <div class="pr you"><span class="pav">Y</span><span class="pt"><b>You</b><small>visible to 311 people</small></span><span class="pn">+91 98••• ••731</span></div><div class="pr "><span class="pav">R</span><span class="pt"><b>Rakesh · Admin</b><small>Facilities</small></span><span class="pn">+91 99••• ••402</span></div><div class="pr "><span class="pav">?</span><span class="pt"><b>~Vik</b><small></small></span><span class="pn">+91 70••• ••118</span></div><div class="pr "><span class="pav">P</span><span class="pt"><b>Priya</b><small>HR</small></span><span class="pn">+91 98••• ••655</span></div><div class="pr "><span class="pav">?</span><span class="pt"><b>~D</b><small></small></span><span class="pn">+91 88••• ••090</span></div><div class="pr "><span class="pav">S</span><span class="pt"><b>Suresh</b><small>Vendor · canteen</small></span><span class="pn">+91 81••• ••377</span></div><div class="pr "><span class="pav">+</span><span class="pt"><b>307 more</b><small>all can see your number</small></span><span class="pn"></span></div>
-      </div></div>
-      <figcaption><b>Everyone in the office has it.</b>Join one work group and 311 people can save your number. Change jobs, and they still have it.</figcaption>
-    </figure>
-    <figure class="ex" data-r>
-      <div class="pphone" role="img" aria-label="Messages from an unknown number that keeps contacting you after being blocked"><div class="ps chat">
-        <div class="ph-bar"><span class="pav">?</span><span><b>+91 70••• ••118</b><small>Not in your contacts</small></span></div>
-        <div class="pm">hey</div><div class="pm">got your number from the office group 🙂</div><div class="pm">why no reply?</div><div class="pm">i can see you're online</div>
-        <div class="psys">You blocked this number</div>
-        <div class="ph-bar second"><span class="pav">?</span><span><b>+91 63••• ••552</b><small>New number · not in your contacts</small></span></div>
-        <div class="pm">why did you block me</div>
-      </div></div>
-      <figcaption><b>Block them. They come back.</b>A block stops one number. They return with a new, unknown number. Yours is still out there.</figcaption>
-    </figure>
-    <figure class="ex" data-r>
-      <div class="pphone" role="img" aria-label="A chat list crowded with advertising messages"><div class="ps">
-        <div class="ph-bar"><b>Chats</b></div>
-        <div class="pr "><span class="pav">L</span><span class="pt"><b>LoanKart ✓</b><small>Pre-approved ₹5,00,000! Tap to claim</small></span><span class="pn"><i>Ad</i></span></div><div class="pr "><span class="pav">M</span><span class="pt"><b>MegaMart Deals</b><small>70% OFF ends tonight. Shop now</small></span><span class="pn"><i>Ad</i></span></div><div class="pr real"><span class="pav">A</span><span class="pt"><b>Amma</b><small>call me when you are free</small></span><span class="pn"></span></div><div class="pr "><span class="pav">C</span><span class="pt"><b>CardPlus Offers</b><small>You are eligible for a lifetime free…</small></span><span class="pn"><i>Ad</i></span></div><div class="pr "><span class="pav">T</span><span class="pt"><b>TravelBee</b><small>Goa from ₹2,999. Only today</small></span><span class="pn"><i>Ad</i></span></div><div class="pr "><span class="pav">?</span><span class="pt"><b>+91 81••• ••377</b><small>Dear customer, your KYC will expire…</small></span><span class="pn"></span></div><div class="pr "><span class="pav">B</span><span class="pt"><b>BigBazaar Fresh</b><small>Weekend savings are here</small></span><span class="pn"><i>Ad</i></span></div>
-      </div></div>
-      <figcaption><b>Your inbox became an ad slot.</b>Sellers, lenders and scammers all find you the same way. One real message, six you never asked for.</figcaption>
-    </figure>
-  </div>
-  <p class="fine wrap">Illustrations. Names, brands and numbers are invented.</p>
-  <div class="wrap evidence" id="evidence">
-    <div class="intro"><h2 data-r class="dotted">the problem<span class="t">.measured</span></h2>
-    <p class="lede" data-r>We asked people ourselves. Then we checked the national numbers. Spam, harassment and many scams begin the same way: a stranger has your number.</p></div>
-    <div class="survey" id="survey">
-      <div class="sv-l" data-r>
-        <p class="kicker">Our own survey</p>
-        <p class="big">8 in 10</p>
-        <p class="what">people we asked had at least one of these happen in the last three months.</p>
-        <p class="src plain">SevenDegrees survey, 30 September to 6 October 2026. 362 responses from our wider network in India, most aged 25 and over. It is not a national sample.</p>
-      </div>
-      <div class="sv-r"><div class="bar" data-r><div class="bt"><b>58%</b><span>were messaged on WhatsApp by people they don't know</span></div><div class="tr"><i style="--w:58%"></i></div></div><div class="bar" data-r><div class="bt"><b>50%</b><span>were added to groups without being asked</span></div><div class="tr"><i style="--w:50%"></i></div></div><div class="bar" data-r><div class="bt"><b>30%</b><span>had their number used or shared without permission</span></div><div class="tr"><i style="--w:30%"></i></div></div><div class="bar" data-r><div class="bt"><b>13%</b><span>were contacted again by someone they had blocked, from a new number</span></div><div class="tr"><i style="--w:13%"></i></div></div></div>
-      <div class="sv-b">
-        <div data-r><b>1 in 3</b><span>met someone they wanted to stay in touch with, and did not want to give their number.</span></div>
-        <div data-r><b>43%</b><span>want colleagues to reach them without their number. 37% said sellers and delivery. 32% said neighbours.</span></div>
-        <div data-r><b>53%</b><span>said yes to an app where people reach you without your number and everyone is ID-verified. 30% said maybe.</span></div>
-      </div>
-    </div>
-    <h3 class="cases-h nat" data-r>The national picture.</h3>
-    <div class="stats"><div class="stat" data-r><p class="num">97%</p><p class="what">of mobile users surveyed in India get spam calls every day. 79% get three or more.</p><a class="src" href="https://newsmeter.in/data-stories/97-of-mobile-users-report-receiving-pesky-calls-every-day-localcircles-771590" target="_blank" rel="noopener">LocalCircles survey, July 2026. 40,000+ responses, 325 districts <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">96%</p><p class="what">of WhatsApp users surveyed in India get promotional messages every day.</p><a class="src" href="https://www.business-standard.com/technology/tech-news/whatsapp-spam-promotional-messages-daily-users-india-digital-privacy-126020400369_1.html" target="_blank" rel="noopener">LocalCircles survey, February 2026. 42,000 responses <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">8 in 10</p><p class="what">women surveyed in India had received harassment or nuisance calls and messages.</p><a class="src" href="https://www.deccanherald.com/india/8-out-of-10-women-in-india-have-faced-harassment-via-calls-sms-truecaller-810924.html" target="_blank" rel="noopener">Truecaller report, 2020 <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">₹55,050 crore</p><p class="what">or more, reported lost to financial cyber fraud in India from 2021 to 2025, across 65.89 lakh complaints.</p><a class="src" href="https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf" target="_blank" rel="noopener">Ministry of Home Affairs, Lok Sabha, 21 July 2026 <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">₹4,005 crore</p><p class="what">reported lost by senior citizens in 2025, in 1,03,488 complaints. That is about ₹3.87 lakh each.</p><a class="src" href="https://newsreel.asia/articles/india-digital-economy-cyber-fraud-protection-senior-citizens" target="_blank" rel="noopener">Ministry of Home Affairs, Rajya Sabha, August 2026 <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">3.5 billion</p><p class="what">accounts confirmed by researchers who simply tried phone numbers on WhatsApp. The flaw is now fixed.</p><a class="src" href="https://www.univie.ac.at/en/news/detail/forscherinnen-entdecken-grosse-sicherheitsluecke-in-whatsapp" target="_blank" rel="noopener">University of Vienna and SBA Research, 2025 <span aria-hidden="true">↗</span></a></div></div>
-    <p class="fine" data-r>Survey figures describe the people surveyed. Government figures count reported cases only.</p>
-  </div>
-  <div class="wrap thesis">
-    <h2 data-r>Reaching you and having your number are two different things.<br><span class="t">You should control both.</span></h2>
-    <div class="two">
-      <div data-r><p class="kicker">Who can reach you</p><p>Only people you have let in. A clink, a scan or a code you chose to share. Nobody gets in without your yes.</p></div>
-      <div data-r><p class="kicker">What they hold</p><p>A connection to you. Never a number, never a username. End it, and it is gone for both of you.</p></div>
-    </div>
-  </div>
+<section class="card noise" id="noise">
+  <div class="ca"><h2>Space for the voices <span class="t">that matter.</span></h2><p class="sub wide-only">One phone. One ordinary day. Then SevenChat.</p></div>
+  <div class="cb"><div class="mfilm sq"><video controls playsinline preload="metadata" poster="assets/stop-the-noise-poster.jpg" aria-label="Stop the noise: a phone is flooded with loan offers, sales messages and scam calls. Then silence, and one message from family."><source src="assets/stop-the-noise.mp4" type="video/mp4"></video></div>
+  <p class="fine2">Turn the sound on. The messages shown are invented examples.</p></div>
 </section>
 
-<!-- STOP THE NOISE -->
-<section class="noise" id="noise" data-bg="tint"><div class="wrap noise-g">
-  <div data-r><h2>Space for the voices <span class="t">that matter.</span></h2>
-    <p class="fine">Turn the sound on. The messages shown are invented examples.</p></div>
-  <div class="noise-v" data-r><video controls playsinline preload="metadata" poster="assets/stop-the-noise-poster.jpg" aria-label="Stop the noise: a phone is flooded with loan offers, sales messages and scam calls. Then silence, and one message from family."><source src="assets/stop-the-noise.mp4" type="video/mp4"></video></div>
-</div></section>
+<section class="card one" id="help">
+  <h2>Four ways to connect. <span class="t">No permanent address.</span></h2>
+  <ul class="rows w4">
+    <li><b>Clink</b><em>Requires UWB</em><span>Bring two phones close.</span></li>
+    <li><b>Tap the same word</b><em>No UWB? No problem.</em><span>Bring two phones together. Tap the same word.</span></li>
+    <li><b>Scan</b><span>Your code sits inside a work of art. It lasts 70 seconds.</span></li>
+    <li><b>A 70-second code</b><span>Seven digits. Then it dies, so it can't be shared or sold.</span></li>
+  </ul>
+</section>
 
-<!-- HOW SEVEN HELPS -->
-<section class="help" id="help" data-bg="page"><div class="wrap">
-  <div class="intro"><h2 data-r>Your list.<br><span class="t">You decide who is on it.</span></h2>
-    <p class="lede" data-r>On SevenChat you have no permanent address. No number, no username, nothing that can be saved, searched or sold. People reach you only because you let them in.</p></div>
+<section class="card one" id="how">
+  <p class="kicker">The 30 second version</p>
+  <h2>Smile. Clink. <span class="t">Chat.</span></h2>
+  <div class="mfilm"><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
+  <p class="fine2">Turn the sound on. Clink requires UWB. Without UWB, tap the same word.</p>
+</section>
 
-  <p class="sub-h" data-r>Four ways to connect. No permanent address.</p>
-  <div class="ways">
-    <div class="way" data-r><div class="wv" aria-hidden="true"><svg viewBox="0 0 120 80"><rect x="30" y="14" width="26" height="52" rx="7" transform="rotate(-10 43 40)"/><rect x="64" y="14" width="26" height="52" rx="7" transform="rotate(10 77 40)"/><path d="M60 8v-6M50 11l-4-5M70 11l4-5" /></svg></div>
-      <p class="kicker">In person</p><h3>Clink <span class="chip">Requires UWB</span></h3><p>Bring two phones close. You are connected. Nothing to type, nothing to save.</p></div>
-    <div class="way" data-r><div class="wv words" aria-hidden="true"><span class="wp">river</span><i></i><span class="wp">river</span></div>
-      <p class="kicker">In person</p><h3>No UWB? No problem.</h3><p>Bring the two phones together. Tap the same word on both. You are connected, over Bluetooth.</p></div>
-    <div class="way" data-r><div class="wv" aria-hidden="true"><svg viewBox="0 0 120 80" class="qr"><rect x="36" y="16" width="16" height="16" rx="3"/><rect x="68" y="16" width="16" height="16" rx="3"/><rect x="36" y="48" width="16" height="16" rx="3"/><path d="M60 18v10M60 36h8M70 44v8M78 40h6M62 52h6v10M76 58h8M40 40h10"/></svg></div>
-      <p class="kicker">Across the table</p><h3>Scan</h3><p>Show your SevenChat code. It sits inside a work of art and lasts 70 seconds. After that a photo of it is useless.</p></div>
-    <div class="way" data-r><div class="wv" aria-hidden="true"><span class="code">482 9031</span><span class="ttl">expires in 70 s</span></div>
-      <p class="kicker">Anywhere else</p><h3>A 70-second code</h3><p>Chatting on LinkedIn and they say "give me your number"? Send a seven-digit code. It dies in 70 seconds, so it can't be shared or sold. You text and talk. Your number never leaves your phone.</p></div>
-  </div>
-</div></section>
+<section class="card one dk cons" id="consent" data-dk>
+  <h2>Consent is <u>absolute.</u></h2>
+  <p class="sub">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
+</section>
 
-<!-- FILM -->
-<section id="how" class="filmsec" data-bg="page"><div class="wrap">
-  <h2 data-r>Smile. Clink. <span class="t">Chat.</span></h2>
-  <p class="lede" data-r>All four ways, in 30 seconds.</p>
-  <div class="film" data-r><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
-</div></section>
+<section class="card dk" id="security" data-dk>
+  <div class="ca"><h2>Sealed on your phone. <span class="t">Opened only on theirs.</span></h2></div>
+  <div class="cb"><ul class="rows">
+    <li><b>Double Ratchet encryption</b><span>The method Signal uses. Formally analysed.</span><a href="https://eprint.iacr.org/2016/1013/20171110:111419" target="_blank" rel="noopener">Cohn-Gordon et al., IEEE EuroS&amp;P 2017 ↗</a></li>
+    <li><b>An audited encryption library</b><span>Reviewed by an outside firm.</span><a href="https://leastauthority.com/static/publications/LeastAuthority-Matrix_vodozemac_Final_Audit_Report.pdf" target="_blank" rel="noopener">Least Authority audit report, March 2022 ↗</a></li>
+    <li><b>Government ID, checked once</b><span>Through DigiLocker. We keep a token and no documents.</span></li>
+    <li><b>Patent pending</b><i>IN 202621102301 · PCT/IN2026/052077</i></li>
+  </ul>
+  <a class="more" href="seven-technology.html">How it is built →</a></div>
+</section>
 
-<!-- CONSENT -->
-<section class="consent" id="consent"><div class="wrap">
-<h2 data-r>Consent is <u>absolute.</u></h2>
-  <p class="lede" data-r>Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
-</div></section>
+<section class="card one tint safe2" id="safe">
+  <h2>Safe for <span class="t">the people you love.</span></h2>
+  <ul class="rows w3">
+    <li><small>Your grandparents</small><b>₹4,005 crore reported lost by senior citizens in 2025.</b><a href="https://newsreel.asia/articles/india-digital-economy-cyber-fraud-protection-senior-citizens" target="_blank" rel="noopener">Ministry of Home Affairs, Rajya Sabha, August 2026 ↗</a><span>On SevenChat, no stranger can reach them. Only the family they let in.</span></li>
+    <li><small>Your sister. Your daughter. You.</small><b>8 in 10 women surveyed got harassing calls or messages.</b><a href="https://www.deccanherald.com/india/8-out-of-10-women-in-india-have-faced-harassment-via-calls-sms-truecaller-810924.html" target="_blank" rel="noopener">Truecaller report, 2020 ↗</a><span>Her number stays hers. One tap ends it. They can't come back under a new name.</span></li>
+    <li><small>Your father. Your brother. You.</small><b>97% of mobile users surveyed get spam calls every day.</b><a href="https://newsmeter.in/data-stories/97-of-mobile-users-report-receiving-pesky-calls-every-day-localcircles-771590" target="_blank" rel="noopener">LocalCircles survey, July 2026 ↗</a><span>No number means no list to buy or sell.</span></li>
+  </ul>
+</section>
 
-<!-- SECURITY (with the mesh globe) -->
-<section class="tech secsec" id="tech" data-bg="dark" data-dark><span id="security" class="anchor"></span><div class="wrap">
-  <div class="tech-top">
-    <div>
-<h2 data-r style="margin-top:16px">Sealed on your phone.<br><span>Opened only on theirs.</span></h2>
-      <p class="lede" data-r style="margin-top:20px">Security on SevenChat is on for everyone, in every chat. There is nothing to switch on.</p>
-    </div>
-    <div class="globe-box"><canvas id="globe" aria-hidden="true"></canvas><p class="gcap">one mesh · every phone</p></div>
-  </div>
-  <div class="sfacts"><div class="sf" data-r><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="13" rx="3"/><path d="M11 14v-4a5 5 0 0 1 10 0v4M16 19v3"/></svg><span>01</span></div><p class="sfl">Encryption</p><h3>End to end. Always on.</h3><p>Every message is sealed on your phone with the Double Ratchet and opened only on theirs. Each message gets its own key.</p></div><div class="sf" data-r><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="5"/><path d="M16 16h11M23 16v4M27 16v3"/></svg><span>02</span></div><p class="sfl">Keys</p><h3>Your keys never leave your phone.</h3><p>Your identity is a key made on your device. SevenChat does not hold it and cannot copy it.</p></div><div class="sf" data-r><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="5"/><path d="M6 27a10 10 0 0 1 20 0"/><path d="m21 6 2 2 4-4"/></svg><span>03</span></div><p class="sfl">People</p><h3>Every account is a verified person.</h3><p>One government ID, checked once through DigiLocker. One person, one account. We keep a token and no documents.</p></div><div class="sf" data-r><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7M10 14h8" /><path d="M5 5l22 22" opacity=".5"/></svg><span>04</span></div><p class="sfl">Exposure</p><h3>There is nothing to find.</h3><p>No phone number, no username and no contact upload. There is no list of you to search, scrape or leak.</p></div><div class="sf" data-r><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="16" rx="3"/><path d="m5 11 11 8 11-8"/><circle cx="16" cy="21" r="2.500"/></svg><span>05</span></div><p class="sfl">In transit</p><h3>Carried by those who cannot open it.</h3><p>Servers and relay phones pass sealed, signed envelopes. They hold no key to them.</p></div><div class="sf" data-r><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 26 8v8c0 6-4 10-10 12-6-2-10-6-10-12V8Z"/><path d="m11.500 16 3.500 3.500 6-7"/></svg><span>06</span></div><p class="sfl">Proof</p><h3>Built on work others have tested.</h3><p>Open standards, an independently audited encryption library, and published research. Patent pending on how two people connect offline.</p></div></div>
-  <div class="whatif">
-    <p class="kicker" data-r>The hard questions</p>
-    <div class="wis"><div class="wi" data-r><p class="q">What if SevenChat's servers are breached?</p><p class="a">The attacker finds sealed envelopes and no keys to open them.</p></div><div class="wi" data-r><p class="q">What if someone copies my code?</p><p class="a">It stopped working 70 seconds after it was made.</p></div><div class="wi" data-r><p class="q">What if someone I removed tries again?</p><p class="a">They hold one verified account, and it no longer reaches you.</p></div><div class="wi" data-r><p class="q">What if the law asks SevenChat for my messages?</p><p class="a">We follow lawful orders and give what we hold. We cannot give the content of messages, because we cannot read it.</p></div></div>
-  </div>
-  <div class="secfoot" data-r>
-    <a class="btn" href="seven-technology.html">See how it is built <span aria-hidden="true">→</span></a>
-    <a class="link" href="seven-technology.html#research">Read the research <span aria-hidden="true">→</span></a>
-    <span class="pp">Patent pending · IN 202621102301 · PCT/IN2026/052077</span>
-  </div>
-</div></section>
+<section class="card vis" id="family">
+  <div class="ca"><p class="kicker">Our vision</p>
+  <h2>A world where the only people who can reach you are <span class="t">the people you chose.</span></h2>
+  <p class="sub v1">The phone number made everyone reachable by anyone. That one design choice gave us spam, scams and strangers in the inbox.</p>
+  <p class="sub">We are rebuilding how people connect, starting from calm and consent. Chat comes first. Then everything else you use a number for.</p>
+  <p class="core">Calm. Secure. <span>Communication.</span></p></div>
+  <div class="cb"><div class="mgrid"><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 10h5a1 1 0 0 1 1 1v10M2.500 21h19M7.500 8h3M7.500 12h3M7.500 16h3M17 14h.01M17 17.500h.01"/></svg></div><p class="hang long" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>E</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>E</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4" stroke-dasharray="1.500 2.500"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>M</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.500-4-6-3-4.500 0M12 7c1.500-4 6-3 4.500 0"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>G</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M9 8c4.500 0 4.500 6 0 6l4.500 4"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>P</b><i></i><b>Y</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div></div>
+  <p class="sig">Seven<b>Chat</b>. Made with love in India, for the world.</p></div>
+</section>
 
-<!-- WHO IT PROTECTS -->
-<section class="heart" id="safe" data-bg="tint"><div class="wrap">
-  <div class="intro"><h2 data-r>Safe for <span class="t">the people you love.</span></h2>
-  <p class="lede" data-r>Some people get targeted more than others. SevenChat is built for them first.</p></div>
-  <div class="people">
-    <article data-r><div class="scene" aria-hidden="true"><div class="tries"><span>Dear customer, your KYC has expired. Click here.</span><span>Mummy, this is my new number. Send ₹20,000 now.</span><em>never arrives</em></div><i class="wall"></i><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="56"/><circle cx="60" cy="30" r="9"/><path d="M40 56c0-13 9-22 20-22s20 9 20 22c0 14-9 24-20 24S40 70 40 56Z"/><circle cx="52" cy="56" r="5.5"/><circle cx="68" cy="56" r="5.5"/><path d="M57.500 56h5M54 68c4 3 8 3 12 0M30 104c4-14 16-20 30-20s26 6 30 20"/></svg></div>
-      <div class="pb"><p class="lb">From scammers</p><p class="who">Your grandparents</p><h3>No stranger can reach them.</h3><p>A scammer needs a number to call or a name to search. On SevenChat they have neither. Only the family they let in can reach them.</p></div></article>
-    <article data-r><div class="scene" aria-hidden="true"><div class="tries"><span>hi dear, got your number from the group</span><span>why no reply??</span><em>never arrives</em></div><i class="wall"></i><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="56"/><path d="M36 78c-6-30 4-50 24-50s30 20 24 50"/><path d="M44 54c0-12 7-19 16-19s16 7 16 19-7 22-16 22-16-10-16-22Z"/><path d="M54 64c4 3 8 3 12 0M30 104c4-13 16-19 30-19s26 6 30 19"/></svg></div>
-      <div class="pb"><p class="lb">From unwanted attention</p><p class="who">Your sister. Your daughter. You.</p><h3>Her number stays hers.</h3><p>She shares a 70-second code and keeps her number. If someone crosses a line, one tap ends it for both. Each person owns one account, verified with a government ID, so they can't come back under a new name.</p></div></article>
-    <article data-r><div class="scene" aria-hidden="true"><div class="tries"><span>Pre-approved loan of ₹5,00,000. Apply now.</span><span>Sure-win cricket tips. Join the VIP group.</span><em>never arrives</em></div><i class="wall"></i><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="56"/><path d="M42 50c-2-14 6-22 18-22s20 8 18 22"/><path d="M42 50c0 16 8 28 18 28s18-12 18-28"/><path d="M42 48c6-2 10-6 12-10 5 6 14 9 24 10M54 66c4 3 8 3 12 0"/><path d="M28 104c4-13 17-19 32-19s28 6 32 19"/></svg></div>
-      <div class="pb"><p class="lb">From spam</p><p class="who">Your father. Your brother. You.</p><h3>An inbox without spam.</h3><p>No number means no list to buy or sell. Lenders, betting tips and "limited offers" have no way in. Their phone buzzes for people they know.</p></div></article>
-  </div>
-  <p class="fine" data-r>Illustrations. The messages shown are invented examples.</p>
-</div></section>
-
-<!-- VISION -->
-<section class="about" id="about"  data-bg="page"><div class="wrap">
-  <div class="about-box" data-r>
-    <p class="kicker">Our vision</p>
-    <h2>A world where the only people who can reach you are <span class="t">the people you chose.</span></h2>
-    <p>The phone number made everyone reachable by anyone. That one design choice gave us spam, scams and strangers in the inbox.</p>
-    <p>We are rebuilding how people connect, starting from calm and consent. Chat comes first. Then everything else you use a number for.</p>
-    <p class="core">Calm. Secure. <span>Communication.</span></p>
-    <p class="sig">Seven<b>Chat</b>. Made with love in India, for the world.</p>
-    <p class="about-cta"><a class="link" href="seven-contact.html">Contact us <span aria-hidden="true">→</span></a></p>
-  </div>
-</div></section>
-
-<!-- FAMILY -->
-<section id="family" data-bg="page" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
-  <div class="fam-grid">
-    <div class="prod live" data-r><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></div><h3><i>Seven</i>Chat</h3><p>Private by design.</p><span class="tag"><svg viewBox="0 0 12 12"><path d="M2 6.500l2.500 2.500L10 3.500"/></svg>iPhone and Android</span></div>
-        <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 10h5a1 1 0 0 1 1 1v10M2.500 21h19M7.500 8h3M7.500 12h3M7.500 16h3M17 14h.01M17 17.500h.01"/></svg></div><p class="hang long" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>E</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>E</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
-    <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4" stroke-dasharray="1.500 2.500"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>M</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
-    <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.500-4-6-3-4.500 0M12 7c1.500-4 6-3 4.500 0"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>G</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
-    <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M9 8c4.500 0 4.500 6 0 6l4.500 4"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>P</b><i></i><b>Y</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
-  </div>
-</div></section>
-
-<!-- FINAL -->
-<!-- WHO BUILDS IT -->
-
-
-<section class="final" id="get">
-  <h2 aria-label="say.hello"><svg class="wm-svg" role="img" viewBox="-45.0 -760.0 3629.0 1020.0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g transform="scale(1,-1)"><g class="ltr"><path transform="translate(0.0,0)" d="M228 -12Q170 -12 124.5 8.0Q79 28 50.5 65.0Q22 102 15 154H88Q94 126 111.5 102.5Q129 79 159.0 64.5Q189 50 230 50Q268 50 292.0 61.0Q316 72 328.0 91.0Q340 110 340 133Q340 165 324.5 182.5Q309 200 280.0 209.0Q251 218 210 226Q180 232 150.0 241.5Q120 251 95.0 266.5Q70 282 55.0 306.0Q40 330 40 363Q40 406 61.0 438.5Q82 471 121.5 489.5Q161 508 214 508Q290 508 339.5 469.5Q389 431 397 357H326Q322 398 292.0 422.0Q262 446 212 446Q164 446 138.0 425.5Q112 405 112 370Q112 349 126.5 334.0Q141 319 168.5 308.0Q196 297 233 289Q278 280 318.5 265.5Q359 251 385.5 222.5Q412 194 412 140Q413 96 390.5 61.5Q368 27 326.5 7.5Q285 -12 228 -12Z"/></g><g class="ltr"><path transform="translate(432.0,0)" d="M214 -12Q152 -12 111.0 9.5Q70 31 50.0 66.0Q30 101 30 142Q30 194 57.0 229.5Q84 265 133.0 283.0Q182 301 246 301H382Q382 348 366.5 381.0Q351 414 322.0 431.0Q293 448 250 448Q198 448 160.0 421.5Q122 395 113 344H39Q45 398 76.5 434.5Q108 471 154.0 489.5Q200 508 250 508Q319 508 363.5 482.0Q408 456 430.0 410.5Q452 365 452 305V0H388L380 97H376Q366 76 351.0 56.0Q336 36 316.5 21.0Q297 6 271.5 -3.0Q246 -12 214 -12ZM221 50Q256 50 285.5 63.5Q315 77 336.5 102.0Q358 127 370.0 162.5Q382 198 382 241H251Q197 241 164.5 228.0Q132 215 117.5 193.5Q103 172 103 144Q103 116 116.5 95.0Q130 74 156.5 62.0Q183 50 221 50Z"/></g><g class="ltr"><path transform="translate(905.0,0)" d="M116 -200 233 56H212L5 496H81L256 115H260L436 496H508L189 -200Z"/></g><g class="ltr dotg"><path class="dot" transform="translate(1380.0,0)" d="M85.50602409638554 -5Q63.81927710843374 -5 49.40963855421687 10.052631578947368Q35 25.105263157894736 35 47Q35 69 49.40963855421687 83.5Q63.81927710843374 98 85.50602409638554 98Q107 98 121.5 83.5Q136 69 136 46.5Q136 25 121.5 10.0Q107 -5 85.50602409638554 -5Z"/></g><g class="ltr"><path transform="translate(1655.0,0)" d="M45 0V700H109V400H113Q141 453 184.0 480.5Q227 508 285 508Q343 508 386.0 485.0Q429 462 453.0 414.5Q477 367 477 293V0H407V285Q407 367 372.5 407.0Q338 447 273 447Q228 447 192.0 425.0Q156 403 135.5 361.0Q115 319 115 257V0Z"/></g><g class="ltr"><path transform="translate(2167.0,0)" d="M265 -12Q195 -12 141.0 20.5Q87 53 56.0 111.5Q25 170 25 249Q25 328 55.5 386.0Q86 444 141.0 476.0Q196 508 267 508Q339 508 390.0 475.5Q441 443 468.0 391.0Q495 339 495 279Q495 269 495.0 258.0Q495 247 494 233H79V293H427Q424 366 378.0 407.0Q332 448 264 448Q219 448 180.0 428.0Q141 408 117.0 369.5Q93 331 93 274V247Q93 180 118.0 135.5Q143 91 182.5 69.5Q222 48 265 48Q321 48 359.0 74.0Q397 100 413 146H481Q469 101 440.0 65.0Q411 29 367.0 8.5Q323 -12 265 -12Z"/></g><g class="ltr"><path transform="translate(2682.0,0)" d="M45 0V700H115V0Z"/></g><g class="ltr"><path transform="translate(2847.0,0)" d="M45 0V700H115V0Z"/></g><g class="ltr"><path transform="translate(3007.0,0)" d="M270 -12Q201.3945945945946 -12 145.6972972972973 20.0Q90 52 57.5 110.71305841924399Q25 169.42611683848799 25 247.71134020618555Q25 328 58.0 386.0Q91 444 147.0 476.0Q203 508 271.5034013605442 508Q342 508 397.0 476.0Q452 444 484.5 386.07586206896553Q517 328.151724137931 517 247.57241379310344Q517 169 484.0 110.5Q451 52 395.60215053763443 20.0Q340.2043010752688 -12 270 -12ZM270 48Q316.06666666666666 48 355.5333333333333 70.5Q395 93 420.0 137.61725663716814Q445 182.23451327433628 445 248.08849557522123Q445 315 420.5 359.0Q396 403 356.546218487395 425.5Q317.0924369747899 448 272 448Q226.68711656441718 448 186.9631901840491 425.2807881773399Q147.23926380368098 402.5615763546798 122.11963190184049 358.6231527093596Q97 314.6847290640394 97 248Q97 182.3694581280788 121.6024844720497 137.9039408866995Q146.2049689440994 93.4384236453202 185.42546583850933 70.7192118226601Q224.64596273291926 48 270 48Z"/></g></g></svg></h2>
-  <p class="tagline">Space for the voices that matter.</p>
+<section class="card one dk get" id="get" data-dk>
+  <svg class="wm-svg" role="img" viewBox="-45.0 -760.0 3629.0 1020.0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g transform="scale(1,-1)"><g class="ltr"><path transform="translate(0.0,0)" d="M228 -12Q170 -12 124.5 8.0Q79 28 50.5 65.0Q22 102 15 154H88Q94 126 111.5 102.5Q129 79 159.0 64.5Q189 50 230 50Q268 50 292.0 61.0Q316 72 328.0 91.0Q340 110 340 133Q340 165 324.5 182.5Q309 200 280.0 209.0Q251 218 210 226Q180 232 150.0 241.5Q120 251 95.0 266.5Q70 282 55.0 306.0Q40 330 40 363Q40 406 61.0 438.5Q82 471 121.5 489.5Q161 508 214 508Q290 508 339.5 469.5Q389 431 397 357H326Q322 398 292.0 422.0Q262 446 212 446Q164 446 138.0 425.5Q112 405 112 370Q112 349 126.5 334.0Q141 319 168.5 308.0Q196 297 233 289Q278 280 318.5 265.5Q359 251 385.5 222.5Q412 194 412 140Q413 96 390.5 61.5Q368 27 326.5 7.5Q285 -12 228 -12Z"/></g><g class="ltr"><path transform="translate(432.0,0)" d="M214 -12Q152 -12 111.0 9.5Q70 31 50.0 66.0Q30 101 30 142Q30 194 57.0 229.5Q84 265 133.0 283.0Q182 301 246 301H382Q382 348 366.5 381.0Q351 414 322.0 431.0Q293 448 250 448Q198 448 160.0 421.5Q122 395 113 344H39Q45 398 76.5 434.5Q108 471 154.0 489.5Q200 508 250 508Q319 508 363.5 482.0Q408 456 430.0 410.5Q452 365 452 305V0H388L380 97H376Q366 76 351.0 56.0Q336 36 316.5 21.0Q297 6 271.5 -3.0Q246 -12 214 -12ZM221 50Q256 50 285.5 63.5Q315 77 336.5 102.0Q358 127 370.0 162.5Q382 198 382 241H251Q197 241 164.5 228.0Q132 215 117.5 193.5Q103 172 103 144Q103 116 116.5 95.0Q130 74 156.5 62.0Q183 50 221 50Z"/></g><g class="ltr"><path transform="translate(905.0,0)" d="M116 -200 233 56H212L5 496H81L256 115H260L436 496H508L189 -200Z"/></g><g class="ltr dotg"><path class="dot" transform="translate(1380.0,0)" d="M85.50602409638554 -5Q63.81927710843374 -5 49.40963855421687 10.052631578947368Q35 25.105263157894736 35 47Q35 69 49.40963855421687 83.5Q63.81927710843374 98 85.50602409638554 98Q107 98 121.5 83.5Q136 69 136 46.5Q136 25 121.5 10.0Q107 -5 85.50602409638554 -5Z"/></g><g class="ltr"><path transform="translate(1655.0,0)" d="M45 0V700H109V400H113Q141 453 184.0 480.5Q227 508 285 508Q343 508 386.0 485.0Q429 462 453.0 414.5Q477 367 477 293V0H407V285Q407 367 372.5 407.0Q338 447 273 447Q228 447 192.0 425.0Q156 403 135.5 361.0Q115 319 115 257V0Z"/></g><g class="ltr"><path transform="translate(2167.0,0)" d="M265 -12Q195 -12 141.0 20.5Q87 53 56.0 111.5Q25 170 25 249Q25 328 55.5 386.0Q86 444 141.0 476.0Q196 508 267 508Q339 508 390.0 475.5Q441 443 468.0 391.0Q495 339 495 279Q495 269 495.0 258.0Q495 247 494 233H79V293H427Q424 366 378.0 407.0Q332 448 264 448Q219 448 180.0 428.0Q141 408 117.0 369.5Q93 331 93 274V247Q93 180 118.0 135.5Q143 91 182.5 69.5Q222 48 265 48Q321 48 359.0 74.0Q397 100 413 146H481Q469 101 440.0 65.0Q411 29 367.0 8.5Q323 -12 265 -12Z"/></g><g class="ltr"><path transform="translate(2682.0,0)" d="M45 0V700H115V0Z"/></g><g class="ltr"><path transform="translate(2847.0,0)" d="M45 0V700H115V0Z"/></g><g class="ltr"><path transform="translate(3007.0,0)" d="M270 -12Q201.3945945945946 -12 145.6972972972973 20.0Q90 52 57.5 110.71305841924399Q25 169.42611683848799 25 247.71134020618555Q25 328 58.0 386.0Q91 444 147.0 476.0Q203 508 271.5034013605442 508Q342 508 397.0 476.0Q452 444 484.5 386.07586206896553Q517 328.151724137931 517 247.57241379310344Q517 169 484.0 110.5Q451 52 395.60215053763443 20.0Q340.2043010752688 -12 270 -12ZM270 48Q316.06666666666666 48 355.5333333333333 70.5Q395 93 420.0 137.61725663716814Q445 182.23451327433628 445 248.08849557522123Q445 315 420.5 359.0Q396 403 356.546218487395 425.5Q317.0924369747899 448 272 448Q226.68711656441718 448 186.9631901840491 425.2807881773399Q147.23926380368098 402.5615763546798 122.11963190184049 358.6231527093596Q97 314.6847290640394 97 248Q97 182.3694581280788 121.6024844720497 137.9039408866995Q146.2049689440994 93.4384236453202 185.42546583850933 70.7192118226601Q224.64596273291926 48 270 48Z"/></g></g></svg>
+  <h2 style="font-size:26px;font-weight:400;margin-top:22px">Space for the voices that matter.</h2>
   <p class="sub">On iPhone and Android. Leave your email and we'll send your invite.</p>
-  <form id="wl" novalidate>
-    <label class="skip" for="em">Email address</label>
+  <form id="wl" novalidate><label class="skip" for="em">Email address</label>
     <input id="em" type="email" name="email" placeholder="your email" autocomplete="email" required>
-    <button class="btn" type="submit">Get my invite</button>
-  </form>
+    <button class="btn" type="submit">Get my invite</button></form>
   <p id="ok" role="status"></p>
+  <div class="mfoot"><a href="seven.html">The full evidence</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="seven-contact.html">Contact</a><a href="seven-art.html">Artists</a><p>SevenChat is made by SevenDegrees, in India. © 2026</p></div>
 </section>
+
 </main>
-
-<footer><div class="wrap foot">
-  <span class="brand"><span class="m">7<sup>°</sup></span>SevenDegrees</span>
-  <span>made with <span class="heart" aria-label="love">♥</span> in india, for the world</span>
-  <span class="foot-l"><a href="seven-art.html">Artists</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="seven-contact.html">Contact</a><span>© 2026 SevenDegrees</span></span>
-</div></footer>
-
+<div class="pips" id="pips" aria-hidden="true"></div><div class="count" id="count" aria-hidden="true"></div>
 <script>
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var nav=document.getElementById('nav'); addEventListener('scroll',function(){nav.classList.toggle('on',scrollY>8)},{passive:true});
-  // reveal on scroll
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  document.querySelectorAll('[data-r]').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-  // chat bubbles arrive one at a time
-  var bs=[].slice.call(document.querySelectorAll('#msgs .b'));
-  if(reduce){bs.forEach(function(b){b.classList.add('in')})}
-  else{bs.forEach(function(b,i){setTimeout(function(){b.classList.add('in')},500+i*900)})}
-  // the mesh globe. Points on a sphere, linked to near neighbours, with "hello" pulses rippling through.
-  (function(){
-    var c=document.getElementById('globe'); if(!c) return; var x=c.getContext('2d');
-    var small=innerWidth<700, N=small?170:300, P=[], L=[], g=Math.PI*(3-Math.sqrt(5));
-    for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=g*i;P.push([Math.cos(t)*r,y,Math.sin(t)*r,Math.random()*6.28]);}
-    var lim=small?0.36:0.28;
-    for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){var dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],dz=P[a][2]-P[b][2];if(dx*dx+dy*dy+dz*dz<lim*lim*1.9)L.push([a,b]);}
-    var S=0,D=Math.min(devicePixelRatio||1,2);
-    function size(){S=c.clientWidth;c.width=c.height=S*D;x.setTransform(D,0,0,D,0,0)} size(); addEventListener('resize',size);
-    var pulse={o:P[0],t:9}, seen=false, t0=performance.now(), last=0;
-    function frame(now){
-      var T=(now-t0)/1000, ry=T*0.12, rx=0.32, cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx), R=S*0.40, Q=[];
-      if(now-last>3400){pulse={o:P[Math.floor(Math.random()*N)],t:0};last=now}
-      pulse.t+=0.012;
-      x.clearRect(0,0,S,S);
-      for(var i=0;i<N;i++){var p=P[i],X=p[0]*cy+p[2]*sy,Z=-p[0]*sy+p[2]*cy,Y=p[1]*cx-Z*sx;Z=p[1]*sx+Z*cx;
-        var d=Math.hypot(p[0]-pulse.o[0],p[1]-pulse.o[1],p[2]-pulse.o[2]), band=Math.max(0,1-Math.abs(d-pulse.t*2)/0.28)*Math.max(0,1-pulse.t/1.1);
-        Q.push([S/2+X*R,S/2-Y*R,Z,band,p[3]]);}
-      x.lineWidth=1;
-      for(var k=0;k<L.length;k++){var A=Q[L[k][0]],B=Q[L[k][1]],z=(A[2]+B[2])/2,al=(0.05+0.16*(z+1)/2)+Math.max(A[3],B[3])*0.5;
-        x.strokeStyle=SEV.bright+al.toFixed(3)+')';x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke();}
-      for(var i=0;i<N;i++){var q=Q[i],f=(q[2]+1)/2,tw=0.6+0.4*Math.sin(T*1.1+q[4]),al=(0.18+0.72*f)*tw+q[3],rad=(0.9+1.5*f)+q[3]*2.4;
-        if(q[3]>0.05){x.fillStyle=SEV.bright+(q[3]*0.22).toFixed(3)+')';x.beginPath();x.arc(q[0],q[1],rad*4,0,6.283);x.fill();}
-        x.fillStyle=SEV.bright+Math.min(1,al).toFixed(3)+')';x.beginPath();x.arc(q[0],q[1],rad,0,6.283);x.fill();}
-      if(seen&&!reduce) requestAnimationFrame(frame);
-    }
-    new IntersectionObserver(function(e){var v=e[0].isIntersecting; if(v&&!seen){seen=true;requestAnimationFrame(frame)} else if(!v){seen=false}},{threshold:.05}).observe(c);
-    if(reduce){seen=false;frame(performance.now()+1)}
-  })();
-  // DRAFT: sign-up is not connected to anything yet. Nothing is stored or sent.
+  var deck=document.getElementById('deck'), cards=[].slice.call(deck.querySelectorAll('.card')), nav=document.getElementById('nav');
+  var pips=document.getElementById('pips'), count=document.getElementById('count');
+  cards.forEach(function(){pips.appendChild(document.createElement('i'))});
+  function mark(i){ [].forEach.call(pips.children,function(p,k){p.classList.toggle('on',k===i)});
+    var dk=cards[i].hasAttribute('data-dk'); nav.classList.toggle('dark',dk); pips.classList.toggle('dk',dk); count.classList.toggle('dk',dk);
+    count.textContent=(i+1)+' / '+cards.length; }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting) mark(cards.indexOf(e.target)) })},{root:deck,threshold:.55});
+  cards.forEach(function(c){io.observe(c)}); mark(0);
+  function go(i){ i=Math.max(0,Math.min(cards.length-1,i)); deck.scrollTo({top:cards[i].offsetTop,behavior:'smooth'}) }
+  function here(){ var y=deck.scrollTop+deck.clientHeight/2, k=0; cards.forEach(function(c,i){ if(c.offsetTop<=y) k=i }); return k }
+  document.addEventListener('keydown',function(e){ if(/INPUT|TEXTAREA|VIDEO/.test(e.target.tagName)) return;
+    if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(here()+1)} else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(here()-1)} });
+  // menu and in-page links scroll the deck
+  document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if(!a) return; var t=document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
+    e.preventDefault(); deck.scrollTo({top:t.offsetTop,behavior:'smooth'}) });
+  if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t) deck.scrollTop=t.offsetTop }
+  // the form is not connected yet
   document.getElementById('wl').addEventListener('submit',function(e){e.preventDefault();
-    var em=document.getElementById('em'),ok=document.getElementById('ok');
-    ok.textContent = em.checkValidity() ? 'Draft page: sign-up is not connected yet.' : 'Please enter a valid email.';});
+    var em=document.getElementById('em'), ok=document.getElementById('ok');
+    if(!em.value||!em.checkValidity()){ok.textContent='Please enter a valid email.';em.focus();return}
+    ok.textContent='Invites are not open yet. This form is a preview.'; });
+  // stop the film when you leave its card
+  [].forEach.call(document.querySelectorAll('video'),function(v){ new IntersectionObserver(function(es){ if(!es[0].isIntersecting) v.pause() },{root:deck,threshold:.3}).observe(v) });
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-/* Scroll story. Ported from the earlier redesign's motion system: one fixed canvas of dots that means
-   something different in each chapter, a background that shifts per section, and a pinned, scrubbed scene.
-   The page reads fine without any of this (no GSAP, or reduced motion). */
-(function(){
-  if (typeof gsap==='undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.registerPlugin(ScrollTrigger); document.documentElement.classList.add('js');
-  var MOB=matchMedia('(max-width:760px)').matches, DPR=Math.min(devicePixelRatio||1,2);
-  var DARK=false, COL=SEV.main;
-  var cv=document.getElementById('dots'), x=cv.getContext('2d'), W=0, H=0;
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';x.setTransform(DPR,0,0,DPR,0,0)} size(); addEventListener('resize',size);
-  function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
-  function dot(px,py,r,a,glow){ if(a<=0)return; if(glow){var g=x.createRadialGradient(px,py,0,px,py,r*6);g.addColorStop(0,COL+(a*.28)+')');g.addColorStop(1,COL+'0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r*6,0,6.2832);x.fill()} x.fillStyle=COL+a+')';x.beginPath();x.arc(px,py,r,0,6.2832);x.fill() }
-  var S={dust:1,dustT:1,duet:0,duetT:0,field:0,fieldT:0,p:0};
-  var R1=rng(424242), DUST=[]; for(var i=0;i<22;i++) DUST.push({x:R1(),y:R1(),r:1+R1()*1.8,ph:R1()*6.28,dx:(R1()-.5)*.03,dy:(R1()-.5)*.03});
-  var R2=rng(7777), FN=MOB?24:46, F=[]; for(i=0;i<FN;i++) F.push({x:.04+R2()*.92,y:.1+R2()*.8,r:1.2+R2()*1.6,ph:R2()*6.28,dx:(R2()-.5)*.012,dy:(R2()-.5)*.012});
-  var hop={path:null,t:0,dur:0};
-  function fire(){ if(S.fieldT>.5){ var a=F[Math.floor(Math.random()*FN)],b=F[Math.floor(Math.random()*FN)],path=[a],n=2+Math.floor(Math.random()*3);
-      for(var k=1;k<=n;k++){var tx=a.x+(b.x-a.x)*k/(n+1),ty=a.y+(b.y-a.y)*k/(n+1),best=null,bd=9;F.forEach(function(d){var q=Math.hypot(d.x-tx,d.y-ty);if(q<bd&&path.indexOf(d)<0&&d!==b){bd=q;best=d}});if(best)path.push(best)}
-      path.push(b); hop={path:path,t:0,dur:1.1+path.length*.25}; }
-    gsap.delayedCall(2.2+Math.random()*1.6,fire) } gsap.delayedCall(1,fire);
-  function ez(v){v=Math.max(0,Math.min(1,v));return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2}
-  function seg(v,a,b){return Math.max(0,Math.min(1,(v-a)/(b-a)))}
-  // art in the margins: slow rings breathing in from two corners, on a 14 second breath
-  function edgeArt(t){ if(W<1100) return; var br=.5+.5*Math.sin(t*6.2832/14), m=Math.min(W,H);
-    [[0,H*.86,1],[W,H*.12,-1]].forEach(function(c,ci){ for(var r=0;r<5;r++){ x.strokeStyle=COL+(.06-.01*r)+')'; x.lineWidth=1; x.beginPath(); x.arc(c[0],c[1],m*(.10+.085*r)+br*m*.03*(r+1)*.4,0,6.2832); x.stroke(); } }); }
-  var T0=performance.now();
-  gsap.ticker.add(function(){
-    var t=(performance.now()-T0)/1000,k=.08,i,d; S.dust+=(S.dustT-S.dust)*k; S.duet+=(S.duetT-S.duet)*k; S.field+=(S.fieldT-S.field)*k;
-    COL=DARK?SEV.bright:SEV.main; x.clearRect(0,0,W,H); edgeArt(t);
-    if(S.dust>.01) for(i=0;i<DUST.length;i++){d=DUST[i];dot((d.x+Math.sin(t*.18+d.ph)*d.dx)*W,(d.y+Math.cos(t*.15+d.ph)*d.dy)*H,d.r,(.10+.07*Math.sin(t*.9+d.ph*2))*S.dust,false)}
-    if(S.duet>.01){ var p=S.p, y0=MOB?.30:.34, e1=ez(seg(p,0,.30)), e2=ez(seg(p,.34,.50)), sp=ez(seg(p,.68,.86)), R=(MOB?19:27)*(1-.4*sp), br=1+.06*Math.sin(t*2.2);
-      var far=(MOB?.30:.38)*W, near=(MOB?.14:.10)*W, off=far+(near-far)*e1; off=off+((R+1)-off)*e2; off=off+((MOB?.30:.14)*W-off)*sp;
-      var ax=(W/2-off)/W, bx=(W/2+off)/W, ay=y0-(.06*sp);
-      // smiles appear as they approach
-      var sm=ez(seg(p,.10,.30));
-      // clink ripples: only while the two are touching
-      var touch=seg(p,.49,.52)*(1-seg(p,.68,.74));
-      if(touch>.01){ for(var r=0;r<3;r++){var ph=((t*.7)+r/3)%1; x.strokeStyle=COL+((1-ph)*.5*touch)+')';x.lineWidth=2;x.beginPath();x.arc(W/2,ay*H,R*1.6+ph*Math.min(W,H)*.42,0,6.2832);x.stroke()} }
-      // the line between them once connected
-      var ln=seg(p,.50,.56); if(ln>.01&&sp>.01){x.strokeStyle=COL+(.5*S.duet)+')';x.lineWidth=1.5;x.beginPath();x.moveTo(ax*W+R,ay*H);x.lineTo(bx*W-R,ay*H);x.stroke()}
-      [[ax,1],[bx,-1]].forEach(function(o,idx){ var px=o[0]*W,py=ay*H+Math.sin(t*1.6+idx*2)*4*(1-touch);
-        dot(px,py,R*br,.95*S.duet,true);
-        if(sm>.01){x.strokeStyle='rgba(255,255,255,'+(sm*S.duet)+')';x.lineWidth=R*.14;x.lineCap='round';x.beginPath();x.arc(px,py-R*.05,R*.5,.18*Math.PI,.82*Math.PI);x.stroke();
-          x.fillStyle='rgba(255,255,255,'+(sm*S.duet)+')';x.beginPath();x.arc(px-R*.32,py-R*.22,R*.09,0,6.2832);x.arc(px+R*.32,py-R*.22,R*.09,0,6.2832);x.fill()} });
-    }
-    if(S.field>.01){ var pos=[]; for(i=0;i<FN;i++){d=F[i];var fx=(d.x+Math.sin(t*.3+d.ph)*d.dx)*W,fy=(d.y+Math.cos(t*.26+d.ph)*d.dy)*H;pos.push([fx,fy]);d._x=fx;d._y=fy;dot(fx,fy,d.r,(.14+.12*Math.sin(t*1.4+d.ph*3))*S.field,false)}
-      if(hop.path){hop.t+=1/60;var q=Math.min(1,hop.t/hop.dur),n=hop.path.length-1,fq=q*n;x.lineWidth=1;
-        for(i=0;i<n;i++){var a=hop.path[i],b=hop.path[i+1],sg=Math.max(0,Math.min(1,fq-i));if(sg<=0)break;var tr=Math.max(0,1-(fq-i-sg)*.5);
-          x.strokeStyle=COL+(.45*sg*tr*S.field)+')';x.beginPath();x.moveTo(a._x,a._y);x.lineTo(a._x+(b._x-a._x)*sg,a._y+(b._y-a._y)*sg);x.stroke();if(sg>=1)dot(b._x,b._y,2.8,.7*tr*S.field,true)}
-        if(hop.t>hop.dur+.8)hop.path=null} }
-  });
-  // the pinned story
-  var beats=gsap.utils.toArray('.beat'), bubs=gsap.utils.toArray('.sbubs .b'), pr=gsap.utils.toArray('.prog i');
-  function show(el,v){el.style.opacity=v;el.style.transform='translateY('+((1-v)*26)+'px)'}
-  function story(p){ S.p=p;
-    show(beats[0],Math.min(seg(p,0,.05),1-seg(p,.28,.34))); show(beats[1],Math.min(seg(p,.36,.42),1-seg(p,.62,.68))); show(beats[2],seg(p,.70,.76));
-    [[.78],[.85],[.92]].forEach(function(o,i){var v=ez(seg(p,o[0],o[0]+.06));bubs[i].style.opacity=v;bubs[i].style.transform='translateY('+((1-v)*14)+'px) scale('+(.96+.04*v)+')'});
-    var cur=p<.35?0:p<.69?1:2; pr.forEach(function(e,i){e.classList.toggle('on',i===cur)}); }
-  if(beats.length) story(0);
-  if(document.querySelector('.story')) ScrollTrigger.create({trigger:'.story',start:'top top',end:'+=170%',pin:'.stage',scrub:.5,
-    snap:{snapTo:[0,.18,.53,.99,1],duration:{min:.25,max:.7},delay:.12,ease:'power1.inOut'},
-    onUpdate:function(s){story(s.progress)},onToggle:function(s){S.duetT=s.isActive?1:0}});
-  // chapters
-  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom 30%',onToggle:function(s){S.dustT=s.isActive?1:0}});
-  var nav=document.getElementById('nav');
-  document.querySelectorAll('[data-bg]').forEach(function(el){var bg=el.getAttribute('data-bg'),dark=el.hasAttribute('data-dark');
-    ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 45%',onToggle:function(s){ if(s.isActive) gsap.to('body',{backgroundColor:SEV.css(bg),duration:.9,ease:'power1.out',overwrite:'auto'});
-      if(s.isActive)SEV.key=bg; if(dark){DARK=s.isActive;S.fieldT=s.isActive?1:0;document.body.classList.toggle('dark',s.isActive)} }});
-    if(dark) ScrollTrigger.create({trigger:el,start:'top 64px',end:'bottom 64px',onToggle:function(s){nav.classList.toggle('dark',s.isActive)}}); });
-  // margins: left rail text slides with the scroll, right rail shows where you are
-  gsap.to('.strip-w',{yPercent:-45,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.6}});
-  var idx=document.querySelector('.idx'); gsap.utils.toArray('main > section').forEach(function(sec){var d=document.createElement('i');idx.appendChild(d);
-    ScrollTrigger.create({trigger:sec,start:'top 50%',end:'bottom 50%',onToggle:function(s){d.classList.toggle('on',s.isActive)}})});
-  // full-bleed say.hello band: two rows sliding opposite ways
-  // headlines travel with the scroll, not after it
-  gsap.fromTo('.fam-grid .prod',{y:function(i){return 60+i*50}},{y:0,ease:'none',stagger:0,scrollTrigger:{trigger:'.fam-grid',start:'top 100%',end:'top 45%',scrub:.5}});
-  // small touches
-  gsap.from('.hero-c > *',{y:22,opacity:0,duration:1.1,ease:'power3.out',stagger:.1,delay:.1,clearProps:'all'});
-  gsap.from('.hero-stage .phone',{y:120,opacity:0,duration:1.5,ease:'power3.out',delay:.35,clearProps:'opacity'});
-  gsap.to('.hero-stage .phone',{y:-90,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  if(!MOB) gsap.utils.toArray('.ex').forEach(function(e,i){gsap.fromTo(e,{y:[40,80,120][i]},{y:0,ease:'none',scrollTrigger:{trigger:'.exhibits',start:'top 100%',end:'top 50%',scrub:.6}})});
-    gsap.from('.globe-box',{scale:.8,opacity:0,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:'#tech',start:'top 60%'}});
-  gsap.from('.final',{scale:.94,ease:'none',scrollTrigger:{trigger:'.final',start:'top 95%',end:'top 45%',scrub:true}});
-  ScrollTrigger.sort(); ScrollTrigger.refresh(); addEventListener('load',function(){ScrollTrigger.refresh()});
-})();
-</script>
-<script>
-/* Gentle lock. When scrolling stops within reach of the start of a section, the page settles exactly on it.
-   Nothing happens in the middle of a long section, so long sections still scroll freely. Desktop only. */
-(function(){
-  // Gentle section lock. It only helps you forward: when you stop just short of a block, it brings that whole block into view.
-  // It never pulls you back while you are reading.
-  if(!matchMedia('(hover:hover) and (min-width:900px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var NAV=64, AHEAD=220, BEHIND=36, timer=null, busy=false, lastY=window.scrollY, dir=1;
-  var SEL='main>section:not(.hello),.exhibits,#survey,.stats,.thesis,.ways,.film,.sfacts,.whatif,.people,.about-box';
-  function points(){ var vh=window.innerHeight, avail=vh-NAV, out=[];
-    [].forEach.call(document.querySelectorAll(SEL),function(el){ var r=el.getBoundingClientRect(); if(r.height<40) return;
-      var top=r.top+window.scrollY, pad=r.height<avail?Math.min(56,(avail-r.height)/2):0;
-      out.push(Math.max(0,Math.round(top-NAV-pad))) });
-    out.sort(function(x,y){return x-y}); return out.filter(function(v,i){return i===0||v-out[i-1]>90}) }
-  function settle(){ if(busy) return; var y=window.scrollY, P=points(), best=null;
-    if(y+window.innerHeight>=document.documentElement.scrollHeight-4) return;
-    P.forEach(function(p){ var d=(p-y)*dir; if(d>1&&d<=AHEAD&&(best===null||d<(best-y)*dir)) best=p });
-    if(best===null) P.forEach(function(p){ var d=(y-p)*dir; if(d>1&&d<=BEHIND) best=p });
-    if(best===null) return;
-    busy=true; window.scrollTo({top:best,behavior:'smooth'}); setTimeout(function(){busy=false; lastY=window.scrollY},650) }
-  window.addEventListener('scroll',function(){ var y=window.scrollY; if(!busy&&y!==lastY){dir=y>lastY?1:-1} lastY=y; if(busy) return; clearTimeout(timer); timer=setTimeout(settle,170) },{passive:true});
-})();
-</script>
-</body>
-</html>
+</body></html>
