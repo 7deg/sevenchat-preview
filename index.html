@@ -707,6 +707,34 @@ html[data-pal] .about-box h2 .t{background:linear-gradient(90deg,#045A7C 0%,#009
 .pstat span{font-size:14.5px;line-height:1.35;color:var(--ink-2,#56666D)}
 .pstat a{grid-column:1/-1;margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--teal);text-decoration:underline;text-decoration-color:rgba(0,111,143,.3);text-underline-offset:3px}
 .pstat a span{font-size:inherit;color:inherit}
+/* hero: our own screen */
+.hero-stage .phone{background:#0b0f11;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 30px 70px -24px rgba(5,43,61,.5)}
+.phone .screen.shot{background:#000;display:block}.phone .screen.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+/* modes switch */
+.modesec{text-align:center}.modesec .lede{margin:12px auto 0}.modesec .wrap{max-width:980px}
+.msw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:30px auto 0;padding:5px;border-radius:99px;background:var(--teal-100);box-shadow:inset 0 0 0 1px var(--hair)}
+.msw button{all:unset;position:relative;z-index:1;cursor:pointer;padding:12px 30px;font-size:16px;font-weight:500;color:var(--teal-deep);text-align:center;min-width:110px;transition:color .3s ease}
+.msw button[aria-pressed="true"]{color:#fff}
+.msw i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--teal);transition:transform .35s cubic-bezier(.3,.8,.3,1),background .35s ease}
+.msw:has(button[data-m="pro"][aria-pressed="true"]) i{transform:translateX(100%);background:#052B3D}
+.msw button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:99px}
+.mpan{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;text-align:left}
+.mp{border-radius:28px;padding:clamp(24px,2.6vw,38px);background:#fff;box-shadow:inset 0 0 0 1px var(--hair);cursor:pointer;opacity:.42;transform:scale(.975);transition:opacity .35s ease,transform .35s ease,box-shadow .35s ease,background .35s ease,color .35s ease}
+.mp .mk{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0}
+.mp h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;margin:10px 0 0}
+.mp p:not(.mk){font-size:16.5px;line-height:1.5;color:var(--ink-2,#56666D);margin:10px 0 0}
+.mp ul{list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:0;margin:22px 0 0}
+.mp li{font-size:14px;padding:8px 14px 8px 34px;border-radius:99px;background:var(--teal-100);color:var(--teal-deep);position:relative}
+.mp li::before{content:"";position:absolute;left:13px;top:50%;width:11px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(-45deg)}
+.mp li.n{background:rgba(255,255,255,.1);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.5)}
+.mp li.n::before{width:11px;height:0;border-left:0;transform:translateY(-50%)}
+.mpan[data-mode="open"] .mp.open,.mpan[data-mode="pro"] .mp.pro{opacity:1;transform:none}
+.mpan[data-mode="open"] .mp.open{box-shadow:inset 0 0 0 2px var(--teal),0 24px 50px -30px rgba(0,111,143,.45)}
+.mp.pro{background:#052B3D;color:#fff}.mp.pro .mk{color:#7BEAF4}.mp.pro p:not(.mk){color:#C9DCE2}.mp.pro li{color:#D3E0E4}
+.mpan[data-mode="pro"] .mp.pro{box-shadow:inset 0 0 0 2px #4FDDEB,0 24px 50px -30px rgba(5,43,61,.7)}
+@media(max-width:760px){.mpan{grid-template-columns:1fr}}
+.consent .lede.bye{margin-top:14px}.consent .lede.bye b{color:var(--ink);font-weight:600}
+.consent .wrap{max-width:46rem}
 </style>
 </head>
 <body>
@@ -727,7 +755,7 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
   <a class="brand" href="#top" aria-label="SevenChat home"><span class="m">7<sup>°</sup></span>SevenDegrees</a>
   <input type="checkbox" id="mnav" class="mnav" aria-label="Open the menu"><label for="mnav" class="mbtn" aria-hidden="true"><i></i><i></i><i></i></label>
   <div class="nav-links" onclick="document.getElementById('mnav').checked=false">
-    <a href="#why">Why</a><a href="#help">How it helps</a><a href="#how">How it works</a><a href="#security">Security</a><a href="seven-technology.html">Technology</a><a href="seven-contact.html">Contact</a><a href="seven-art.html">Artists</a>
+    <a href="#help">How it works</a><a href="#security">Security</a><a href="seven-technology.html">Technology</a><a href="seven-contact.html">Contact</a><a href="seven-soon.html">Coming soon</a>
     <a class="btn" href="#get">Get the app</a>
   </div>
 </div></nav>
@@ -741,23 +769,12 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
     <p class="lede hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
     <div class="cta">
       <a class="btn" href="#get">Get SevenChat</a>
-      <a class="link" href="#why">See why it matters <span aria-hidden="true">↓</span></a>
+      <a class="link" href="#help">See how it works <span aria-hidden="true">↓</span></a>
     </div>
   </div>
   <div class="hero-stage">
-  <div class="phone" aria-label="A SevenChat group conversation" role="img">
-    <div class="screen">
-      <div class="bar"><div class="av">G</div><div><b>Goa trip 🌴</b><small>6 people · 0 numbers shared</small></div></div>
-      <div class="msgs" id="msgs">
-        <div class="b sys">Riya joined with a clink</div>
-        <div class="b them"><span class="who">Arjun</span>who's booking the scooters?</div>
-        <div class="b them"><span class="who">Riya</span>me! also hi everyone 👋</div>
-        <div class="b me">wait, do I need to save all your numbers?</div>
-        <div class="b them"><span class="who">Arjun</span>nope. there aren't any 😌</div>
-        <div class="b me">say.hello to that</div>
-      </div>
-      <div class="compose">Message</div>
-    </div>
+  <div class="phone" >
+    <div class="screen shot"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, with the words Scan to say.hello and a seven-digit code to share" width="590" height="1280"></div>
   </div>
   </div>
 </section>
@@ -765,70 +782,6 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
 <!-- SAY.HELLO -->
 <section class="hello" aria-label="say hello in many languages" data-bg="page">
   <div class="mq a" aria-hidden="true"><span>say<i>.</i>hello</span> <span>say<i>.</i>namaste</span> <span>say<i>.</i>namaskara</span> <span>say<i>.</i>vanakkam</span> <span>say<i>.</i>marhaba</span> <span>say<i>.</i>hola</span> <span>say<i>.</i>hello</span> <span>say<i>.</i>namaste</span> <span>say<i>.</i>namaskara</span> <span>say<i>.</i>vanakkam</span> <span>say<i>.</i>marhaba</span> <span>say<i>.</i>hola</span></div>
-</section>
-
-<!-- PROBLEM -->
-<section class="problem" id="why" data-bg="soft">
-  <div class="wrap intro">
-<h2 data-r>Your phone number was meant for calls.<br><span>It became the key to you.</span></h2>
-    <p class="lede" data-r>Every group you join hands it to everyone inside. From there it gets saved, sold and misused. You can't take it back.</p>
-  </div>
-  <div class="exhibits" aria-label="Three illustrations of the problem">
-    <figure class="ex" data-r>
-      <div class="pphone" role="img" aria-label="A group information screen where every member's phone number is visible"><div class="ps">
-        <div class="ph-bar"><b>Group info</b></div>
-        <div class="ph-g"><span class="pav big">O</span><b>Office · All hands</b><small>312 members</small></div>
-        <div class="pr you"><span class="pav">Y</span><span class="pt"><b>You</b><small>visible to 311 people</small></span><span class="pn">+91 98••• ••731</span></div><div class="pr "><span class="pav">R</span><span class="pt"><b>Rakesh · Admin</b><small>Facilities</small></span><span class="pn">+91 99••• ••402</span></div><div class="pr "><span class="pav">?</span><span class="pt"><b>~Vik</b><small></small></span><span class="pn">+91 70••• ••118</span></div><div class="pr "><span class="pav">P</span><span class="pt"><b>Priya</b><small>HR</small></span><span class="pn">+91 98••• ••655</span></div><div class="pr "><span class="pav">?</span><span class="pt"><b>~D</b><small></small></span><span class="pn">+91 88••• ••090</span></div><div class="pr "><span class="pav">S</span><span class="pt"><b>Suresh</b><small>Vendor · canteen</small></span><span class="pn">+91 81••• ••377</span></div><div class="pr "><span class="pav">+</span><span class="pt"><b>307 more</b><small>all can see your number</small></span><span class="pn"></span></div>
-      </div></div>
-      <figcaption><b>Everyone in the office has it.</b>Join one work group and 311 people can save your number. Change jobs, and they still have it.</figcaption>
-    </figure>
-    <figure class="ex" data-r>
-      <div class="pphone" role="img" aria-label="Messages from an unknown number that keeps contacting you after being blocked"><div class="ps chat">
-        <div class="ph-bar"><span class="pav">?</span><span><b>+91 70••• ••118</b><small>Not in your contacts</small></span></div>
-        <div class="pm">hey</div><div class="pm">got your number from the office group 🙂</div><div class="pm">why no reply?</div><div class="pm">i can see you're online</div>
-        <div class="psys">You blocked this number</div>
-        <div class="ph-bar second"><span class="pav">?</span><span><b>+91 63••• ••552</b><small>New number · not in your contacts</small></span></div>
-        <div class="pm">why did you block me</div>
-      </div></div>
-      <figcaption><b>Block them. They come back.</b>A block stops one number. They return with a new, unknown number. Yours is still out there.</figcaption>
-    </figure>
-    <figure class="ex" data-r>
-      <div class="pphone" role="img" aria-label="A chat list crowded with advertising messages"><div class="ps">
-        <div class="ph-bar"><b>Chats</b></div>
-        <div class="pr "><span class="pav">L</span><span class="pt"><b>LoanKart ✓</b><small>Pre-approved ₹5,00,000! Tap to claim</small></span><span class="pn"><i>Ad</i></span></div><div class="pr "><span class="pav">M</span><span class="pt"><b>MegaMart Deals</b><small>70% OFF ends tonight. Shop now</small></span><span class="pn"><i>Ad</i></span></div><div class="pr real"><span class="pav">A</span><span class="pt"><b>Amma</b><small>call me when you are free</small></span><span class="pn"></span></div><div class="pr "><span class="pav">C</span><span class="pt"><b>CardPlus Offers</b><small>You are eligible for a lifetime free…</small></span><span class="pn"><i>Ad</i></span></div><div class="pr "><span class="pav">T</span><span class="pt"><b>TravelBee</b><small>Goa from ₹2,999. Only today</small></span><span class="pn"><i>Ad</i></span></div><div class="pr "><span class="pav">?</span><span class="pt"><b>+91 81••• ••377</b><small>Dear customer, your KYC will expire…</small></span><span class="pn"></span></div><div class="pr "><span class="pav">B</span><span class="pt"><b>BigBazaar Fresh</b><small>Weekend savings are here</small></span><span class="pn"><i>Ad</i></span></div>
-      </div></div>
-      <figcaption><b>Your inbox became an ad slot.</b>Sellers, lenders and scammers all find you the same way. One real message, six you never asked for.</figcaption>
-    </figure>
-  </div>
-  <p class="fine wrap">Illustrations. Names, brands and numbers are invented.</p>
-  <div class="wrap evidence" id="evidence">
-    <div class="intro"><h2 data-r class="dotted">the problem<span class="t">.measured</span></h2>
-    <p class="lede" data-r>We asked people ourselves. Then we checked the national numbers. Spam, harassment and many scams begin the same way: a stranger has your number.</p></div>
-    <div class="survey" id="survey">
-      <div class="sv-l" data-r>
-        <p class="kicker">Our own survey</p>
-        <p class="big">8 in 10</p>
-        <p class="what">people we asked had at least one of these happen in the last three months.</p>
-        <p class="src plain">SevenDegrees survey, 30 September to 6 October 2026. 362 responses from our wider network in India, most aged 25 and over. It is not a national sample.</p>
-      </div>
-      <div class="sv-r"><div class="bar" data-r><div class="bt"><b>58%</b><span>were messaged on WhatsApp by people they don't know</span></div><div class="tr"><i style="--w:58%"></i></div></div><div class="bar" data-r><div class="bt"><b>50%</b><span>were added to groups without being asked</span></div><div class="tr"><i style="--w:50%"></i></div></div><div class="bar" data-r><div class="bt"><b>30%</b><span>had their number used or shared without permission</span></div><div class="tr"><i style="--w:30%"></i></div></div><div class="bar" data-r><div class="bt"><b>13%</b><span>were contacted again by someone they had blocked, from a new number</span></div><div class="tr"><i style="--w:13%"></i></div></div></div>
-      <div class="sv-b">
-        <div data-r><b>1 in 3</b><span>met someone they wanted to stay in touch with, and did not want to give their number.</span></div>
-        <div data-r><b>43%</b><span>want colleagues to reach them without their number. 37% said sellers and delivery. 32% said neighbours.</span></div>
-        <div data-r><b>53%</b><span>said yes to an app where people reach you without your number and everyone is ID-verified. 30% said maybe.</span></div>
-      </div>
-    </div>
-    <h3 class="cases-h nat" data-r>The national picture.</h3>
-    <div class="stats"><div class="stat" data-r><p class="num">97%</p><p class="what">of mobile users surveyed in India get spam calls every day. 79% get three or more.</p><a class="src" href="https://newsmeter.in/data-stories/97-of-mobile-users-report-receiving-pesky-calls-every-day-localcircles-771590" target="_blank" rel="noopener">LocalCircles survey, July 2026. 40,000+ responses, 325 districts <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">96%</p><p class="what">of WhatsApp users surveyed in India get promotional messages every day.</p><a class="src" href="https://www.business-standard.com/technology/tech-news/whatsapp-spam-promotional-messages-daily-users-india-digital-privacy-126020400369_1.html" target="_blank" rel="noopener">LocalCircles survey, February 2026. 42,000 responses <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">8 in 10</p><p class="what">women surveyed in India had received harassment or nuisance calls and messages.</p><a class="src" href="https://www.deccanherald.com/india/8-out-of-10-women-in-india-have-faced-harassment-via-calls-sms-truecaller-810924.html" target="_blank" rel="noopener">Truecaller report, 2020 <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">₹55,050 crore</p><p class="what">or more, reported lost to financial cyber fraud in India from 2021 to 2025, across 65.89 lakh complaints.</p><a class="src" href="https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf" target="_blank" rel="noopener">Ministry of Home Affairs, Lok Sabha, 21 July 2026 <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">₹4,005 crore</p><p class="what">reported lost by senior citizens in 2025, in 1,03,488 complaints. That is about ₹3.87 lakh each.</p><a class="src" href="https://newsreel.asia/articles/india-digital-economy-cyber-fraud-protection-senior-citizens" target="_blank" rel="noopener">Ministry of Home Affairs, Rajya Sabha, August 2026 <span aria-hidden="true">↗</span></a></div><div class="stat" data-r><p class="num">3.5 billion</p><p class="what">accounts confirmed by researchers who simply tried phone numbers on WhatsApp. The flaw is now fixed.</p><a class="src" href="https://www.univie.ac.at/en/news/detail/forscherinnen-entdecken-grosse-sicherheitsluecke-in-whatsapp" target="_blank" rel="noopener">University of Vienna and SBA Research, 2025 <span aria-hidden="true">↗</span></a></div></div>
-    <p class="fine" data-r>Survey figures describe the people surveyed. Government figures count reported cases only.</p>
-  </div>
-  <div class="wrap thesis">
-    <h2 data-r>Reaching you and having your number are two different things.<br><span class="t">You should control both.</span></h2>
-    <div class="two">
-      <div data-r><p class="kicker">Who can reach you</p><p>Only people you have let in. A clink, a scan or a code you chose to share. Nobody gets in without your yes.</p></div>
-      <div data-r><p class="kicker">What they hold</p><p>A connection to you. Never a number, never a username. End it, and it is gone for both of you.</p></div>
-    </div>
-  </div>
 </section>
 
 <!-- STOP THE NOISE -->
@@ -856,17 +809,25 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
   </div>
 </div></section>
 
-<!-- FILM -->
-<section id="how" class="filmsec" data-bg="page"><div class="wrap">
-  <h2 data-r>Smile. Clink. <span class="t">Chat.</span></h2>
-  <p class="lede" data-r>All four ways, in 30 seconds.</p>
-  <div class="film" data-r><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
+<!-- MODES -->
+<section class="modesec" id="modes" data-bg="page"><div class="wrap">
+  <h2 data-r>Two modes. <span class="t">You choose for every chat.</span></h2>
+  <p class="lede" data-r>Change it any time.</p>
+  <div class="msw" id="msw" data-r role="group" aria-label="Choose a chat mode"><i aria-hidden="true"></i>
+    <button type="button" data-m="open" aria-pressed="true">Open</button><button type="button" data-m="pro" aria-pressed="false">Protected</button></div>
+  <div class="mpan" id="mpan" data-mode="open" data-r>
+    <div class="mp open" data-m="open"><p class="mk">Open</p><h3>For friends and family.</h3><p>Save, forward and share the usual way. Right for the people you trust.</p>
+      <ul><li class="y">Save</li><li class="y">Forward</li><li class="y">Share</li></ul></div>
+    <div class="mp pro" data-m="pro"><p class="mk">Protected</p><h3>For people you have just met.</h3><p>What you send stays in the chat. Right for work, sellers and strangers.</p>
+      <ul><li class="n">Save</li><li class="n">Forward</li><li class="n">Screenshot</li></ul></div>
+  </div>
 </div></section>
 
 <!-- CONSENT -->
 <section class="consent" id="consent"><div class="wrap">
 <h2 data-r>Consent is <u>absolute.</u></h2>
   <p class="lede" data-r>Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
+  <p class="lede bye" data-r>And you can take it back. <b>say.bye</b> is our block. One tap ends it for both of you, for good. They can't come back under a new name.</p>
 </div></section>
 
 <!-- SECURITY (with the mesh globe) -->
@@ -914,18 +875,7 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
     <p>We are rebuilding how people connect, starting from calm and consent. Chat comes first. Then everything else you use a number for.</p>
     <p class="core">Calm. Secure. <span>Communication.</span></p>
     <p class="sig">Seven<b>Chat</b>. Made with love in India, for the world.</p>
-    <p class="about-cta"><a class="link" href="seven-contact.html">Contact us <span aria-hidden="true">→</span></a></p>
-  </div>
-</div></section>
-
-<!-- FAMILY -->
-<section id="family" data-bg="page" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
-  <div class="fam-grid">
-    <div class="prod live" data-r><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></div><h3><i>Seven</i>Chat</h3><p>Private by design.</p><span class="tag"><svg viewBox="0 0 12 12"><path d="M2 6.500l2.500 2.500L10 3.500"/></svg>iPhone and Android</span></div>
-        <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 10h5a1 1 0 0 1 1 1v10M2.500 21h19M7.500 8h3M7.500 12h3M7.500 16h3M17 14h.01M17 17.500h.01"/></svg></div><p class="hang long" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>E</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>E</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
-    <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4" stroke-dasharray="1.500 2.500"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>M</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
-    <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.500-4-6-3-4.500 0M12 7c1.500-4 6-3 4.500 0"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>G</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
-    <div class="prod soon" data-r aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M9 8c4.500 0 4.500 6 0 6l4.500 4"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>P</b><i></i><b>Y</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div>
+    <p class="about-cta"><a class="link" href="seven-soon.html">See what is coming <span aria-hidden="true">→</span></a></p>
   </div>
 </div></section>
 
@@ -949,7 +899,7 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
 <footer><div class="wrap foot">
   <span class="brand"><span class="m">7<sup>°</sup></span>SevenDegrees</span>
   <span>made with <span class="heart" aria-label="love">♥</span> in india, for the world</span>
-  <span class="foot-l"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="seven-contact.html">Contact</a><a href="seven-art.html">Artists</a><span>© 2026 SevenDegrees</span></span>
+  <span class="foot-l"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="seven-contact.html">Contact</a><a href="seven-soon.html">Coming soon</a><span>© 2026 SevenDegrees</span></span>
 </div></footer>
 
 <script>
@@ -1091,6 +1041,15 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
 /* Gentle lock. When scrolling stops within reach of the start of a section, the page settles exactly on it.
    Nothing happens in the middle of a long section, so long sections still scroll freely. Desktop only. */
 /* scroll lock removed: the page scrolls freely */
+</script>
+<script>
+(function(){ var sw=document.getElementById('msw'), pan=document.getElementById('mpan'); if(!sw||!pan) return; var touched=false, t=null;
+  function set(m){ pan.setAttribute('data-mode',m); [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m?'true':'false')}) }
+  sw.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; touched=true; clearInterval(t); set(b.getAttribute('data-m')) });
+  pan.addEventListener('click',function(e){ var c=e.target.closest('.mp'); if(!c) return; touched=true; clearInterval(t); set(c.getAttribute('data-m')) });
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(function(es,o){ if(es[0].isIntersecting&&!touched){ o.disconnect(); t=setInterval(function(){ if(touched){clearInterval(t);return} set(pan.getAttribute('data-mode')==='open'?'pro':'open') },2600) } },{threshold:.5}).observe(pan);
+})();
 </script>
 </body>
 </html>

@@ -700,6 +700,40 @@ html[data-pal] .about-box h2 .t{background:linear-gradient(90deg,#045A7C 0%,#009
   main>section{padding-top:clamp(72px,8vw,120px);padding-bottom:clamp(72px,8vw,120px)}
   .filmsec .film{max-width:min(100%,calc((100vh - 280px)*16/9));margin-left:auto;margin-right:auto}
 }
+/* one sourced number at the foot of each people card */
+.pstat{margin:24px 0 0!important;padding-top:18px;border-top:1px solid var(--hair);display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+.pstat b{font-size:clamp(26px,2.4vw,34px);font-weight:500;letter-spacing:-.03em;color:var(--teal-deep);white-space:nowrap}
+.pstat span{font-size:14.5px;line-height:1.35;color:var(--ink-2,#56666D)}
+.pstat a{grid-column:1/-1;margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--teal);text-decoration:underline;text-decoration-color:rgba(0,111,143,.3);text-underline-offset:3px}
+.pstat a span{font-size:inherit;color:inherit}
+/* hero: our own screen */
+.hero-stage .phone{background:#0b0f11;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 30px 70px -24px rgba(5,43,61,.5)}
+.phone .screen.shot{background:#000;display:block}.phone .screen.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+/* modes switch */
+.modesec{text-align:center}.modesec .lede{margin:12px auto 0}.modesec .wrap{max-width:980px}
+.msw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:30px auto 0;padding:5px;border-radius:99px;background:var(--teal-100);box-shadow:inset 0 0 0 1px var(--hair)}
+.msw button{all:unset;position:relative;z-index:1;cursor:pointer;padding:12px 30px;font-size:16px;font-weight:500;color:var(--teal-deep);text-align:center;min-width:110px;transition:color .3s ease}
+.msw button[aria-pressed="true"]{color:#fff}
+.msw i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--teal);transition:transform .35s cubic-bezier(.3,.8,.3,1),background .35s ease}
+.msw:has(button[data-m="pro"][aria-pressed="true"]) i{transform:translateX(100%);background:#052B3D}
+.msw button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:99px}
+.mpan{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;text-align:left}
+.mp{border-radius:28px;padding:clamp(24px,2.6vw,38px);background:#fff;box-shadow:inset 0 0 0 1px var(--hair);cursor:pointer;opacity:.42;transform:scale(.975);transition:opacity .35s ease,transform .35s ease,box-shadow .35s ease,background .35s ease,color .35s ease}
+.mp .mk{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0}
+.mp h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;margin:10px 0 0}
+.mp p:not(.mk){font-size:16.5px;line-height:1.5;color:var(--ink-2,#56666D);margin:10px 0 0}
+.mp ul{list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:0;margin:22px 0 0}
+.mp li{font-size:14px;padding:8px 14px 8px 34px;border-radius:99px;background:var(--teal-100);color:var(--teal-deep);position:relative}
+.mp li::before{content:"";position:absolute;left:13px;top:50%;width:11px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(-45deg)}
+.mp li.n{background:rgba(255,255,255,.1);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.5)}
+.mp li.n::before{width:11px;height:0;border-left:0;transform:translateY(-50%)}
+.mpan[data-mode="open"] .mp.open,.mpan[data-mode="pro"] .mp.pro{opacity:1;transform:none}
+.mpan[data-mode="open"] .mp.open{box-shadow:inset 0 0 0 2px var(--teal),0 24px 50px -30px rgba(0,111,143,.45)}
+.mp.pro{background:#052B3D;color:#fff}.mp.pro .mk{color:#7BEAF4}.mp.pro p:not(.mk){color:#C9DCE2}.mp.pro li{color:#D3E0E4}
+.mpan[data-mode="pro"] .mp.pro{box-shadow:inset 0 0 0 2px #4FDDEB,0 24px 50px -30px rgba(5,43,61,.7)}
+@media(max-width:760px){.mpan{grid-template-columns:1fr}}
+.consent .lede.bye{margin-top:14px}.consent .lede.bye b{color:var(--ink);font-weight:600}
+.consent .wrap{max-width:46rem}
 </style>
 
 <script>/*desktop-redirect*/if(matchMedia('(min-width:900px)').matches&&!/[?&]phone=1/.test(location.search)){location.replace('seven.html'+location.hash)}</script>
@@ -782,6 +816,29 @@ body::before,body::after{display:none!important}
 .sig{font-size:14.5px;color:var(--teal-deep);margin:18px 0 0}.sig b{font-weight:600}
 .core{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin:16px 0 0;color:var(--ink)}
 .core span{background:linear-gradient(90deg,#045A7C,#0091B5 45%,#19C3DA);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* hero screen */
+.shotp{margin-top:26px;height:min(36vh,300px);border-radius:26px;overflow:hidden;background:#000;box-shadow:0 22px 44px -24px rgba(5,43,61,.6)}
+.shotp img{display:block;width:100%;height:auto;margin-top:-22%}
+/* modes switch */
+.msw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:20px auto 0;padding:5px;border-radius:99px;background:var(--teal-100);align-self:center}
+.msw button{all:unset;position:relative;z-index:1;padding:11px 22px;font-size:15.5px;font-weight:500;color:var(--teal-deep);text-align:center;min-width:96px;transition:color .3s ease}
+.msw button[aria-pressed="true"]{color:#fff}
+.msw i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--teal);transition:transform .35s cubic-bezier(.3,.8,.3,1),background .35s ease}
+.msw:has(button[data-m="pro"][aria-pressed="true"]) i{transform:translateX(100%);background:#052B3D}
+.mpan{display:grid;gap:10px;margin-top:18px;text-align:left}
+.mp{border-radius:22px;padding:16px 18px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair);opacity:.4;transform:scale(.975);transition:opacity .35s ease,transform .35s ease,box-shadow .35s ease}
+.mp .mk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0}
+.mp h3{font-size:19px;font-weight:500;letter-spacing:-.01em;margin:6px 0 0}.mp p:not(.mk){font-size:14.5px;line-height:1.4;color:var(--ink-2,#56666D);margin:5px 0 0}
+.mp ul{list-style:none;display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:12px 0 0}
+.mp li{font-size:12.5px;padding:6px 11px;border-radius:99px;background:var(--teal-100);color:var(--teal-deep)}
+.mp li.n{background:rgba(255,255,255,.1);text-decoration:line-through}
+.mpan[data-mode="open"] .mp.open,.mpan[data-mode="pro"] .mp.pro{opacity:1;transform:none}
+.mpan[data-mode="open"] .mp.open{box-shadow:inset 0 0 0 2px var(--teal)}
+.card .mp li::before{display:none}.card .mp{cursor:pointer}.card .mpan{grid-template-columns:1fr}
+.mp.pro{background:#052B3D;color:#fff}.mp.pro .mk{color:#7BEAF4}.mp.pro p:not(.mk){color:#C9DCE2}.mp.pro li{color:#D3E0E4}
+.mpan[data-mode="pro"] .mp.pro{box-shadow:inset 0 0 0 2px #4FDDEB}
+.card#modes{text-align:center}
+.card .sub.bye{margin-top:12px}.card .sub.bye b{color:#fff;font-weight:600}
 /* get */
 .card.get{text-align:center;align-items:center}
 .card.get>svg{width:min(78%,300px);height:auto;fill:#7BEAF4}
@@ -863,7 +920,7 @@ body::before,body::after{display:none!important}
   <a class="brand" href="#top" aria-label="SevenDegrees home"><span class="m">7<sup>°</sup></span>SevenDegrees</a>
   <input type="checkbox" id="mnav" class="mnav" aria-label="Open the menu"><label for="mnav" class="mbtn" aria-hidden="true"><i></i><i></i><i></i></label>
   <div class="nav-links" onclick="document.getElementById('mnav').checked=false">
-    <a href="#why">Why</a><a href="#help">How to connect</a><a href="#security">Security</a><a href="#safe">Who it protects</a><a href="seven-technology.html">Technology</a><a href="seven-contact.html">Contact</a><a href="seven-art.html">Artists</a>
+    <a href="#help">How it works</a><a href="#security">Security</a><a href="seven-technology.html">Technology</a><a href="seven-contact.html">Contact</a><a href="seven-soon.html">Coming soon</a>
     <a class="btn" href="#get">Get the app</a>
   </div>
 </div></nav>
@@ -875,22 +932,8 @@ body::before,body::after{display:none!important}
   <h1>Stop <em>the noise.</em></h1>
   <p class="hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
   <a class="btn" href="#get">Get SevenChat</a></div>
-  <div class="cb"><div class="mc" aria-hidden="true">
-    <div class="hd"><i>G</i><div>Goa trip 🌴<small>6 people · 0 numbers shared</small></div></div>
-    <p>who's booking the scooters?</p><p>me! also hi everyone 👋</p><p class="me">wait, do I need to save all your numbers?</p>
-  </div></div>
+  <div class="cb"><div class="shotp"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, and a seven-digit code to share" width="590" height="1280"></div></div>
   <span class="nudge" aria-hidden="true"><i class="np">swipe up</i><i class="nd">scroll</i></span>
-</section>
-
-<section class="card tint" id="why">
-  <div class="ca"><h2>Block them. <span class="t">They come back.</span></h2>
-  <p class="bigno" style="font-size:clamp(60px,19vw,84px);margin-top:16px">8 in 10</p>
-  <p class="sub" style="margin-top:6px">people we asked had this happen in the last three months.</p></div>
-  <div class="cb">  <div class="mbar"><b>58%</b><span>messaged by people they don't know</span><u style="--w:58%"></u></div>
-  <p class="fine2">SevenDegrees survey, 30 September to 6 October 2026. 362 responses from our wider network in India. It is not a national sample.</p>
-  <div class="natl"><b>₹55,050 crore</b><span>or more, reported lost to financial cyber fraud in India, 2021 to 2025.</span>
-    <a href="https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf" target="_blank" rel="noopener">Ministry of Home Affairs, Lok Sabha, 21 July 2026 ↗</a></div>
-  <a class="more" href="seven.html?full=1#evidence">See all the evidence →</a></div>
 </section>
 
 <section class="card noise" id="noise">
@@ -909,16 +952,19 @@ body::before,body::after{display:none!important}
   </ul>
 </section>
 
-<section class="card one" id="how">
-  <p class="kicker">The 30 second version</p>
-  <h2>Smile. Clink. <span class="t">Chat.</span></h2>
-  <div class="mfilm"><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
-  <p class="fine2">Turn the sound on. Clink requires UWB. Without UWB, tap the same word.</p>
+<section class="card one" id="modes">
+  <h2>Two modes. <span class="t">You choose for every chat.</span></h2>
+  <div class="msw" id="msw" role="group" aria-label="Choose a chat mode"><i aria-hidden="true"></i><button type="button" data-m="open" aria-pressed="true">Open</button><button type="button" data-m="pro" aria-pressed="false">Protected</button></div>
+  <div class="mpan" id="mpan" data-mode="open">
+    <div class="mp open" data-m="open"><p class="mk">Open</p><h3>For friends and family.</h3><p>Save, forward and share the usual way.</p><ul><li class="y">Save</li><li class="y">Forward</li><li class="y">Share</li></ul></div>
+    <div class="mp pro" data-m="pro"><p class="mk">Protected</p><h3>For people you have just met.</h3><p>What you send stays in the chat.</p><ul><li class="n">Save</li><li class="n">Forward</li><li class="n">Screenshot</li></ul></div>
+  </div>
 </section>
 
 <section class="card one dk cons" id="consent" data-dk>
   <h2>Consent is <u>absolute.</u></h2>
   <p class="sub">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
+  <p class="sub bye">And you can take it back. <b>say.bye</b> is our block. One tap ends it for both of you, for good.</p>
 </section>
 
 <section class="card dk" id="security" data-dk>
@@ -947,7 +993,7 @@ body::before,body::after{display:none!important}
   <p class="sub v1">The phone number made everyone reachable by anyone. That one design choice gave us spam, scams and strangers in the inbox.</p>
   <p class="sub">We are rebuilding how people connect, starting from calm and consent. Chat comes first. Then everything else you use a number for.</p>
   <p class="core">Calm. Secure. <span>Communication.</span></p></div>
-  <div class="cb"><div class="mgrid"><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 10h5a1 1 0 0 1 1 1v10M2.500 21h19M7.500 8h3M7.500 12h3M7.500 16h3M17 14h.01M17 17.500h.01"/></svg></div><p class="hang long" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>E</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>E</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4" stroke-dasharray="1.500 2.500"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>M</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.500-4-6-3-4.500 0M12 7c1.500-4 6-3 4.500 0"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>G</b><i></i><i></i><b>T</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div><div class="prod soon" aria-label="Coming soon"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M9 8c4.500 0 4.500 6 0 6l4.500 4"/></svg></div><p class="hang" aria-hidden="true"><b>S</b><i></i><i></i><i></i><i></i><b>P</b><i></i><b>Y</b></p><span class="tag"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.500"/><path d="M6 3.500V6l1.800 1.200"/></svg>Coming soon</span></div></div>
+  <div class="cb"><a class="more" href="seven-soon.html">See what is coming →</a>
   <p class="sig">Seven<b>Chat</b>. Made with love in India, for the world.</p></div>
 </section>
 
@@ -959,7 +1005,7 @@ body::before,body::after{display:none!important}
     <input id="em" type="email" name="email" placeholder="your email" autocomplete="email" required>
     <button class="btn" type="submit">Get my invite</button></form>
   <p id="ok" role="status"></p>
-  <div class="mfoot"><a href="seven.html?full=1">The full evidence</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="seven-contact.html">Contact</a><a href="seven-art.html">Artists</a><p>SevenChat is made by SevenDegrees, in India. © 2026</p></div>
+  <div class="mfoot"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="seven-contact.html">Contact</a><a href="seven-soon.html">Coming soon</a><p>SevenChat is made by SevenDegrees, in India. © 2026</p></div>
 </section>
 
 </main>
@@ -986,6 +1032,11 @@ body::before,body::after{display:none!important}
   document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if(!a) return; var t=document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
     e.preventDefault(); scrollToY(topOf(t),true) });
   if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t) scrollToY(topOf(t),false) }
+  (function(){ var sw=document.getElementById('msw'), pan=document.getElementById('mpan'); if(!sw) return; var touched=false, tm=null;
+    function set(m){ pan.setAttribute('data-mode',m); [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m?'true':'false')}) }
+    function pick(e){ var b=e.target.closest('[data-m]'); if(!b) return; touched=true; clearInterval(tm); set(b.getAttribute('data-m')) }
+    sw.addEventListener('click',pick); pan.addEventListener('click',pick);
+    new IntersectionObserver(function(es,o){ if(es[0].isIntersecting&&!touched){ o.disconnect(); tm=setInterval(function(){ if(touched){clearInterval(tm);return} set(pan.getAttribute('data-mode')==='open'?'pro':'open') },2600) } },{root:root,threshold:.5}).observe(pan); })();
   // the form is not connected yet
   document.getElementById('wl').addEventListener('submit',function(e){e.preventDefault();
     var em=document.getElementById('em'), ok=document.getElementById('ok');
