@@ -734,6 +734,18 @@ html[data-pal] .about-box h2 .t{background:linear-gradient(90deg,#045A7C 0%,#009
 @media(max-width:760px){.mpan{grid-template-columns:1fr}}
 .consent .lede.bye{margin-top:14px}.consent .lede.bye b{color:var(--ink);font-weight:600}
 .consent .wrap{max-width:46rem}
+/* introducing, after the problem */
+.hero{min-height:0!important}.hero .hero-c{padding-bottom:clamp(56px,8vw,110px)}
+.intro-g{display:grid;grid-template-columns:1fr auto;gap:clamp(32px,6vw,96px);align-items:center}
+.introsec h2{font-size:clamp(52px,6.4vw,92px)!important;font-weight:300;letter-spacing:-.04em;line-height:1;margin-top:10px}
+.introsec h2 b{font-weight:500}
+.introsec .lede{margin-top:20px;max-width:24em;font-size:clamp(19px,1.7vw,24px)!important;color:var(--ink)}
+.introsec .cta{margin-top:28px}
+.introsec .kicker.intro-k{font-size:16px!important}
+.iph{width:min(300px,62vw);border-radius:44px;padding:10px;background:#0b0f11;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 40px 80px -30px rgba(5,43,61,.55)}
+.iph img{display:block;width:100%;height:auto;border-radius:34px}
+@media(max-width:860px){.intro-g{grid-template-columns:1fr;justify-items:center;text-align:center}.introsec .lede{margin-left:auto;margin-right:auto}}
+@media(min-width:900px) and (max-height:820px){.iph{width:min(260px,62vw)}}
 </style>
 
 <script>/*desktop-redirect*/if(matchMedia('(min-width:900px)').matches&&!/[?&]phone=1/.test(location.search)){location.replace('seven.html'+location.hash)}</script>
@@ -816,6 +828,7 @@ body::before,body::after{display:none!important}
 .sig{font-size:14.5px;color:var(--teal-deep);margin:18px 0 0}.sig b{font-weight:600}
 .core{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin:16px 0 0;color:var(--ink)}
 .core span{background:linear-gradient(90deg,#045A7C,#0091B5 45%,#19C3DA);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.card h2.ih{font-size:clamp(44px,13vw,58px);font-weight:300;letter-spacing:-.04em}.card h2.ih b{font-weight:500}
 /* hero screen */
 .shotp{margin-top:26px;height:min(36vh,300px);border-radius:26px;overflow:hidden;background:#000;box-shadow:0 22px 44px -24px rgba(5,43,61,.6)}
 .shotp img{display:block;width:100%;height:auto;margin-top:-22%}
@@ -928,11 +941,10 @@ body::before,body::after{display:none!important}
 <main class="deck" id="deck" tabindex="-1">
 
 <section class="card" id="top">
-  <div class="ca"><p class="kicker" style="text-transform:none;letter-spacing:.05em;font-size:14px">Introducing <span style="color:var(--ink)">SevenChat</span></p>
-  <h1>Stop <em>the noise.</em></h1>
+  <div class="ca"><h1>Stop <em>the noise.</em></h1>
   <p class="hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
   <a class="btn" href="#get">Get SevenChat</a></div>
-  <div class="cb"><div class="shotp"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, and a seven-digit code to share" width="590" height="1280"></div></div>
+  
   <span class="nudge" aria-hidden="true"><i class="np">swipe up</i><i class="nd">scroll</i></span>
 </section>
 
@@ -945,6 +957,13 @@ body::before,body::after{display:none!important}
   <div class="natl"><b>₹55,050 crore</b><span>or more, reported lost to financial cyber fraud in India, 2021 to 2025.</span>
     <a href="https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf" target="_blank" rel="noopener">Ministry of Home Affairs, Lok Sabha, 21 July 2026 ↗</a></div>
   <a class="more" href="seven.html?full=1#evidence">See all the evidence →</a></div>
+</section>
+
+<section class="card" id="intro">
+  <div class="ca"><p class="kicker" style="text-transform:none;letter-spacing:.05em;font-size:14px">Introducing</p>
+  <h2 class="ih">Seven<b>Chat</b>.</h2>
+  <p class="hsub">A messenger with no phone number. Only the people you chose can reach you.</p></div>
+  <div class="cb"><div class="shotp"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, and a seven-digit code to share" width="590" height="1280"></div></div>
 </section>
 
 <section class="card noise" id="noise">

@@ -735,6 +735,18 @@ html[data-pal] .about-box h2 .t{background:linear-gradient(90deg,#045A7C 0%,#009
 @media(max-width:760px){.mpan{grid-template-columns:1fr}}
 .consent .lede.bye{margin-top:14px}.consent .lede.bye b{color:var(--ink);font-weight:600}
 .consent .wrap{max-width:46rem}
+/* introducing, after the problem */
+.hero{min-height:0!important}.hero .hero-c{padding-bottom:clamp(56px,8vw,110px)}
+.intro-g{display:grid;grid-template-columns:1fr auto;gap:clamp(32px,6vw,96px);align-items:center}
+.introsec h2{font-size:clamp(52px,6.4vw,92px)!important;font-weight:300;letter-spacing:-.04em;line-height:1;margin-top:10px}
+.introsec h2 b{font-weight:500}
+.introsec .lede{margin-top:20px;max-width:24em;font-size:clamp(19px,1.7vw,24px)!important;color:var(--ink)}
+.introsec .cta{margin-top:28px}
+.introsec .kicker.intro-k{font-size:16px!important}
+.iph{width:min(300px,62vw);border-radius:44px;padding:10px;background:#0b0f11;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 40px 80px -30px rgba(5,43,61,.55)}
+.iph img{display:block;width:100%;height:auto;border-radius:34px}
+@media(max-width:860px){.intro-g{grid-template-columns:1fr;justify-items:center;text-align:center}.introsec .lede{margin-left:auto;margin-right:auto}}
+@media(min-width:900px) and (max-height:820px){.iph{width:min(260px,62vw)}}
 </style>
 </head>
 <body>
@@ -764,7 +776,6 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
 <!-- HERO -->
 <section class="hero" id="top" data-bg="page">
   <div class="wrap hero-c">
-    <p class="kicker intro-k">Introducing <b>SevenChat</b></p>
     <h1>Stop <em>the noise.</em></h1>
     <p class="lede hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
     <div class="cta">
@@ -772,12 +783,7 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
       <a class="link" href="#why">See why it matters <span aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <div class="hero-stage">
-  <div class="phone" >
-    <div class="screen shot"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, with the words Scan to say.hello and a seven-digit code to share" width="590" height="1280"></div>
-  </div>
-  </div>
-</section>
+  </section>
 
 <!-- SAY.HELLO -->
 <section class="hello" aria-label="say hello in many languages" data-bg="page">
@@ -847,6 +853,17 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
     </div>
   </div>
 </section>
+
+<!-- INTRODUCING: the answer to the problem -->
+<section class="introsec" id="intro" data-bg="page"><div class="wrap intro-g">
+  <div data-r>
+    <p class="kicker intro-k">Introducing</p>
+    <h2>Seven<b>Chat</b>.</h2>
+    <p class="lede">A messenger with no phone number. Only the people you chose can reach you.</p>
+    <div class="cta"><a class="btn" href="#get">Get SevenChat</a></div>
+  </div>
+  <div class="intro-ph" data-r><div class="iph"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, with the words Scan to say.hello and a seven-digit code to share" width="590" height="1280"></div></div>
+</div></section>
 
 <!-- STOP THE NOISE -->
 <section class="noise" id="noise" data-bg="tint"><div class="wrap noise-g">
