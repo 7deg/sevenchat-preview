@@ -1119,6 +1119,30 @@ main>section.pf-last>.wrap{flex-direction:column;gap:0;align-items:stretch}
 .pf-get form{margin-top:8px}
 .pf-get form input,.pf-get form .btn{padding-top:10px;padding-bottom:10px}
 .pf-get #ok{min-height:0;margin:4px 0 0;font-size:13px}
+
+/* ===== scene 8: every person is verified ===== */
+.pf-stage{height:500vh}
+.pf-under #pf-u4{pointer-events:none}
+.pf-e .kicker{margin:0 0 10px}
+.pf-e h2{max-width:8.4em;font-size:clamp(40px,4.7vw,76px)!important}
+.pf-e .lede{margin-top:clamp(12px,2.4vh,22px);color:var(--ink);max-width:25em}
+.pf-hard{list-style:none;padding:0;margin:clamp(12px,2.6vh,26px) 0 0;max-width:30em;display:grid;gap:clamp(6px,1.2vh,12px)}
+.pf-hard li{background:#052B3D;color:#D3E0E4;border-radius:18px;padding:clamp(10px,1.7vh,16px) clamp(16px,1.5vw,22px);font-size:clamp(14px,1.15vw,17px);line-height:1.4}
+.pf-hard li b{color:#7BEAF4;font-weight:600;font-size:1.12em;margin-right:4px}
+@keyframes pf-block{0%{transform:translateX(0);opacity:0}8%{opacity:1}42%{transform:translateX(76%);opacity:1}50%{transform:translateX(70%)}100%{transform:translateX(0);opacity:0}}
+.pf-flow.in.blk{top:calc(var(--navh) + 40vh)}
+.pf-flow.in.blk .trk b{animation-name:pf-block;animation-duration:3s}
+.pf-flow.in.blk .trk b::after{background:#B3261E;box-shadow:0 0 0 4px rgba(179,38,30,.16)}
+.pf-flow.in.blk .trk::after{background:#052B3D;width:4px}
+.pf-flow.in.blk .fl-h{color:#052B3D}
+.pf-ver .vbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;padding:0 .2em}
+.pf-ver .vshield{width:6.4em;height:6.4em;border-radius:50%;display:grid;place-items:center;background:#0E3A4C;box-shadow:0 0 0 2px #7BEAF4,0 0 2.4em rgba(123,234,244,.35)}
+.pf-ver .vshield svg{width:58%;height:58%;fill:none;stroke:#7BEAF4;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pf-ver .vshield .tick{opacity:0;transition:opacity .4s}
+.pf-ver[data-s="done"] .vshield{background:#7BEAF4}
+.pf-ver[data-s="done"] .vshield svg{stroke:#052B3D}
+.pf-ver[data-s="done"] .vshield .tick{opacity:1}
+.pf-ver .sheet-b{margin:0 .7em;width:calc(100% - 1.4em);box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1199,7 +1223,7 @@ main>section.pf-last>.wrap{flex-direction:column;gap:0;align-items:stretch}
 </div></section>
 
 <div class="pf-stage" id="intro">
-  <i class="pf-snap" style="top:0"></i><i class="pf-snap" id="help" style="top:100vh"></i><i class="pf-snap" id="modes" style="top:200vh"></i><i class="pf-snap" id="consent" style="top:300vh"></i>
+  <i class="pf-snap" style="top:0"></i><i class="pf-snap" id="help" style="top:100vh"></i><i class="pf-snap" id="modes" style="top:200vh"></i><i class="pf-snap" id="consent" style="top:300vh"></i><i class="pf-snap" id="verified" style="top:400vh"></i>
   <div class="pf-pin">
 
     <!-- scene 1: Introducing SevenChat -->
@@ -1270,7 +1294,25 @@ main>section.pf-last>.wrap{flex-direction:column;gap:0;align-items:stretch}
       <div class="ln"><span class="chip">A new connection</span><i class="trk"><b></b></i></div>
     </div>
 
-    <!-- the phone: stays for all four scenes -->
+    <!-- scene 8: every person is verified -->
+    <div class="pf-panel pf-d pf-e" data-pf="4">
+      <p class="kicker">Verified</p>
+      <h2>Every account is <u>one real person.</u></h2>
+      <p class="lede">A new number does not make a new person. Here, nobody gets a second account.</p>
+      <ul class="pf-hard">
+        <li><b>One government ID.</b> Checked once through DigiLocker.</li>
+        <li><b>One person, one account.</b> End it with say.bye and they can't come back under a new name.</li>
+        <li><b>We keep a token.</b> We keep no documents.</li>
+      </ul>
+    </div>
+    <div class="pf-flow in blk" id="pf-flow8" data-pf="4" data-k="1.6" aria-hidden="true">
+      <p class="fl-h">They try again. Same person. Same answer.</p>
+      <div class="ln"><span class="chip">A new number</span><i class="trk"><b></b></i></div>
+      <div class="ln"><span class="chip">A new name</span><i class="trk"><b></b></i></div>
+      <div class="ln"><span class="chip">A second account</span><i class="trk"><b></b></i></div>
+    </div>
+
+    <!-- the phone: stays for all five scenes -->
     <div class="pf-phone">
       <div class="iph" id="scph"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, with the words Scan to say.hello and a seven-digit code to share" width="590" height="1280">
         <div class="scd" id="scd" aria-live="polite">
@@ -1308,6 +1350,16 @@ main>section.pf-last>.wrap{flex-direction:column;gap:0;align-items:stretch}
             <div class="sheet-b keep"><h3>The chat stays.</h3><p>You can say.bye at any time.</p><button type="button" class="scd-b ghost" data-bye="ask">Start again</button></div>
           </div>
         </div>
+        <div class="pf-chat pf-bye pf-ver" id="pf-ver" data-s="ask" aria-hidden="true">
+          <div class="lay">
+            <div class="sb"><span>3:19</span><span>●●●</span></div>
+            <div class="vbody">
+              <span class="vshield" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5l15 6v11c0 10-6.500 17-15 21C15.500 39 9 32 9 22V11z"/><path class="tick" d="M16.500 24.500l5.500 5.500L32 19.500"/></svg></span>
+              <div class="sheet-b ask"><h3>Verify once to join.</h3><p>One government ID, checked through DigiLocker.</p><button type="button" class="scd-b" data-ver="done">Verify with DigiLocker</button></div>
+              <div class="sheet-b done"><h3>Verified. One person, one account.</h3><p>We keep a token. We keep no documents.</p><button type="button" class="scd-b ghost" data-ver="ask">Start again</button></div>
+            </div>
+          </div>
+        </div>
         <div class="pf-tags" id="pf-tags" aria-hidden="true">
           <span data-tag="near" style="top:13.4%">Clink, or tap a word</span>
           <span data-tag="scan" style="top:37%">Scan</span>
@@ -1318,13 +1370,14 @@ main>section.pf-last>.wrap{flex-direction:column;gap:0;align-items:stretch}
         <div id="pf-u1"><button type="button" class="btn scd-try" id="scd-try"><img src="assets/hello-ring.webp" alt="" width="26" height="26">Try the scan</button>
           <p class="scd-note">A demo. Tap it and watch the phone.</p></div>
         <div id="pf-u2" style="opacity:0"><p class="pf-inv">The chats shown are invented examples.</p></div>
+        <div id="pf-u4" style="opacity:0"><p class="pf-inv">A demo. Tap the button on the phone. The screen is an illustration.</p></div>
         <div id="pf-u3" style="opacity:0"><p class="pf-inv">A demo. Tap say.bye on the phone. The chat shown is an invented example.</p></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- scene 8: security -->
+<!-- scene 9: security -->
 <section class="pf-s pf-sec secsec" id="security"><div class="wrap">
   <div class="pf-sectop"><div>  <h2>Sealed on your phone.<br><span class="t">Opened only on theirs.</span></h2>
     <p class="lede">Security on SevenChat is on for everyone, in every chat. There is nothing to switch on.</p></div>
@@ -1344,7 +1397,7 @@ main>section.pf-last>.wrap{flex-direction:column;gap:0;align-items:stretch}
   </div>
 </div></section>
 
-<!-- scene 9: for the people you love, the vision, get SevenChat -->
+<!-- scene 10: for the people you love, the vision, get SevenChat -->
 <section class="pf-s pf-last" id="get"><div class="wrap">
   <div class="pf-head" id="safe"><h2>Safe for <span class="t">the people you love.</span></h2>
     <p class="pf-note">Illustrations. The messages shown are invented examples.</p></div>
@@ -1392,7 +1445,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
   var nav=document.getElementById('nav'), stage=document.querySelector('.pf-stage');
   var parts=[].slice.call(document.querySelectorAll('[data-pf]'));
   var tags=document.getElementById('pf-tags'), chat=document.getElementById('pf-chat');
-  var bye=document.getElementById('pf-bye'), u3=document.getElementById('pf-u3'), sec=document.querySelector('.pf-sec'), u1=document.getElementById('pf-u1'), u2=document.getElementById('pf-u2'), tryBtn=document.getElementById('scd-try');
+  var ver=document.getElementById('pf-ver'), u4=document.getElementById('pf-u4'), bye=document.getElementById('pf-bye'), u3=document.getElementById('pf-u3'), sec=document.querySelector('.pf-sec'), u1=document.getElementById('pf-u1'), u2=document.getElementById('pf-u2'), tryBtn=document.getElementById('scd-try');
   var scd=document.getElementById('scd');
   function cl(v){return v<0?0:v>1?1:v}
 
@@ -1417,8 +1470,8 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var iMax=0;for(i=0;i<=n;i++){if(PTS[i][0]>PTS[iMax][0])iMax=i}
     function fx(f,from,to){for(var k=from;k<=to;k++){if(f(PTS[k]))return k}return to}
     var i1=fx(function(p){return p[0]>.30*W},0,n), i2=fx(function(p){return p[0]>.50*W},0,n), i3=fx(function(p){return p[0]>.68*W},0,n);
-    var i5=fx(function(p){return p[1]<.47*H},iMax,n), i6=fx(function(p){return p[0]<.66*W&&p[1]<.4*H},iMax,n);
-    STOPS=[i1/n,i2/n,i3/n,iMax/n,i5/n,i6/n,.995,1,1,1];
+    var i5=fx(function(p){return p[1]<.47*H},iMax,n), i6=fx(function(p){return p[0]<.70*W&&p[1]<.4*H},iMax,n), i7=fx(function(p){return p[0]<.59*W&&p[1]<.4*H},iMax,n);
+    STOPS=[i1/n,i2/n,i3/n,iMax/n,i5/n,i6/n,i7/n,.995,1,1,1];
     var NB=Math.round(BW/1.05), r=rnd(90210), press=noise1(77);
     BR=[];
     for(var j=0;j<NB;j++){
@@ -1472,7 +1525,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var t=(y-top)/vh;                                                  /* 0 intro, 1 ways, 2 modes */
     for(var i=0;i<parts.length;i++){
       var el=parts[i], n=+el.getAttribute('data-pf'), k=+(el.getAttribute('data-k')||1), d=t-n;
-      if(n===0&&d<0)d=0; if(n===3&&d>0)d=0;                            /* first and last scenes hold while the stage enters and leaves */
+      if(n===0&&d<0)d=0; if(n===4&&d>0)d=0;                            /* first and last scenes hold while the stage enters and leaves */
       var o=cl(1-Math.abs(d)*2.6);
       el.style.opacity=o.toFixed(3);
       el.style.transform='translate3d(0,'+(-d*k*9).toFixed(2)+'vh,0)';
@@ -1483,7 +1536,8 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var ch=cl((t-1.45)/.4); chat.style.opacity=ch.toFixed(3); chat.style.visibility=ch<.01?'hidden':'visible';
     var uo=cl(1-(t-1.15)/.3); u1.style.opacity=uo.toFixed(3); u1.style.visibility=uo<.01?'hidden':'visible'; tryBtn.tabIndex=uo>.5?0:-1;
     var by=cl((t-2.45)/.4); bye.style.opacity=by.toFixed(3); bye.style.visibility=by<.01?'hidden':'visible'; bye.style.pointerEvents=by>.6?'auto':'none';
-    u2.style.opacity=(ch*(1-by)).toFixed(3); u3.style.opacity=by.toFixed(3);
+    var vr=cl((t-3.45)/.4); ver.style.opacity=vr.toFixed(3); ver.style.visibility=vr<.01?'hidden':'visible'; ver.style.pointerEvents=vr>.6?'auto':'none'; if(vr>.6)bye.style.pointerEvents='none';
+    u2.style.opacity=(ch*(1-by)).toFixed(3); u3.style.opacity=(by*(1-vr)).toFixed(3); u4.style.opacity=vr.toFixed(3);
     var st=sec.offsetTop-y; nav.classList.toggle('dark',st<40&&st>40-vh);
     if(ch>.2&&scd){[].forEach.call(scd.querySelectorAll('.scd-s.on'),function(e){e.classList.remove('on')})}
     nav.classList.toggle('on',y>8);
@@ -1508,6 +1562,8 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     w.addEventListener('mouseenter',function(){set(true)});w.addEventListener('mouseleave',function(){set(false)});
   });
 
+  /* verified: the check plays on the phone */
+  ver.addEventListener('click',function(e){var b=e.target.closest('[data-ver]');if(b)ver.setAttribute('data-s',b.getAttribute('data-ver'))});
   /* consent: say.bye plays on the phone */
   bye.addEventListener('click',function(e){var b=e.target.closest('[data-bye]');if(b){bye.setAttribute('data-s',b.getAttribute('data-bye'));document.getElementById('pf-flow7').setAttribute('data-s',b.getAttribute('data-bye')==='done'?'done':'ask')}});
   /* sign-up is not connected. Nothing is stored or sent. */
@@ -1555,6 +1611,6 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
   })();
 })();
 </script>
-<!-- built 2026-12-09 19:32 -->
+<!-- built 2026-12-09 19:52 -->
 </body>
 </html>
