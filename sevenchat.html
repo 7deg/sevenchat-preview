@@ -927,6 +927,22 @@ body::before,body::after{display:none!important}
 #nav{position:fixed;top:0;left:0;right:0;z-index:80;background:rgba(251,251,250,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 #nav.dark{background:rgba(5,43,61,.55)}
 </style>
+<style id="sc-scan-style">
+.sc-scan-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 3px;color:var(--teal-deep);background:transparent;border:0;font:500 15px var(--sans);cursor:pointer;vertical-align:middle}
+.sc-scan-link img{width:40px;height:40px;border-radius:50%;display:block}
+.sc-scan-link:hover span{text-decoration:underline;text-underline-offset:.23em}
+#sc-scan{width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:20px 24px 24px;border:1px solid var(--hair);border-radius:var(--r);background:var(--page);color:var(--ink);font:400 16px/1.5 var(--sans);text-align:left}
+#sc-scan:not([open]),#sc-scan [hidden]{display:none!important}
+#sc-scan::backdrop{background:rgba(25,58,65,.21)}
+#sc-scan .sc-scan-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font:400 13px var(--sans);color:var(--body)}
+#sc-scan .sc-close{min-height:40px;padding:5px 0 5px 10px;background:transparent;border:0;color:var(--teal-deep);cursor:pointer;font:500 14px var(--sans)}
+#sc-scan h2{margin:0;font:500 25px/1.15 var(--sans)!important;letter-spacing:-.025em;color:var(--ink)}
+#sc-scan p{margin:10px 0 0;color:var(--body);font:400 16px/1.5 var(--sans)}
+#sc-scan .sc-ring{display:block;width:118px;height:118px;border-radius:50%;margin:2px auto 22px}
+#sc-scan .sc-action{margin-top:18px}
+#sc-scan .sc-finding{border-top:1px solid var(--hair);padding-top:13px;margin-top:16px;font-size:14px}
+#sc-scan .sc-scan-source{display:inline-block;margin-top:8px;color:var(--teal-deep);text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
 <body class="m">
 <nav id="nav"><div class="wrap nav">
@@ -943,7 +959,7 @@ body::before,body::after{display:none!important}
 <section class="card" id="top">
   <div class="ca"><h1>Stop <em>the noise.</em></h1>
   <p class="hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
-  <a class="btn" href="#get">Get SevenChat</a></div>
+  <a class="btn" href="#get">Get SevenChat</a><div style="margin-top:10px"><button type="button" class="sc-scan-link" id="sc-open-scan" aria-haspopup="dialog" aria-controls="sc-scan"><img src="assets/hello-ring.webp" alt="" width="40" height="40"><span>Try the scan</span></button></div></div>
   
   <span class="nudge" aria-hidden="true"><i class="np">swipe up</i><i class="nd">scroll</i></span>
 </section>
@@ -1081,6 +1097,34 @@ body::before,body::after{display:none!important}
     ok.textContent='Invites are not open yet. This form is a preview.'; });
   // stop the film when you leave its card
   [].forEach.call(document.querySelectorAll('video'),function(v){ new IntersectionObserver(function(es){ if(!es[0].isIntersecting) v.pause() },{root:root,threshold:.3}).observe(v) });
+})();
+</script>
+<dialog id="sc-scan" aria-labelledby="sc-demo-0">
+  <div class="sc-scan-bar"><span>SevenChat · Demo</span><button type="button" class="sc-close" id="sc-close-scan" aria-label="Close scan demo">Close</button></div>
+  <div data-scan-step="0">
+    <img class="sc-ring" src="assets/hello-ring.webp" alt="SevenChat’s circular code around Van Gogh’s self-portrait" width="118" height="118">
+    <h2 id="sc-demo-0" tabindex="-1">Your hello code</h2>
+    <p>Someone you meet can scan the ring around the painting. The code lasts 70 seconds.</p>
+    <button type="button" class="btn sc-action" data-show-step="1">Simulate a scan</button>
+  </div>
+  <div data-scan-step="1" hidden>
+    <h2 id="sc-demo-1" tabindex="-1">They’ve sent you a hello.</h2>
+    <p>You decide whether to start a chat. They haven’t received your phone number.</p>
+    <button type="button" class="btn sc-action" data-show-step="2">Accept hello</button>
+  </div>
+  <div data-scan-step="2" hidden>
+    <h2 id="sc-demo-2" tabindex="-1">You’re connected.</h2>
+    <p>Your chat stays open after the code expires. Both phone numbers stay private.</p>
+    <p class="sc-finding">One in three people in our survey wanted to stay in touch with someone they’d met while keeping their number private.<br><a class="sc-scan-source" href="#why">See the survey</a></p>
+  </div>
+</dialog>
+<script>/*scan-demo*/
+(function(){var d=document.getElementById('sc-scan'),o=document.getElementById('sc-open-scan');if(!d||!o)return;
+function step(n){d.querySelectorAll('[data-scan-step]').forEach(function(e){e.hidden=e.getAttribute('data-scan-step')!=String(n)});var h=document.getElementById('sc-demo-'+n);if(h)h.focus()}
+o.addEventListener('click',function(){step(0);if(d.showModal)d.showModal();else d.setAttribute('open','')});
+function close(){if(d.close)d.close();else d.removeAttribute('open')}
+document.getElementById('sc-close-scan').addEventListener('click',close);
+d.addEventListener('click',function(e){if(e.target===d)close();var b=e.target.closest('[data-show-step]');if(b)step(b.getAttribute('data-show-step'));if(e.target.closest('.sc-scan-source'))close()});
 })();
 </script>
 </body></html>
