@@ -1026,6 +1026,99 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
 .pf-sec h2{color:#fff}
 .pf-sec .lede{color:#D3E0E4}
 .pf-bars .bar .tr i{width:var(--w)!important}
+
+/* ===== round 2, Joe's notes of 9 Dec 19:24 ===== */
+/* scene 2: phones without cards, one burning line at the bottom middle */
+.pf-ex{background:none;box-shadow:none;padding:0}
+.pf-ex .pphone{box-shadow:0 0 0 1px #D5DBDD,0 30px 60px -30px rgba(18,24,27,.35);height:clamp(200px,40vh,420px)}
+.pf-burn{margin:auto auto 3.2vh;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:center;max-width:min(92%,60rem);background:#052B3D;color:#fff;border-radius:999px;padding:clamp(10px,1.8vh,16px) clamp(22px,2.4vw,36px);box-shadow:0 24px 50px -24px rgba(5,43,61,.7)}
+.pf-burn b{font-size:clamp(22px,3.4vh,34px);font-weight:600;letter-spacing:-.03em;color:#7BEAF4;white-space:nowrap}
+.pf-burn>span{font-size:clamp(14px,1.15vw,17px);color:#E8F4F7}
+.pf-burn a{font:400 11.5px var(--mono);color:#9FD9E2;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* scene 3: the lower half carries what people want */
+.pf-svb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(10px,1.8vh,18px)}
+.pf-svb>.kicker{position:absolute;top:0;left:2px;margin:0}
+.pf-svb>div{background:#052B3D;color:#fff;border-radius:22px;padding:clamp(10px,1.8vh,18px) clamp(16px,1.6vw,24px);display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.pf-svb b{font-size:clamp(24px,3.8vh,38px);font-weight:600;letter-spacing:-.03em;color:#7BEAF4;white-space:nowrap}
+.pf-svb span{font-size:clamp(13px,1vw,15px);line-height:1.38;color:#DCE9ED}
+
+/* scene 4: words and film sit above the stroke */
+.pf-film:not(.pf-film2){bottom:19.5vh}
+.pf-low:not(.pf-low2){bottom:23vh}
+
+/* scene 5: film placed by script, between the cards and the stroke */
+.pf-film2{bottom:auto!important}
+.pf-low2{bottom:auto!important}
+
+/* scenes 6 and 7: lanes between the words and the phone */
+.pf-mode{max-width:33rem}
+.pf-flow{position:absolute;right:calc(var(--gut) + var(--pw) + 6px);top:calc(var(--navh) + 31vh);width:clamp(210px,21vw,340px);z-index:2;will-change:opacity,transform}
+.pf-flow .fl-h{font:400 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 clamp(10px,2vh,18px);min-height:2.6em}
+.pf-flow .ln{display:flex;align-items:center;gap:10px;height:clamp(44px,7.4vh,66px)}
+.pf-flow .chip{flex:none;min-width:5.6em;text-align:center;font:500 14px var(--sans);padding:9px 14px;border-radius:99px;background:#fff;color:var(--teal-deep);box-shadow:inset 0 0 0 1px var(--teal-200),0 10px 22px -14px rgba(5,43,61,.5);transition:background .4s,color .4s,box-shadow .4s,opacity .4s}
+.pf-flow .trk{flex:1;position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--teal-200) 0 6px,transparent 6px 12px)}
+.pf-flow .trk b{position:absolute;left:0;right:0;top:-5px;height:12px;animation:pf-out 2.6s linear infinite}
+.pf-flow .trk b::after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(0,111,143,.18)}
+.pf-flow .ln:nth-child(3) .trk b{animation-delay:.85s}
+.pf-flow .ln:nth-child(4) .trk b{animation-delay:1.7s}
+.pf-flow .trk::after{content:"";position:absolute;top:-13px;height:28px;width:3px;border-radius:3px;background:#052B3D;opacity:0;transition:opacity .4s}
+@keyframes pf-out{0%{transform:translateX(0);opacity:0}8%{opacity:1}80%{opacity:1}100%{transform:translateX(-100%);opacity:0}}
+@keyframes pf-stay{0%{transform:translateX(0);opacity:0}10%{opacity:1}38%{transform:translateX(-12%)}52%{transform:translateX(-12%);opacity:1}100%{transform:translateX(0);opacity:0}}
+@keyframes pf-wait{0%{transform:translateX(0);opacity:0}8%{opacity:1}45%{transform:translateX(76%);opacity:1}60%{transform:translateX(76%);opacity:.35}75%{transform:translateX(76%);opacity:1}90%{transform:translateX(76%);opacity:.35}100%{transform:translateX(76%);opacity:0}}
+.pf-flow .o,.pf-flow .a{display:inline}.pf-flow .p,.pf-flow .d{display:none}
+.pf-flow[data-mode="pro"] .o{display:none}.pf-flow[data-mode="pro"] .p{display:inline}
+.pf-flow[data-mode="pro"] .trk b{animation-name:pf-stay}
+.pf-flow[data-mode="pro"] .trk::after{opacity:1;right:14%}
+.pf-flow[data-mode="pro"] .chip{background:#052B3D;color:#9FB6BE;text-decoration:line-through;box-shadow:none}
+.pf-flow[data-mode="pro"] .fl-h{color:#052B3D}
+.pf-flow.in{top:calc(var(--navh) + 36vh)}
+.pf-flow.in .trk b{animation-name:pf-wait;animation-duration:3.4s}
+.pf-flow.in .trk b::after{right:auto;left:0}
+.pf-flow.in .trk::after{opacity:1;right:16%;background:#19C3DA}
+.pf-flow.in[data-s="done"] .a{display:none}.pf-flow.in[data-s="done"] .d{display:inline}
+.pf-flow.in[data-s="done"] .trk b{animation:none;opacity:0}
+.pf-flow.in[data-s="done"] .chip{background:#052B3D;color:#9FB6BE;text-decoration:line-through;box-shadow:none}
+.pf-flow.in[data-s="done"] .trk::after{background:#052B3D}
+@media (prefers-reduced-motion:reduce){.pf-flow .trk b{animation:none}}
+
+/* scene 8: a smaller mesh globe */
+.pf-sectop{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.pf-globe{position:relative;flex:none;width:clamp(120px,25vh,250px);aspect-ratio:1;margin:-2vh 3vw -2vh 0}
+.pf-globe #globe{width:100%;height:100%;display:block}
+.pf-globe .gcap{bottom:-4px;font-size:10px}
+
+/* scene 9: the people cards, with the vision and sign-up in a band below */
+main>section.pf-last>.wrap{flex-direction:column;gap:0;align-items:stretch}
+.pf-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:clamp(10px,2vh,20px)}
+.pf-people article{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--hair)}
+.pf-people .scene{height:clamp(84px,14.5vh,150px);padding:0 clamp(14px,1.6vw,24px)}
+.pf-people .scene svg{width:clamp(64px,11vh,110px)}
+.pf-people .scene .wall{top:10px;bottom:10px;right:calc(clamp(64px,11vh,110px) + clamp(26px,2.6vw,40px))}
+.pf-people .tries{width:calc(100% - clamp(64px,11vh,110px) - clamp(60px,6vw,90px));gap:5px}
+.pf-people .tries span{font-size:clamp(10px,1.45vh,12px);padding:5px 9px;line-height:1.3}
+.pf-people .tries em{font-size:9.5px;margin-top:1px}
+.pf-people .pb{padding:clamp(10px,1.8vh,20px) clamp(16px,1.6vw,24px) clamp(10px,1.6vh,18px);display:flex;flex-direction:column;flex:1}
+.pf-people .lb{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0}
+.pf-people .who{margin:clamp(3px,.8vh,8px) 0 0;color:var(--cap);font-size:13.5px}
+.pf-people h3{margin:2px 0 0;font-size:clamp(18px,2.7vh,26px);font-weight:600;letter-spacing:-.02em}
+.pf-people .pb>p:not(.lb):not(.who):not(.pstat){margin:4px 0 0;color:var(--body);font-size:clamp(12.5px,1.85vh,15.5px);line-height:1.4}
+.pf-people .pstat{margin:auto 0 0!important;padding-top:clamp(6px,1.1vh,12px);column-gap:10px}
+.pf-people .pb>p:not(.pstat):last-of-type{margin-bottom:clamp(6px,1.1vh,12px)}
+.pf-people .pstat b{font-size:clamp(18px,2.8vh,28px)}
+.pf-people .pstat span{font-size:clamp(11.5px,1.6vh,13.5px)}
+.pf-people .pstat a{margin-top:2px;font-size:10.5px}
+.pf-get{flex:none;margin-top:clamp(10px,1.8vh,18px);flex-direction:row;align-items:center;gap:clamp(20px,3vw,56px);padding:clamp(14px,2.4vh,26px) clamp(22px,2.8vw,44px);border-radius:28px}
+.pf-vis{flex:1;min-width:0}
+.pf-get h3{font-size:clamp(18px,2.9vh,30px);margin-top:6px;max-width:22em}
+.pf-get .core{font-size:clamp(14px,2vh,18px);margin-top:6px}
+.pf-get .core .link{color:#7BEAF4;padding:0 0 0 14px;font-size:inherit}
+.pf-getin{flex:0 0 min(42%,30rem);margin:0;padding:0}
+.pf-get h2.pf-wm .wm-svg{width:clamp(110px,17vh,190px)}
+.pf-get .sub{font-size:13.5px;margin-top:6px}
+.pf-get form{margin-top:8px}
+.pf-get form input,.pf-get form .btn{padding-top:10px;padding-bottom:10px}
+.pf-get #ok{min-height:0;margin:4px 0 0;font-size:13px}
 </style>
 </head>
 <body>
@@ -1077,6 +1170,7 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
       </div></div>
       <figcaption><b>Your inbox became an ad slot.</b>Sellers, lenders and scammers all find you the same way. One real message, six you never asked for.</figcaption></figure>
   </div>
+  <p class="pf-burn"><b>₹55,050 crore</b><span>or more, reported lost to financial cyber fraud in India from 2021 to 2025.</span><a href="https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf" target="_blank" rel="noopener">Ministry of Home Affairs, Lok Sabha, 21 July 2026 <span aria-hidden="true">↗</span></a></p>
 </div></section>
 
 <!-- scene 3: the problem, measured -->
@@ -1094,11 +1188,14 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
     <div class="pf-nat">
       <p class="kicker">The national picture</p>
 <div class="pf-stat"><p class="num">97%</p><p class="what">of mobile users surveyed in India get spam calls every day. 79% get three or more.</p><a class="src" href="https://newsmeter.in/data-stories/97-of-mobile-users-report-receiving-pesky-calls-every-day-localcircles-771590" target="_blank" rel="noopener">LocalCircles survey, July 2026. 40,000+ responses, 325 districts <span aria-hidden="true">↗</span></a></div>
-<div class="pf-stat"><p class="num">8 in 10</p><p class="what">women surveyed in India had received harassment or nuisance calls and messages.</p><a class="src" href="https://www.deccanherald.com/india/8-out-of-10-women-in-india-have-faced-harassment-via-calls-sms-truecaller-810924.html" target="_blank" rel="noopener">Truecaller report, 2020 <span aria-hidden="true">↗</span></a></div>
-<div class="pf-stat"><p class="num">₹55,050 crore</p><p class="what">or more, reported lost to financial cyber fraud in India from 2021 to 2025, across 65.89 lakh complaints.</p><a class="src" href="https://www.mha.gov.in/MHA1/Par2017/pdfs/par2026-pdfs/LS21072026/251.pdf" target="_blank" rel="noopener">Ministry of Home Affairs, Lok Sabha, 21 July 2026 <span aria-hidden="true">↗</span></a></div>
-      <p class="pf-src">Survey figures describe the people surveyed. Government figures count reported cases only.</p>
+<div class="pf-stat"><p class="num">96%</p><p class="what">of WhatsApp users surveyed in India get promotional messages every day.</p><a class="src" href="https://www.business-standard.com/technology/tech-news/whatsapp-spam-promotional-messages-daily-users-india-digital-privacy-126020400369_1.html" target="_blank" rel="noopener">LocalCircles survey, February 2026. 42,000 responses <span aria-hidden="true">↗</span></a></div>
+<div class="pf-stat"><p class="num">3.5 billion</p><p class="what">accounts confirmed by researchers who simply tried phone numbers on WhatsApp. The flaw is now fixed.</p><a class="src" href="https://www.univie.ac.at/en/news/detail/forscherinnen-entdecken-grosse-sicherheitsluecke-in-whatsapp" target="_blank" rel="noopener">University of Vienna and SBA Research, 2025 <span aria-hidden="true">↗</span></a></div>
+      <p class="pf-src">Survey figures describe the people surveyed.</p>
     </div>
   </div>
+  <div class="pf-svb"><div><b>1 in 3</b><span>met someone they wanted to stay in touch with, and did not want to give their number.</span></div>
+        <div><b>43%</b><span>want colleagues to reach them without their number. 37% said sellers and delivery. 32% said neighbours.</span></div>
+        <div><b>53%</b><span>said yes to an app where people reach you without your number and everyone is ID-verified. 30% said maybe.</span></div></div>
 </div></section>
 
 <div class="pf-stage" id="intro">
@@ -1121,8 +1218,7 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
     <!-- scene 2: four ways to connect -->
     <div class="pf-panel pf-b" data-pf="1">
       <h2>Four ways to connect. <span class="t">No permanent address.</span></h2>
-      <p class="lede">No number, no username, nothing that can be saved, searched or sold.</p>
-      <div class="pf-ways">
+      <div class="pf-ways" id="pf-ways">
         <div class="pf-way" data-tag="near"><div class="pv" aria-hidden="true"><svg viewBox="0 0 120 80"><rect x="30" y="14" width="26" height="52" rx="7" transform="rotate(-10 43 40)"/><rect x="64" y="14" width="26" height="52" rx="7" transform="rotate(10 77 40)"/><path d="M60 8v-6M50 11l-4-5M70 11l4-5"/></svg></div>
           <p class="kicker">In person</p><h3>Clink <em>Requires UWB</em></h3><p>Bring two phones close. You are connected. Nothing to type, nothing to save.</p></div>
         <div class="pf-way" data-tag="near"><div class="pv" aria-hidden="true">river<br>river</div>
@@ -1133,11 +1229,11 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
           <p class="kicker">Anywhere else</p><h3>A 70-second code</h3><p>Send a seven-digit code. It dies in 70 seconds, so it can't be shared or sold. Your number never leaves your phone.</p></div>
       </div>
     </div>
-    <div class="pf-low pf-low2" data-pf="1" data-k="1.5">
+    <div class="pf-low pf-low2" id="pf-low2" data-pf="1" data-k="1.5">
       <h2>Smile. Clink. <span class="t">Chat.</span></h2>
       <p class="fine">All four ways, in 30 seconds.</p>
     </div>
-    <div class="pf-film pf-film2" data-pf="1" data-k="2.1"><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
+    <div class="pf-film pf-film2" id="pf-film2" data-pf="1" data-k="2.1"><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
 
     <!-- scene 3: two modes -->
     <div class="pf-panel pf-c" data-pf="2">
@@ -1153,11 +1249,25 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
       </div>
     </div>
 
+    <div class="pf-flow" id="pf-flow6" data-pf="2" data-k="1.6" data-mode="open" aria-hidden="true">
+      <p class="fl-h"><span class="o">Open: it leaves the chat when you choose</span><span class="p">Protected: it stays in the chat</span></p>
+      <div class="ln"><span class="chip">Save</span><i class="trk"><b></b></i></div>
+      <div class="ln"><span class="chip">Forward</span><i class="trk"><b></b></i></div>
+      <div class="ln"><span class="chip"><span class="o">Share</span><span class="p">Screenshot</span></span><i class="trk"><b></b></i></div>
+    </div>
+
     <!-- scene 7: consent is absolute -->
     <div class="pf-panel pf-d" data-pf="3">
       <h2>Consent is <u>absolute.</u></h2>
       <p class="lede">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
       <p class="lede bye">And you can take it back. <b>say.bye</b> is our block. One tap ends it for both of you, for good. They can't come back under a new name.</p>
+    </div>
+
+    <div class="pf-flow in" id="pf-flow7" data-pf="3" data-k="1.6" data-s="ask" aria-hidden="true">
+      <p class="fl-h"><span class="a">Everything waits for your yes</span><span class="d">Ended for both of you</span></p>
+      <div class="ln"><span class="chip">A message</span><i class="trk"><b></b></i></div>
+      <div class="ln"><span class="chip">A group invite</span><i class="trk"><b></b></i></div>
+      <div class="ln"><span class="chip">A new connection</span><i class="trk"><b></b></i></div>
     </div>
 
     <!-- the phone: stays for all four scenes -->
@@ -1216,8 +1326,9 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
 
 <!-- scene 8: security -->
 <section class="pf-s pf-sec secsec" id="security"><div class="wrap">
-  <h2>Sealed on your phone.<br><span class="t">Opened only on theirs.</span></h2>
-  <p class="lede">Security on SevenChat is on for everyone, in every chat. There is nothing to switch on.</p>
+  <div class="pf-sectop"><div>  <h2>Sealed on your phone.<br><span class="t">Opened only on theirs.</span></h2>
+    <p class="lede">Security on SevenChat is on for everyone, in every chat. There is nothing to switch on.</p></div>
+    <div class="pf-globe"><canvas id="globe" aria-hidden="true"></canvas><p class="gcap">one mesh · every phone</p></div></div>
   <div class="pf-sfs">
 <div class="pf-sf"><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="13" rx="3"/><path d="M11 14v-4a5 5 0 0 1 10 0v4M16 19v3"/></svg><span>01</span></div><p class="sfl">Encryption</p><h3>End to end. Always on.</h3><p>Every message is sealed on your phone with the Double Ratchet and opened only on theirs. Each message gets its own key.</p></div>
 <div class="pf-sf"><div class="sfi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="5"/><path d="M16 16h11M23 16v4M27 16v3"/></svg><span>02</span></div><p class="sfl">Keys</p><h3>Your keys never leave your phone.</h3><p>Your identity is a key made on your device. SevenChat does not hold it and cannot copy it.</p></div>
@@ -1235,19 +1346,20 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
 
 <!-- scene 9: for the people you love, the vision, get SevenChat -->
 <section class="pf-s pf-last" id="get"><div class="wrap">
-  <div class="pf-love" id="safe">
-    <h2>Safe for <span class="t">the people you love.</span></h2>
-    <p class="lede">Some people get targeted more than others. SevenChat is built for them first.</p>
-    <div class="pf-ppl">
-      <div><p class="lb">From scammers</p><h3>Your grandparents</h3><p>A scammer needs a number to call or a name to search. On SevenChat they have neither.</p></div>
-      <div><p class="lb">From unwanted attention</p><h3>Your sister. Your daughter. You.</h3><p>She shares a 70-second code and keeps her number. If someone crosses a line, one tap ends it for both.</p></div>
-      <div><p class="lb">From spam</p><h3>Your father. Your brother. You.</h3><p>No number means no list to buy or sell. Their phone buzzes for people they know.</p></div>
-    </div>
+  <div class="pf-head" id="safe"><h2>Safe for <span class="t">the people you love.</span></h2>
+    <p class="pf-note">Illustrations. The messages shown are invented examples.</p></div>
+  <div class="pf-people">
+<article><div class="scene" aria-hidden="true"><div class="tries"><span>Dear customer, your KYC has expired. Click here.</span><span>Mummy, this is my new number. Send ₹20,000 now.</span><em>never arrives</em></div><i class="wall"></i><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="56"/><circle cx="60" cy="30" r="9"/><path d="M40 56c0-13 9-22 20-22s20 9 20 22c0 14-9 24-20 24S40 70 40 56Z"/><circle cx="52" cy="56" r="5.5"/><circle cx="68" cy="56" r="5.5"/><path d="M57.500 56h5M54 68c4 3 8 3 12 0M30 104c4-14 16-20 30-20s26 6 30 20"/></svg></div>
+      <div class="pb"><p class="lb">From scammers</p><p class="who">Your grandparents</p><h3>No stranger can reach them.</h3><p>A scammer needs a number to call or a name to search. On SevenChat they have neither. Only the family they let in can reach them.</p><p class="pstat"><b>₹4,005 crore</b><span>reported lost by senior citizens in India in 2025.</span><a href="https://newsreel.asia/articles/india-digital-economy-cyber-fraud-protection-senior-citizens" target="_blank" rel="noopener">Ministry of Home Affairs, Rajya Sabha, August 2026 <span aria-hidden="true">↗</span></a></p></div></article>
+<article><div class="scene" aria-hidden="true"><div class="tries"><span>hi dear, got your number from the group</span><span>why no reply??</span><em>never arrives</em></div><i class="wall"></i><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="56"/><path d="M36 78c-6-30 4-50 24-50s30 20 24 50"/><path d="M44 54c0-12 7-19 16-19s16 7 16 19-7 22-16 22-16-10-16-22Z"/><path d="M54 64c4 3 8 3 12 0M30 104c4-13 16-19 30-19s26 6 30 19"/></svg></div>
+      <div class="pb"><p class="lb">From unwanted attention</p><p class="who">Your sister. Your daughter. You.</p><h3>Her number stays hers.</h3><p>She shares a 70-second code and keeps her number. If someone crosses a line, one tap ends it for both. Each person owns one account, verified with a government ID, so they can't come back under a new name.</p><p class="pstat"><b>8 in 10</b><span>women surveyed in India had received harassing calls or messages.</span><a href="https://www.deccanherald.com/india/8-out-of-10-women-in-india-have-faced-harassment-via-calls-sms-truecaller-810924.html" target="_blank" rel="noopener">Truecaller report, 2020 <span aria-hidden="true">↗</span></a></p></div></article>
+<article><div class="scene" aria-hidden="true"><div class="tries"><span>Pre-approved loan of ₹5,00,000. Apply now.</span><span>Sure-win cricket tips. Join the VIP group.</span><em>never arrives</em></div><i class="wall"></i><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="56"/><path d="M42 50c-2-14 6-22 18-22s20 8 18 22"/><path d="M42 50c0 16 8 28 18 28s18-12 18-28"/><path d="M42 48c6-2 10-6 12-10 5 6 14 9 24 10M54 66c4 3 8 3 12 0"/><path d="M28 104c4-13 17-19 32-19s28 6 32 19"/></svg></div>
+      <div class="pb"><p class="lb">From spam</p><p class="who">Your father. Your brother. You.</p><h3>An inbox without spam.</h3><p>No number means no list to buy or sell. Lenders, betting tips and "limited offers" have no way in. Their phone buzzes for people they know.</p><p class="pstat"><b>97%</b><span>of mobile users surveyed in India get spam calls every day.</span><a href="https://newsmeter.in/data-stories/97-of-mobile-users-report-receiving-pesky-calls-every-day-localcircles-771590" target="_blank" rel="noopener">LocalCircles survey, July 2026 <span aria-hidden="true">↗</span></a></p></div></article>
   </div>
   <div class="pf-get" id="about">
-    <p class="kicker">Our vision</p>
-    <h3>A world where the only people who can reach you are the people you chose.</h3>
-    <p class="core">Calm. Secure. Communication.</p>
+    <div class="pf-vis"><p class="kicker">Our vision</p>
+      <h3>A world where the only people who can reach you are the people you chose.</h3>
+      <p class="core">Calm. Secure. Communication. <a class="link" href="seven-soon.html">See what is coming <span aria-hidden="true">→</span></a></p></div>
     <div class="pf-getin">
       <h2 class="pf-wm" aria-label="say.hello"><svg class="wm-svg" role="img" viewBox="-45.0 -760.0 3629.0 1020.0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g transform="scale(1,-1)"><g class="ltr"><path transform="translate(0.0,0)" d="M228 -12Q170 -12 124.5 8.0Q79 28 50.5 65.0Q22 102 15 154H88Q94 126 111.5 102.5Q129 79 159.0 64.5Q189 50 230 50Q268 50 292.0 61.0Q316 72 328.0 91.0Q340 110 340 133Q340 165 324.5 182.5Q309 200 280.0 209.0Q251 218 210 226Q180 232 150.0 241.5Q120 251 95.0 266.5Q70 282 55.0 306.0Q40 330 40 363Q40 406 61.0 438.5Q82 471 121.5 489.5Q161 508 214 508Q290 508 339.5 469.5Q389 431 397 357H326Q322 398 292.0 422.0Q262 446 212 446Q164 446 138.0 425.5Q112 405 112 370Q112 349 126.5 334.0Q141 319 168.5 308.0Q196 297 233 289Q278 280 318.5 265.5Q359 251 385.5 222.5Q412 194 412 140Q413 96 390.5 61.5Q368 27 326.5 7.5Q285 -12 228 -12Z"/></g><g class="ltr"><path transform="translate(432.0,0)" d="M214 -12Q152 -12 111.0 9.5Q70 31 50.0 66.0Q30 101 30 142Q30 194 57.0 229.5Q84 265 133.0 283.0Q182 301 246 301H382Q382 348 366.5 381.0Q351 414 322.0 431.0Q293 448 250 448Q198 448 160.0 421.5Q122 395 113 344H39Q45 398 76.5 434.5Q108 471 154.0 489.5Q200 508 250 508Q319 508 363.5 482.0Q408 456 430.0 410.5Q452 365 452 305V0H388L380 97H376Q366 76 351.0 56.0Q336 36 316.5 21.0Q297 6 271.5 -3.0Q246 -12 214 -12ZM221 50Q256 50 285.5 63.5Q315 77 336.5 102.0Q358 127 370.0 162.5Q382 198 382 241H251Q197 241 164.5 228.0Q132 215 117.5 193.5Q103 172 103 144Q103 116 116.5 95.0Q130 74 156.5 62.0Q183 50 221 50Z"/></g><g class="ltr"><path transform="translate(905.0,0)" d="M116 -200 233 56H212L5 496H81L256 115H260L436 496H508L189 -200Z"/></g><g class="ltr dotg"><path class="dot" transform="translate(1380.0,0)" d="M85.50602409638554 -5Q63.81927710843374 -5 49.40963855421687 10.052631578947368Q35 25.105263157894736 35 47Q35 69 49.40963855421687 83.5Q63.81927710843374 98 85.50602409638554 98Q107 98 121.5 83.5Q136 69 136 46.5Q136 25 121.5 10.0Q107 -5 85.50602409638554 -5Z"/></g><g class="ltr"><path transform="translate(1655.0,0)" d="M45 0V700H109V400H113Q141 453 184.0 480.5Q227 508 285 508Q343 508 386.0 485.0Q429 462 453.0 414.5Q477 367 477 293V0H407V285Q407 367 372.5 407.0Q338 447 273 447Q228 447 192.0 425.0Q156 403 135.5 361.0Q115 319 115 257V0Z"/></g><g class="ltr"><path transform="translate(2167.0,0)" d="M265 -12Q195 -12 141.0 20.5Q87 53 56.0 111.5Q25 170 25 249Q25 328 55.5 386.0Q86 444 141.0 476.0Q196 508 267 508Q339 508 390.0 475.5Q441 443 468.0 391.0Q495 339 495 279Q495 269 495.0 258.0Q495 247 494 233H79V293H427Q424 366 378.0 407.0Q332 448 264 448Q219 448 180.0 428.0Q141 408 117.0 369.5Q93 331 93 274V247Q93 180 118.0 135.5Q143 91 182.5 69.5Q222 48 265 48Q321 48 359.0 74.0Q397 100 413 146H481Q469 101 440.0 65.0Q411 29 367.0 8.5Q323 -12 265 -12Z"/></g><g class="ltr"><path transform="translate(2682.0,0)" d="M45 0V700H115V0Z"/></g><g class="ltr"><path transform="translate(2847.0,0)" d="M45 0V700H115V0Z"/></g><g class="ltr"><path transform="translate(3007.0,0)" d="M270 -12Q201.3945945945946 -12 145.6972972972973 20.0Q90 52 57.5 110.71305841924399Q25 169.42611683848799 25 247.71134020618555Q25 328 58.0 386.0Q91 444 147.0 476.0Q203 508 271.5034013605442 508Q342 508 397.0 476.0Q452 444 484.5 386.07586206896553Q517 328.151724137931 517 247.57241379310344Q517 169 484.0 110.5Q451 52 395.60215053763443 20.0Q340.2043010752688 -12 270 -12ZM270 48Q316.06666666666666 48 355.5333333333333 70.5Q395 93 420.0 137.61725663716814Q445 182.23451327433628 445 248.08849557522123Q445 315 420.5 359.0Q396 403 356.546218487395 425.5Q317.0924369747899 448 272 448Q226.68711656441718 448 186.9631901840491 425.2807881773399Q147.23926380368098 402.5615763546798 122.11963190184049 358.6231527093596Q97 314.6847290640394 97 248Q97 182.3694581280788 121.6024844720497 137.9039408866995Q146.2049689440994 93.4384236453202 185.42546583850933 70.7192118226601Q224.64596273291926 48 270 48Z"/></g></g></svg></h2>
       <p class="sub">On iPhone and Android. Leave your email and we'll send your invite.</p>
@@ -1258,7 +1370,6 @@ main>section.pf-sec{background:linear-gradient(rgba(255,255,255,.03) 1px,transpa
       </form>
       <p id="ok" role="status"></p>
     </div>
-    <p class="about-cta"><a class="link" href="seven-soon.html">See what is coming <span aria-hidden="true">→</span></a></p>
   </div>
 </div></section>
 </main>
@@ -1379,9 +1490,17 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
   }
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
   addEventListener('scroll',req,{passive:true});
-  var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){build();frame()},120)});
-  build();frame();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(frame);
+  function place(){
+    var ways=document.getElementById('pf-ways'),film=document.getElementById('pf-film2'),low=document.getElementById('pf-low2');if(!ways||!film)return;
+    var vh=innerHeight,pan=ways.closest('.pf-panel');
+    var top=pan.offsetTop+ways.offsetTop+ways.offsetHeight+vh*.022,hgt=Math.max(90,Math.min(vh*.81-top,vh*.26,innerWidth*.15));
+    film.style.top=top+'px';film.style.height=hgt+'px';film.style.width=(hgt*16/9)+'px';film.style.marginLeft=(-hgt*8/9)+'px';
+    low.style.top=top+'px';low.style.width=Math.max(160,innerWidth/2-hgt*8/9-28-parseFloat(getComputedStyle(low).left))+'px';
+  }
+  var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){build();place();frame()},120)});
+  build();place();frame();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place();frame()});
+  addEventListener('load',function(){place();frame()});
 
   /* four ways: a card and its place on the phone light up together */
   [].forEach.call(document.querySelectorAll('.pf-way'),function(w){
@@ -1390,18 +1509,52 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
   });
 
   /* consent: say.bye plays on the phone */
-  bye.addEventListener('click',function(e){var b=e.target.closest('[data-bye]');if(b)bye.setAttribute('data-s',b.getAttribute('data-bye'))});
+  bye.addEventListener('click',function(e){var b=e.target.closest('[data-bye]');if(b){bye.setAttribute('data-s',b.getAttribute('data-bye'));document.getElementById('pf-flow7').setAttribute('data-s',b.getAttribute('data-bye')==='done'?'done':'ask')}});
   /* sign-up is not connected. Nothing is stored or sent. */
   document.getElementById('wl').addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('em'),ok=document.getElementById('ok');
     ok.textContent=em.checkValidity()?'Draft page: sign-up is not connected yet.':'Please enter a valid email.'});
 
   /* two modes: the switch changes the words and the chat on the phone */
   var sw=document.getElementById('msw'), md=document.getElementById('pf-mode');
-  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=b.getAttribute('data-m');
-    md.setAttribute('data-mode',m);chat.setAttribute('data-mode',m);
+  var touched=false;
+  setInterval(function(){if(touched||reduce)return;var y=window.scrollY,t=(y-stage.offsetTop)/innerHeight;if(Math.abs(t-2)>.2)return;
+    var nx=md.getAttribute('data-mode')==='open'?'pro':'open';sw.querySelector('button[data-m="'+nx+'"]').dispatchEvent(new CustomEvent('click',{bubbles:true,detail:'auto'}))},3600);
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(e.detail!=='auto')touched=true;var m=b.getAttribute('data-m');
+    md.setAttribute('data-mode',m);chat.setAttribute('data-mode',m);document.getElementById('pf-flow6').setAttribute('data-mode',m);
     [].forEach.call(sw.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
+
+  /* the mesh globe, from the earlier page, smaller */
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function(){
+    var c=document.getElementById('globe'); if(!c) return; var x=c.getContext('2d');
+    var small=innerWidth<700, N=200, P=[], L=[], g=Math.PI*(3-Math.sqrt(5));
+    for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=g*i;P.push([Math.cos(t)*r,y,Math.sin(t)*r,Math.random()*6.28]);}
+    var lim=small?0.36:0.28;
+    for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){var dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],dz=P[a][2]-P[b][2];if(dx*dx+dy*dy+dz*dz<lim*lim*1.9)L.push([a,b]);}
+    var S=0,D=Math.min(devicePixelRatio||1,2);
+    function size(){S=c.clientWidth;c.width=c.height=S*D;x.setTransform(D,0,0,D,0,0)} size(); addEventListener('resize',size);
+    var pulse={o:P[0],t:9}, seen=false, t0=performance.now(), last=0;
+    function frame(now){
+      var T=(now-t0)/1000, ry=T*0.12, rx=0.32, cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx), R=S*0.40, Q=[];
+      if(now-last>3400){pulse={o:P[Math.floor(Math.random()*N)],t:0};last=now}
+      pulse.t+=0.012;
+      x.clearRect(0,0,S,S);
+      for(var i=0;i<N;i++){var p=P[i],X=p[0]*cy+p[2]*sy,Z=-p[0]*sy+p[2]*cy,Y=p[1]*cx-Z*sx;Z=p[1]*sx+Z*cx;
+        var d=Math.hypot(p[0]-pulse.o[0],p[1]-pulse.o[1],p[2]-pulse.o[2]), band=Math.max(0,1-Math.abs(d-pulse.t*2)/0.28)*Math.max(0,1-pulse.t/1.1);
+        Q.push([S/2+X*R,S/2-Y*R,Z,band,p[3]]);}
+      x.lineWidth=1;
+      for(var k=0;k<L.length;k++){var A=Q[L[k][0]],B=Q[L[k][1]],z=(A[2]+B[2])/2,al=(0.05+0.16*(z+1)/2)+Math.max(A[3],B[3])*0.5;
+        x.strokeStyle='rgba(79,221,235,'+al.toFixed(3)+')';x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke();}
+      for(var i=0;i<N;i++){var q=Q[i],f=(q[2]+1)/2,tw=0.6+0.4*Math.sin(T*1.1+q[4]),al=(0.18+0.72*f)*tw+q[3],rad=(0.9+1.5*f)+q[3]*2.4;
+        if(q[3]>0.05){x.fillStyle='rgba(79,221,235,'+(q[3]*0.22).toFixed(3)+')';x.beginPath();x.arc(q[0],q[1],rad*4,0,6.283);x.fill();}
+        x.fillStyle='rgba(79,221,235,'+Math.min(1,al).toFixed(3)+')';x.beginPath();x.arc(q[0],q[1],rad,0,6.283);x.fill();}
+      if(seen&&!reduce) requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function(e){var v=e[0].isIntersecting; if(v&&!seen){seen=true;requestAnimationFrame(frame)} else if(!v){seen=false}},{threshold:.05}).observe(c);
+    if(reduce){seen=false;frame(performance.now()+1)}
+  })();
 })();
 </script>
-<!-- built 2026-12-09 19:00 -->
+<!-- built 2026-12-09 19:32 -->
 </body>
 </html>
