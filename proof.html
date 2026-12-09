@@ -924,6 +924,11 @@ main>section.pf-end{box-sizing:border-box;min-height:100vh;padding:calc(var(--na
 .pf-end p{margin-top:14px;color:var(--body);font-size:16.5px}
 nav .pf-tag{margin-left:auto}
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+/* clink film: a smaller video in the four-ways scene */
+.pf-film2{--fh:min(23vh,13.5vw);bottom:5vh;height:var(--fh);width:calc(var(--fh)*16/9);margin-left:calc(var(--fh)*-8/9);border-radius:20px}
+.pf-low2{bottom:19vh;width:calc(50vw - var(--gut) - min(23vh,13.5vw)*8/9 - 28px)}
+.pf-film{isolation:isolate;contain:paint}
+.pf-film video{position:relative;z-index:1;background:#052B3D}
 </style>
 </head>
 <body>
@@ -979,6 +984,11 @@ nav .pf-tag{margin-left:auto}
           <p class="kicker">Anywhere else</p><h3>A 70-second code</h3><p>Send a seven-digit code. It dies in 70 seconds, so it can't be shared or sold. Your number never leaves your phone.</p></div>
       </div>
     </div>
+    <div class="pf-low pf-low2" data-pf="1" data-k="1.5">
+      <h2>Smile. Clink. <span class="t">Chat.</span></h2>
+      <p class="fine">All four ways, in 30 seconds.</p>
+    </div>
+    <div class="pf-film pf-film2" data-pf="1" data-k="2.1"><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
 
     <!-- scene 3: two modes -->
     <div class="pf-panel pf-c" data-pf="2">
@@ -1053,7 +1063,7 @@ nav .pf-tag{margin-left:auto}
     <li>Security</li>
     <li>For the people you love, the vision, Get SevenChat</li>
   </ol>
-  <p>Open question: the clink film “Smile. Clink. Chat.” has no home in this list yet.</p>
+  <p>The clink film “Smile. Clink. Chat.” now sits in scene 5, as a smaller video.</p>
 </div></div></section>
 </main>
 <script>/*scan-on-phone*/
@@ -1181,6 +1191,6 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     [].forEach.call(sw.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
 })();
 </script>
-<!-- built 2026-12-09 18:33 -->
+<!-- built 2026-12-09 18:52 -->
 </body>
 </html>
