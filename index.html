@@ -817,13 +817,17 @@ html.js #dots{display:none!important}
 <style id="pin">
 /* ===== computers: one screen in focus at a time. Each view holds still while the next one slides over it. No snapping. ===== */
 html.pin main>section,html.pin .flatten{display:contents!important}
-html.pin .view{position:sticky;top:0;height:100vh;overflow:hidden;box-sizing:border-box;padding:72px 0 14px;display:flex;flex-direction:column;justify-content:center;background-color:var(--page)}
-html.pin .view.pvtop{border-radius:30px 30px 0 0;box-shadow:0 -22px 60px -26px rgba(5,43,61,.34)}
+html.pin .view{position:fixed;left:0;right:0;top:0;height:100vh;overflow:hidden;box-sizing:border-box;padding:72px 0 14px;display:flex;flex-direction:column;justify-content:center;background-color:var(--page)}
+
 html.pin .view-in{width:100%;transform-origin:50% 45%;display:flow-root;flex:none}
 html.pin .pv-left{display:none!important}
 html.pin .view-in>.wrap{width:100%}
 html.pin .view .hello{flex:none}
-html.pin .vmark{display:block;height:0}
+html.pin .vmark{display:block;height:100vh;scroll-snap-align:start}
+html.pin{scroll-snap-type:y mandatory}
+html.pin main{margin-top:0!important;padding-top:0!important}
+html.pin footer{scroll-snap-align:end}
+html.pin nav{position:fixed!important;left:0;right:0;top:0}
 html.pin .view .exhibits{zoom:1!important;margin-top:clamp(24px,4vh,48px)}
 html.pin .view .thesis-in{padding:0!important;margin-top:clamp(28px,5vh,60px)}
 html.pin footer{position:relative;z-index:2}
@@ -1179,22 +1183,26 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var vh=window.innerHeight;
     views.forEach(function(o){
       var n=o.n, avail=vh-72-14-(o.band?o.band.offsetHeight:0);
-      n.style.zoom=''; n.style.transform=''; n.style.opacity='';
+      o.v.style.display=''; n.style.zoom='';
       var hh=n.getBoundingClientRect().height, z=Math.max(.58,Math.min(1,avail/hh));
       if(z<.995){ n.style.zoom=z; var h2=n.getBoundingClientRect().height; if(h2>avail+2) n.style.zoom=Math.max(.55,z*avail/h2) }
-      o.q=-1;
     });
-    views.forEach(function(o){o.top=o.m.getBoundingClientRect().top+window.pageYOffset});
-    paint();
+    views.forEach(function(o){o.top=o.m.getBoundingClientRect().top+window.pageYOffset; o.q=null});
+    cur=-1; paint();
   }
   var cur=-1, tick=false;
+  function sm(a){a=Math.max(0,Math.min(1,(a-.18)/.64));return a*a*(3-2*a)}
+  function rp(a,lo,hi){a=Math.max(0,Math.min(1,(a-lo)/(hi-lo)));return a*a*(3-2*a)}
   function paint(){
-    tick=false; var y=window.pageYOffset, vh=window.innerHeight, c=0, i, o, p;
-    for(i=0;i<views.length;i++){ o=views[i]; if(y>=o.top-vh*.5) c=i;
-      p=Math.max(0,Math.min(1,(y-o.top)/vh)); if(i===views.length-1) p=0;
-      if(p!==o.q){ o.q=p; o.n.style.opacity=p?(1-p*.6).toFixed(3):''; o.n.style.transform=p?'scale('+(1-p*.045).toFixed(4)+')':'' } }
+    tick=false; var y=window.pageYOffset, N=views.length, c=0, i, o, a, E=[], A=[];
+    for(i=0;i<N;i++){ a=i===0?1:(y-views[i-1].top)/Math.max(1,views[i].top-views[i-1].top); a=Math.max(0,Math.min(1,a)); if(a>=.5) c=i; A[i]=a; E[i]=i===0?1:sm(a) }
+    for(i=0;i<N;i++){ o=views[i]; var e=E[i], covered=(i<N-1&&E[i+1]>=.999), show=e>.004&&!covered, ci=(i===0?1:rp(A[i],.52,.9))*(i<N-1?1-rp(A[i+1],.1,.48):1), key=show?e.toFixed(3)+'/'+ci.toFixed(3):'x';
+      if(key!==o.q){ o.q=key;
+        o.v.style.display=show?'':'none';
+        if(show){ o.v.style.opacity=e>=.999?'':e.toFixed(3); o.n.style.opacity=ci>=.999?'':ci.toFixed(3); var up=(i===0?1:rp(A[i],.52,.9)); o.n.style.transform=up>=.999?'':'translateY('+((1-up)*18).toFixed(1)+'px)' } } }
     if(c!==cur){ cur=c; var d=views[c].v.hasAttribute('data-dark'); document.body.classList.toggle('dark',d); if(nav) nav.classList.toggle('dark',d);
-      dots.forEach(function(e,k){e.classList.toggle('on',k===c)}) }
+      dots.forEach(function(el,k){el.classList.toggle('on',k===c)});
+      views.forEach(function(w,k){ w.v.style.pointerEvents=k===c?'':'none'; if(k!==c) [].forEach.call(w.v.querySelectorAll('video'),function(vd){ if(!vd.paused) vd.pause() }) }) }
   }
   function onScroll(){ if(!tick){tick=true; requestAnimationFrame(paint)} }
   window.addEventListener('scroll',onScroll,{passive:true});
