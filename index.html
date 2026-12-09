@@ -786,6 +786,34 @@ html[data-pal] .about-box h2 .t{background:linear-gradient(90deg,#045A7C 0%,#009
 #sc-scan .sc-finding{border-top:1px solid var(--hair);padding-top:13px;margin-top:16px;font-size:14px}
 #sc-scan .sc-scan-source{display:inline-block;margin-top:8px;color:var(--teal-deep);text-decoration:underline;text-underline-offset:3px}
 </style>
+<style id="calm-scroll">
+/* no scroll-linked motion: nothing moves, fades or slides while you read */
+html.js #dots{display:none!important}
+[data-r]{opacity:1!important;transform:none!important;transition:none!important}
+.strip-w{transform:none!important}
+/* scan demo, played on the phone itself */
+.intro-ph{text-align:center}
+.iph{position:relative}
+.scd{position:absolute;inset:10px;border-radius:34px;overflow:hidden;pointer-events:none}
+.scd-s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 16px;text-align:center;background:#06141b;color:#E6F3F6;opacity:0;visibility:hidden;transition:opacity .35s}
+.scd-s.on{opacity:1;visibility:visible;pointer-events:auto}
+.scd-s[data-s="scan"]{background:rgba(3,14,20,.38);justify-content:flex-end;padding-bottom:22%}
+.scd-beam{position:absolute;left:8%;right:8%;top:18%;height:3px;border-radius:3px;background:#7BEAF4;box-shadow:0 0 18px 4px rgba(123,234,244,.7);animation:scdbeam 1.5s ease-in-out infinite}
+@keyframes scdbeam{0%,100%{top:17%}50%{top:44%}}
+.scd-t{margin:0;font:500 13px var(--sans);color:#fff}
+.scd-s h3{margin:0;font:500 clamp(16px,1.5vw,20px)/1.15 var(--sans);letter-spacing:-.02em;color:#fff}
+.scd-s p{margin:0;font:400 clamp(11px,.95vw,13px)/1.45 var(--sans);color:#B9CED5}
+.scd-f{border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
+.scd-av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#0E3A4C;color:#7BEAF4;font:500 22px var(--sans);box-shadow:0 0 0 2px #7BEAF4}
+.scd-ok{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#7BEAF4}
+.scd-ok svg{width:28px;height:28px;fill:none;stroke:#052B3D;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.scd-b{width:100%;border:0;border-radius:999px;padding:10px 12px;font:500 13px var(--sans);cursor:pointer;background:#7BEAF4;color:#052B3D}
+.scd-b.ghost{background:transparent;color:#B9CED5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.scd-try{margin-top:16px;gap:8px;padding:10px 18px 10px 10px}
+.scd-try img{width:26px;height:26px;border-radius:50%;display:block}
+.scd-note{margin:8px 0 0;font:400 12px var(--sans);color:#5F7078}
+@media(prefers-reduced-motion:reduce){.scd-beam{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -818,7 +846,6 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
     <p class="lede hsub">Private by design. Nobody reaches you without your <u>consent</u>.</p>
     <div class="cta">
       <a class="btn" href="#get">Get SevenChat</a>
-      <button type="button" class="sc-scan-link" id="sc-open-scan" aria-haspopup="dialog" aria-controls="sc-scan"><img src="assets/hello-ring.webp" alt="" width="40" height="40"><span>Try the scan</span></button>
       <a class="link" href="#why">See why it matters <span aria-hidden="true">↓</span></a>
     </div>
   </div>
@@ -903,7 +930,15 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
     <p class="lede">A messenger with no phone number. Only the people you chose can reach you.</p>
     <div class="cta"><a class="btn" href="#get">Get SevenChat</a></div>
   </div>
-  <div class="intro-ph" data-r><div class="iph"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, with the words Scan to say.hello and a seven-digit code to share" width="590" height="1280"></div></div>
+  <div class="intro-ph" data-r><div class="iph" id="scph"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, with the words Scan to say.hello and a seven-digit code to share" width="590" height="1280">
+    <div class="scd" id="scd" aria-live="polite">
+      <div class="scd-s" data-s="scan"><i class="scd-beam"></i><p class="scd-t">Someone is scanning your ring…</p></div>
+      <div class="scd-s" data-s="ask"><span class="scd-av">A</span><h3>They’ve sent you a hello.</h3><p>You decide whether to start a chat. They haven’t received your phone number.</p><button type="button" class="scd-b" data-go="yes">Accept hello</button><button type="button" class="scd-b ghost" data-go="no">Not now</button></div>
+      <div class="scd-s" data-s="yes"><span class="scd-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>You’re connected.</h3><p>Your chat stays open after the code expires. Both phone numbers stay private.</p><p class="scd-f">One in three people in our survey wanted to stay in touch with someone they’d met while keeping their number private.</p><button type="button" class="scd-b ghost" data-go="reset">Start again</button></div>
+      <div class="scd-s" data-s="no"><h3>No chat was started.</h3><p>They can’t reach you. Nothing of yours was shared.</p><button type="button" class="scd-b ghost" data-go="reset">Start again</button></div>
+    </div></div>
+    <button type="button" class="btn scd-try" id="scd-try"><img src="assets/hello-ring.webp" alt="" width="26" height="26">Try the scan</button>
+    <p class="scd-note">A demo. Tap it and watch the phone.</p></div>
   <div class="i-sp" data-r><span id="noise" class="anchor"></span>
     <h2 class="sp">Space for the voices <span class="t">that matter.</span></h2>
     <p class="fine">Turn the sound on. The messages shown are invented examples. Music: ‘First Snow’ by Scott Buckley, released under CC-BY 4.0. <a href="https://www.scottbuckley.com.au" rel="noopener" target="_blank">scottbuckley.com.au</a></p>
@@ -1021,34 +1056,16 @@ window.SEV={main:'rgba(10,124,140,',bright:'rgba(64,220,239,',key:'page',css:fun
   <p id="ok" role="status"></p>
 </section>
 </main>
-<dialog id="sc-scan" aria-labelledby="sc-demo-0">
-  <div class="sc-scan-bar"><span>SevenChat · Demo</span><button type="button" class="sc-close" id="sc-close-scan" aria-label="Close scan demo">Close</button></div>
-  <div data-scan-step="0">
-    <img class="sc-ring" src="assets/hello-ring.webp" alt="SevenChat’s circular code around Van Gogh’s self-portrait" width="118" height="118">
-    <h2 id="sc-demo-0" tabindex="-1">Your hello code</h2>
-    <p>Someone you meet can scan the ring around the painting. The code lasts 70 seconds.</p>
-    <button type="button" class="btn sc-action" data-show-step="1">Simulate a scan</button>
-  </div>
-  <div data-scan-step="1" hidden>
-    <h2 id="sc-demo-1" tabindex="-1">They’ve sent you a hello.</h2>
-    <p>You decide whether to start a chat. They haven’t received your phone number.</p>
-    <button type="button" class="btn sc-action" data-show-step="2">Accept hello</button>
-  </div>
-  <div data-scan-step="2" hidden>
-    <h2 id="sc-demo-2" tabindex="-1">You’re connected.</h2>
-    <p>Your chat stays open after the code expires. Both phone numbers stay private.</p>
-    <p class="sc-finding">One in three people in our survey wanted to stay in touch with someone they’d met while keeping their number private.<br><a class="sc-scan-source" href="#survey">See the survey</a></p>
-  </div>
-</dialog>
-<script>/*scan-demo*/
-(function(){var d=document.getElementById('sc-scan'),o=document.getElementById('sc-open-scan');if(!d||!o)return;
-function step(n){d.querySelectorAll('[data-scan-step]').forEach(function(e){e.hidden=e.getAttribute('data-scan-step')!=String(n)});var h=document.getElementById('sc-demo-'+n);if(h)h.focus()}
-o.addEventListener('click',function(){step(0);if(d.showModal)d.showModal();else d.setAttribute('open','')});
-function close(){if(d.close)d.close();else d.removeAttribute('open')}
-document.getElementById('sc-close-scan').addEventListener('click',close);
-d.addEventListener('click',function(e){if(e.target===d)close();var b=e.target.closest('[data-show-step]');if(b)step(b.getAttribute('data-show-step'));if(e.target.closest('.sc-scan-source'))close()});
+<script>/*scan-on-phone*/
+(function(){var box=document.getElementById('scd'),btn=document.getElementById('scd-try');if(!box||!btn)return;var tm;
+function show(n){box.querySelectorAll('.scd-s').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-s')===n)})}
+function start(){clearTimeout(tm);show('scan');tm=setTimeout(function(){show('ask')},1900)}
+btn.addEventListener('click',start);
+box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var g=b.getAttribute('data-go');if(g==='reset'){clearTimeout(tm);show('')}else show(g)});
 })();
 </script>
+
+
 
 
 <footer><div class="wrap foot">
@@ -1132,7 +1149,7 @@ d.addEventListener('click',function(e){if(e.target===d)close();var b=e.target.cl
   function edgeArt(t){ if(W<1100) return; var br=.5+.5*Math.sin(t*6.2832/14), m=Math.min(W,H);
     [[0,H*.86,1],[W,H*.12,-1]].forEach(function(c,ci){ for(var r=0;r<5;r++){ x.strokeStyle=COL+(.06-.01*r)+')'; x.lineWidth=1; x.beginPath(); x.arc(c[0],c[1],m*(.10+.085*r)+br*m*.03*(r+1)*.4,0,6.2832); x.stroke(); } }); }
   var T0=performance.now();
-  gsap.ticker.add(function(){
+  if(0) gsap.ticker.add(function(){
     var t=(performance.now()-T0)/1000,k=.08,i,d; S.dust+=(S.dustT-S.dust)*k; S.duet+=(S.duetT-S.duet)*k; S.field+=(S.fieldT-S.field)*k;
     COL=DARK?SEV.bright:SEV.main; x.clearRect(0,0,W,H); edgeArt(t);
     if(S.dust>.01) for(i=0;i<DUST.length;i++){d=DUST[i];dot((d.x+Math.sin(t*.18+d.ph)*d.dx)*W,(d.y+Math.cos(t*.15+d.ph)*d.dy)*H,d.r,(.10+.07*Math.sin(t*.9+d.ph*2))*S.dust,false)}
@@ -1172,23 +1189,23 @@ d.addEventListener('click',function(e){if(e.target===d)close();var b=e.target.cl
   ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom 30%',onToggle:function(s){S.dustT=s.isActive?1:0}});
   var nav=document.getElementById('nav');
   document.querySelectorAll('[data-bg]').forEach(function(el){var bg=el.getAttribute('data-bg'),dark=el.hasAttribute('data-dark');
-    ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 45%',onToggle:function(s){ if(s.isActive) gsap.to('body',{backgroundColor:SEV.css(bg),duration:.9,ease:'power1.out',overwrite:'auto'});
+    ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 45%',onToggle:function(s){ if(s.isActive) gsap.to('body',{backgroundColor:SEV.css(bg),duration:.3,ease:'power1.out',overwrite:'auto'});
       if(s.isActive)SEV.key=bg; if(dark){DARK=s.isActive;S.fieldT=s.isActive?1:0;document.body.classList.toggle('dark',s.isActive)} }});
     if(dark) ScrollTrigger.create({trigger:el,start:'top 64px',end:'bottom 64px',onToggle:function(s){nav.classList.toggle('dark',s.isActive)}}); });
   // margins: left rail text slides with the scroll, right rail shows where you are
-  gsap.to('.strip-w',{yPercent:-45,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.6}});
+  if(0) gsap.to('.strip-w',{yPercent:-45,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.6}});
   var idx=document.querySelector('.idx'); gsap.utils.toArray('main > section').forEach(function(sec){var d=document.createElement('i');idx.appendChild(d);
     ScrollTrigger.create({trigger:sec,start:'top 50%',end:'bottom 50%',onToggle:function(s){d.classList.toggle('on',s.isActive)}})});
   // full-bleed say.hello band: two rows sliding opposite ways
   // headlines travel with the scroll, not after it
-  gsap.fromTo('.fam-grid .prod',{y:function(i){return 60+i*50}},{y:0,ease:'none',stagger:0,scrollTrigger:{trigger:'.fam-grid',start:'top 100%',end:'top 45%',scrub:.5}});
+  if(0) gsap.fromTo('.fam-grid .prod',{y:function(i){return 60+i*50}},{y:0,ease:'none',stagger:0,scrollTrigger:{trigger:'.fam-grid',start:'top 100%',end:'top 45%',scrub:.5}});
   // small touches
   gsap.from('.hero-c > *',{y:22,opacity:0,duration:1.1,ease:'power3.out',stagger:.1,delay:.1,clearProps:'all'});
   gsap.from('.hero-stage .phone',{y:120,opacity:0,duration:1.5,ease:'power3.out',delay:.35,clearProps:'opacity'});
-  gsap.to('.hero-stage .phone',{y:-90,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  if(!MOB) gsap.utils.toArray('.ex').forEach(function(e,i){gsap.fromTo(e,{y:[40,80,120][i]},{y:0,ease:'none',scrollTrigger:{trigger:'.exhibits',start:'top 100%',end:'top 50%',scrub:.6}})});
+  if(0) gsap.to('.hero-stage .phone',{y:-90,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  if(0) gsap.utils.toArray('.ex').forEach(function(e,i){gsap.fromTo(e,{y:[40,80,120][i]},{y:0,ease:'none',scrollTrigger:{trigger:'.exhibits',start:'top 100%',end:'top 50%',scrub:.6}})});
     gsap.from('.globe-box',{scale:.8,opacity:0,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:'#tech',start:'top 60%'}});
-  gsap.from('.final',{scale:.94,ease:'none',scrollTrigger:{trigger:'.final',start:'top 95%',end:'top 45%',scrub:true}});
+  if(0) gsap.from('.final',{scale:.94,ease:'none',scrollTrigger:{trigger:'.final',start:'top 95%',end:'top 45%',scrub:true}});
   ScrollTrigger.sort(); ScrollTrigger.refresh(); addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 </script>
