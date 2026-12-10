@@ -1207,12 +1207,19 @@ html .pf-hero h1 em{background:none!important;color:#045A7C!important;-webkit-te
 /* the SevenChat wordmark, locked (Joe, 10 Dec): light Seven, medium Chat, full stop, deep sea blue fading to light. Use class sc-wm wherever the name is shown as a mark. */
 .sc-wm{width:fit-content;font-weight:300!important;letter-spacing:-.04em!important;background:linear-gradient(90deg,#053F5A 0%,#045A7C 35%,#0A7FA3 70%,#1FB0C9 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;padding-bottom:.06em}
 #intro .pf-a>h2.sc-wm{font-size:clamp(36px,min(5.2vw,6vh),88px)!important;line-height:1!important}
+.pf-fab{position:fixed;right:max(var(--gut),env(safe-area-inset-right));bottom:max(clamp(16px,3vh,32px),env(safe-area-inset-bottom));z-index:40;box-shadow:0 14px 34px -14px rgba(5,43,61,.55)}
+@media(max-width:640px){.pf-fab{padding:11px 18px;font-size:14px}}
+.pf-fab{transition:opacity .3s ease,transform .3s var(--ease)}
+.pf-fab.off{opacity:0;transform:translateY(14px);pointer-events:none}
 .sc-wm b{font-weight:500!important;background:none!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
 </style>
 <script>/*phone-redirect*/if((matchMedia('(max-width:720px)').matches||screen.width<=720)&&!/[?&]full=1/.test(location.search)){location.replace('sevenchat.html'+location.hash)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<a class="btn pf-fab" href="#get">Get SevenChat</a>
+<script>/* the floating button steps aside while the phone scenes are on screen, so it never sits over the phone (Joe, 10 Dec) */
+document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.pf-fab'),s=document.getElementById('intro');if(!f||!s||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){f.classList.toggle('off',e[0].isIntersecting)},{rootMargin:'-20% 0px -20% 0px'}).observe(s)});</script>
 <canvas id="pf-stroke" aria-hidden="true"></canvas><canvas id="pf-stroke2" aria-hidden="true"></canvas>
 
 <nav id="nav"><div class="wrap nav">
@@ -1301,7 +1308,7 @@ html .pf-hero h1 em{background:none!important;color:#045A7C!important;-webkit-te
       <p class="kicker intro-k">Introducing</p>
       <h2 class="sc-wm">Seven<b>Chat</b>.</h2>
       <p class="lede">A messenger with no phone number. Only the people you chose can reach you.</p>
-      <div class="cta"><a class="btn" href="#get">Get SevenChat</a><span class="pf-prom-line">Free to use · No ads · End-to-end encrypted</span></div>
+      <div class="cta"><span class="pf-prom-line"><b class="pf-prom-st">No ads. <span class="t">No tracking.</span> End-to-end encrypted.<a class="pf-prom-more" href="#security">Learn more <span aria-hidden="true">→</span></a></b>Free to use</span></div>
       <div class="pf-d pf-cin">
       <h3 class="pf-cin-h">Consent is <u>absolute.</u></h3>
       <p class="pf-cin-l">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
@@ -1334,6 +1341,10 @@ html body #intro .pf-pin .pf-panel.pf-c>h2{font-size:clamp(28px,3.3vw,58px)!impo
 #intro .pf-a .kicker.intro-k{color:var(--ink)}
 #intro .pf-a>h2,#intro .pf-a>h2 b{color:var(--teal-deep);-webkit-text-fill-color:var(--teal-deep)}
 .pf-a .pf-prom-line{flex-basis:100%;font:400 12.5px var(--mono);letter-spacing:.04em;color:var(--body);margin:0 0 0 2px}
+.pf-a .pf-prom-line .pf-prom-st{display:block;margin:0 0 10px -2px;font:600 clamp(26px,min(2.8vw,3.8vh),44px)/1.08 var(--sans);letter-spacing:-.035em;color:var(--ink)}
+.pf-a .pf-prom-line .pf-prom-st .t{color:#045A7C}
+.pf-a .pf-prom-line .pf-prom-more{display:inline-block;vertical-align:baseline;white-space:nowrap;margin:0 0 0 .7em;line-height:1.4;font-size:14px;font:500 15px var(--sans);letter-spacing:0;color:var(--teal);text-decoration:underline;text-decoration-color:var(--teal-200);text-underline-offset:4px;font-weight:500}
+.pf-a .pf-prom-line .pf-prom-more:hover{text-decoration-color:var(--teal)}
 .pf-a ul.pf-prom{display:none;list-style:none;padding:0;margin:clamp(26px,3.4vh,44px) 0 0;width:calc(50vw - min(15vw,20vh,210px) - var(--gut) - 24px);max-width:24rem;gap:12px}
 .pf-a ul.pf-prom li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:14px 16px;color:var(--body);font-size:14px;line-height:1.4;box-shadow:0 18px 40px -28px rgba(var(--rgb-main),.35)}
 .pf-a ul.pf-prom .pf-hi{flex:none;width:46px;height:46px;border-radius:15px;background:var(--teal-100);display:grid;place-items:center}
@@ -1379,7 +1390,7 @@ html body #intro .pf-pin .pf-panel.pf-c>h2{font-size:clamp(28px,3.3vw,58px)!impo
       </div>
     </div>
     <div class="pf-low pf-low2" id="pf-low2" data-pf="1" data-k="1.5">
-      <h2>Smile. Clink. <span class="t">Chat.</span></h2>
+      <h2>Smile. <span class="pf-ck">Clink.</span> <span class="t">Chat.</span></h2>
       <p class="fine">All four ways, in 30 seconds.</p>
     </div>
     <div class="pf-film pf-film2" id="pf-film2" data-pf="1" data-k="2.1"><video controls playsinline preload="metadata" poster="assets/smile-clink-chat-poster.jpg" aria-label="Smile, clink, chat: a 30 second film showing the four ways to connect"><source src="assets/smile-clink-chat.mp4" type="video/mp4"></video></div>
@@ -1656,7 +1667,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var i1=fx(function(p){return p[0]>.30*W&&p[1]>.8*H},0,n), i2=fx(function(p){return p[0]>.50*W&&p[1]>.8*H},0,n), i3=fx(function(p){return p[0]>.68*W&&p[1]>.8*H},0,n);
     var i5=fx(function(p){return p[1]<.47*H},iMax,n), i6=fx(function(p){return p[0]<.70*W&&p[1]<.4*H},iMax,n), i7=fx(function(p){return p[0]<.59*W&&p[1]<.4*H},iMax,n);
     var e0=Math.min(n,Math.round(LEN0/STEP))/n;
-    STOPS=[i1/n,i2/n,i3/n,iMax/n,i5/n,i6/n,i7/n,.995*e0,e0,1,1];
+    STOPS=[i1/n,i2/n,i3/n,iMax/n,i5/n,i6/n,i7/n,e0,1,1]; /* one step fewer since the merge made the page a scene shorter, so the tail finishes on the last scene */
     var NB=Math.round(BW/1.05), r=rnd(90210), press=noise1(77);
     BR=[];
     for(var j=0;j<NB;j++){
@@ -1739,10 +1750,12 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var top=pan.offsetTop+ways.offsetTop+ways.offsetHeight+vh*.022,ph=document.querySelector('.pf-phone'),sc=document.getElementById('scph'),room=vh*.81-top,lowL=parseFloat(getComputedStyle(low).left)||0,capW=Math.max(190,Math.min(300,innerWidth*.2)),clear=!!(ph&&sc&&ph.offsetTop+sc.offsetHeight*.7+18<top),
       /* the film fills the gap between "Chat." and the phone, centred in it (Joe, 10 Dec) */
       fL=(low.style.width=Math.max(160,capW)+'px',capR(low,lowL,capW))+28,fR=ph?ph.offsetLeft-24:innerWidth-lowL,hgt=Math.max(90,Math.min(room,vh*.42,(fR-fL)*9/16)),wid=hgt*16/9,cxm=(fL+fR)/2;
-    if(clear)top+=Math.max(0,room-hgt); /* tall window: the film grows and sits midway between the cards and the stroke */
+    top+=Math.max(0,vh*.75-top-hgt); /* the film sits low but clear of the stroke's top edge (Joe, 10 Dec) */
     film.style.top=top+'px';film.style.height=hgt+'px';film.style.width=wid+'px';film.style.marginLeft=(cxm-innerWidth/2-wid/2)+'px';
     
-    var cs=low.querySelector('.t'),co=low.offsetHeight/2;if(cs){var ca=cs.getBoundingClientRect(),cb=low.getBoundingClientRect();co=ca.top+ca.height/2-cb.top}low.style.top=(top+hgt/2-co)+'px'; /* the middle of the film is level with "Chat." (Joe, 10 Dec) */
+    var cs=low.querySelector('.t'),co=low.offsetHeight/2;if(cs){var ca=cs.getBoundingClientRect(),cb=low.getBoundingClientRect();co=ca.top+ca.height/2-cb.top}var lt=top+hgt/2-co;low.style.top=lt+'px'; /* the caption sits at the film's mid point */
+    /* then only the film drops so its top edge is level with the dot after "Clink" (Joe, 10 Dec) */
+    (function(){var wk=document.createTreeWalker(low,NodeFilter.SHOW_TEXT),nd2,dr=document.createRange(),dy=null;while((nd2=wk.nextNode())){var ki=nd2.data.indexOf('Clink.'),kl=1;if(ki>=0){ki+=5}else{ki=nd2.data.indexOf('Clink');kl=5}if(ki>=0){dr.setStart(nd2,ki);dr.setEnd(nd2,ki+kl);var dq=dr.getBoundingClientRect(),lb=low.getBoundingClientRect();if(dq.height){dy=dq.top+dq.height*.75-lb.top}break}}if(dy!=null)film.style.top=(lt+dy)+'px'})();
     /* intro: the words sit at the mid point of the film */
     var f1=document.getElementById('pf-film1'),l1=document.getElementById('pf-low1');
     
