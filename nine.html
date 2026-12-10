@@ -1649,7 +1649,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var LEN0=el.getTotalLength();TG=null;THIN=null;
     var tg=tail();
     if(tg){var ex0=.495*W,ey0=.204*H;pathD+='C'+(ex0-60).toFixed(1)+' '+(ey0+12).toFixed(1)+' '+(tg.x+(ex0-tg.x)*.45).toFixed(1)+' '+tg.y.toFixed(1)+' '+tg.x.toFixed(1)+' '+tg.y.toFixed(1);el.setAttribute('d',pathD);TG=[ex0,ey0,tg.x,tg.y];
-      if(tg.fx!=null){var LT=el.getTotalLength(),dx2=Math.abs(tg.fx-tg.x);pathD+='C'+(tg.x-Math.max(30,dx2*.4)).toFixed(1)+' '+(tg.y+(tg.fy-tg.y)*.3).toFixed(1)+' '+(tg.fx+(tg.x-tg.fx)*.3).toFixed(1)+' '+tg.fy.toFixed(1)+' '+tg.fx.toFixed(1)+' '+tg.fy.toFixed(1);el.setAttribute('d',pathD);THIN=[LT,0];TG.push(tg.fx,tg.fy)}}
+      if(tg.fx!=null){var LT=el.getTotalLength(),dx2=Math.abs(tg.fx-tg.x);pathD+='C'+(tg.x-Math.max(30,dx2*.4)).toFixed(1)+' '+(tg.y+(tg.fy-tg.y)*.3).toFixed(1)+' '+(tg.fx+(tg.x-tg.fx)*.3).toFixed(1)+' '+tg.fy.toFixed(1)+' '+tg.fx.toFixed(1)+' '+tg.fy.toFixed(1);el.setAttribute('d',pathD);THIN=[LEN0,0];TG.push(tg.fx,tg.fy)}}
     LEN=el.getTotalLength();PTS=[];if(THIN)THIN[1]=LEN;
     var n=Math.ceil(LEN/STEP);
     for(var i=0;i<=n;i++){var p=el.getPointAtLength(i*STEP),q=el.getPointAtLength(Math.min(LEN,i*STEP+1));var dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;PTS.push([p.x,p.y,-dy/d,dx/d])}
@@ -1678,8 +1678,8 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     for(var i=i0;i<=i1;i++){
       var s=i*STEP,p=PTS[i];
       var taper=Math.min(1,s/(BW*1.6),(LEN-s)/(BW*2.2));              /* thin at both ends */
-      if(THIN&&s>THIN[0]&&THIN[1]>THIN[0])taper=Math.min(taper,1-.6*(s-THIN[0])/(THIN[1]-THIN[0]));
-      var w=BW*(.72+.42*press(s/260))*(.35+.65*taper);
+      var dry=1;if(THIN&&s>THIN[0]&&THIN[1]>THIN[0]){var rf=(s-THIN[0])/(THIN[1]-THIN[0]);dry=1-.9*Math.pow(rf,.8);taper=Math.min(taper,dry)}
+      var w=BW*(.72+.42*press(s/260))*(.35+.65*taper)*dry;
       var off=b.u*w+(b.wob(s/190)-.5)*5;
       var show=b.gap(s/(90+Math.abs(b.u)*60))>b.thr*(taper<1?1.5-taper*.5:1);
       if(show){var x=p[0]+p[2]*off,y=p[1]+p[3]*off; if(on)c.lineTo(x,y);else{c.moveTo(x,y);on=true}}
@@ -1837,6 +1837,10 @@ main>section#security{background:linear-gradient(180deg,rgba(4,28,44,.58),rgba(4
 .pf-get .pf-face{display:none;width:100%;height:clamp(120px,17vh,260px);border-radius:20px;overflow:hidden;flex:none}
 .pf-get .pf-face img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 @media (min-height:1000px){.pf-get .pf-face{display:block}}
+</style>
+<style id="pf-short">
+/* short windows: the measured-problem scene fits without clipping */
+@media (max-height:800px) and (min-width:900px){#evidence .pf-mgrid{margin-top:8px!important}#evidence .pf-bars .bar{padding:3px 0!important}#evidence .pf-sv,#evidence .pf-stat{padding-top:10px!important;padding-bottom:10px!important}#evidence .pf-svb{margin-top:8px!important}#evidence .pf-svb>div{padding-top:8px!important;padding-bottom:8px!important}}
 </style>
 </body>
 </html>
