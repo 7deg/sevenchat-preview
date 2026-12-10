@@ -943,6 +943,13 @@ body::before,body::after{display:none!important}
 #sc-scan .sc-finding{border-top:1px solid var(--hair);padding-top:13px;margin-top:16px;font-size:14px}
 #sc-scan .sc-scan-source{display:inline-block;margin-top:8px;color:var(--teal-deep);text-decoration:underline;text-underline-offset:3px}
 </style>
+<style id="ver-card">
+.card.ver .kicker{font:400 12px var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--teal,#006F8F);margin:0 0 10px}
+.card.ver h2 u{text-decoration:underline;text-decoration-color:#19C3DA;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.card.ver ul.vlist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;width:100%;max-width:30rem;text-align:left}
+.card.ver ul.vlist li{background:#fff;border:1px solid #DDE3E5;border-radius:20px;padding:14px 16px;font-size:15px;line-height:1.4;color:#4E5D64}
+.card.ver ul.vlist li b{display:block;color:#12181B;font-weight:600;font-size:17px;margin-bottom:2px}
+</style>
 </head>
 <body class="m">
 <nav id="nav"><div class="wrap nav">
@@ -964,6 +971,12 @@ body::before,body::after{display:none!important}
   <span class="nudge" aria-hidden="true"><i class="np">swipe up</i><i class="nd">scroll</i></span>
 </section>
 
+<section class="card noise" id="noise">
+  <div class="ca"><h2>Space for the voices <span class="t">that matter.</span></h2><p class="sub wide-only">One phone. One ordinary day. Then SevenChat.</p></div>
+  <div class="cb"><div class="mfilm sq"><video controls playsinline preload="metadata" poster="assets/stop-the-noise-poster.jpg" aria-label="Stop the noise: a phone is flooded with loan offers, sales messages and scam calls. Then silence, and one message from family."><source src="assets/stop-the-noise.mp4?v=3" type="video/mp4"></video></div>
+  <p class="fine2">Turn the sound on. The messages shown are invented examples. Music: ‘First Snow’ by Scott Buckley, released under CC-BY 4.0. <a href="https://www.scottbuckley.com.au" rel="noopener" target="_blank">scottbuckley.com.au</a></p></div>
+</section>
+
 <section class="card tint" id="why">
   <div class="ca"><h2>Block them. <span class="t">They come back.</span></h2>
   <p class="bigno" style="font-size:clamp(60px,19vw,84px);margin-top:16px">8 in 10</p>
@@ -982,10 +995,10 @@ body::before,body::after{display:none!important}
   <div class="cb"><div class="shotp"><img src="assets/app-connect.jpg" alt="The SevenChat connect screen: a code wrapped around a painting, and a seven-digit code to share" width="590" height="1280"></div></div>
 </section>
 
-<section class="card noise" id="noise">
-  <div class="ca"><h2>Space for the voices <span class="t">that matter.</span></h2><p class="sub wide-only">One phone. One ordinary day. Then SevenChat.</p></div>
-  <div class="cb"><div class="mfilm sq"><video controls playsinline preload="metadata" poster="assets/stop-the-noise-poster.jpg" aria-label="Stop the noise: a phone is flooded with loan offers, sales messages and scam calls. Then silence, and one message from family."><source src="assets/stop-the-noise.mp4?v=3" type="video/mp4"></video></div>
-  <p class="fine2">Turn the sound on. The messages shown are invented examples. Music: ‘First Snow’ by Scott Buckley, released under CC-BY 4.0. <a href="https://www.scottbuckley.com.au" rel="noopener" target="_blank">scottbuckley.com.au</a></p></div>
+<section class="card one dk cons" id="consent" data-dk>
+  <h2>Consent is <u>absolute.</u></h2>
+  <p class="sub">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
+  <p class="sub bye">And you can take it back. <b>say.bye</b> is our block. One tap ends it for both of you, for good. They can't come back under a new name.</p>
 </section>
 
 <section class="card one" id="help">
@@ -1014,10 +1027,15 @@ body::before,body::after{display:none!important}
   </div>
 </section>
 
-<section class="card one dk cons" id="consent" data-dk>
-  <h2>Consent is <u>absolute.</u></h2>
-  <p class="sub">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
-  <p class="sub bye">And you can take it back. <b>say.bye</b> is our block. One tap ends it for both of you, for good.</p>
+<section class="card one ver" id="verified">
+  <p class="kicker">Verified</p>
+  <h2>Every account is <u>one real person.</u></h2>
+  <p class="sub">A new number does not make a new person. Here, nobody gets a second account.</p>
+  <ul class="vlist">
+    <li><b>One government ID.</b> Checked once through DigiLocker.</li>
+    <li><b>One person, one account.</b> End it with say.bye and they can't come back under a new name.</li>
+    <li><b>We keep a token.</b> We keep no documents.</li>
+  </ul>
 </section>
 
 <section class="card dk" id="security" data-dk>
