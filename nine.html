@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SevenChat home page, ten scenes (review copy)</title>
+<title>SevenChat home page, nine scenes (review copy)</title>
 <meta name="claude:search" content="Draft home page for SevenChat, a messenger with no phone number, from SevenDegrees. Ten full-screen scenes that lock as you scroll, with one blue paint stroke behind the page and one phone that stays on stage. A product landing page, review copy for comments.">
 <meta name="description" content="Introducing SevenChat, from SevenDegrees. Message, call and run groups without giving anyone your phone number. Every person verified. End-to-end encrypted. On iPhone and Android.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23045A7C'/%3E%3Ctext x='30' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' fill='%237BEAF4'%3E7%3C/text%3E%3Ccircle cx='47' cy='19' r='5' fill='none' stroke='%237BEAF4' stroke-width='3'/%3E%3C/svg%3E">
@@ -1844,7 +1844,10 @@ main>section#security{background:linear-gradient(180deg,rgba(4,28,44,.58),rgba(4
 /* Merge test, 10 Dec: Introducing SevenChat and Consent in one scene */
 .pf-stage{height:400vh!important}
 .pf-a ul.pf-prom{display:none!important}
-.pf-a .pf-cin{margin-top:clamp(18px,3.4vh,40px)}
+.pf-a .pf-cin{margin-top:clamp(18px,3.4vh,40px)!important}
+.pf-a>.cta{margin-top:clamp(18px,3.4vh,40px)!important;margin-bottom:0!important}
+/* consent block ends level with the line under Try the scan; Get SevenChat stays centred between (Joe, 10 Dec) */
+@media(min-width:900px){#intro .pf-pin .pf-panel.pf-a{bottom:calc(100vh - var(--navh) - 3.2vh - var(--pw)*2.085 - 82px)!important;display:flex;flex-direction:column}#intro .pf-pin .pf-panel.pf-a>.cta,#intro .pf-pin .pf-panel.pf-a>.pf-cin{margin-top:auto!important}#intro .pf-pin .pf-panel.pf-a>.pf-cin ul.pf-ask{margin-bottom:0}}
 .pf-a .pf-cin-h{font-size:clamp(22px,min(2.4vw,3.2vh),32px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:0;color:var(--ink)}
 .pf-a .pf-cin-h u{text-decoration:underline;text-decoration-color:#19C3DA;text-decoration-thickness:.08em;text-underline-offset:.14em}
 .pf-a .pf-cin-l{margin:8px 0 0;color:var(--body);font-size:clamp(14px,1.1vw,16px);line-height:1.45;max-width:30em}
