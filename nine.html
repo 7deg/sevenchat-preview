@@ -1614,27 +1614,53 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
 
   /* ---------- the stroke: one path, bristles drawn once, revealed by scroll ---------- */
   var cv=document.getElementById('pf-stroke'), cx=cv.getContext('2d'), cv2=document.getElementById('pf-stroke2'), hx=cv2.getContext('2d'), art=document.createElement('canvas'), ax=art.getContext('2d');
-  var STOPS=[.17,.44,.66,.9,1],W=0,H=0,SC=1,PTS=[],LEN=0,BR=[],BW=0,STEP=3,pathD='';
+  var STOPS=[.17,.44,.66,.9,1],W=0,H=0,SC=1,PTS=[],LEN=0,BR=[],BW=0,STEP=3,pathD='',TG=null,THIN=null;
+  /* last scene: the stroke runs on just under "Safe for the people you love." and ends at "love" (Joe, 10 Dec) */
+  function tail(){
+    if(W<900)return null;
+    var h=document.querySelector('#safe>h2'),s=h&&h.closest('section');if(!h||!s)return null;
+    var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nd,r=document.createRange(),lv=null;
+    while((nd=w.nextNode())){var j=nd.data.lastIndexOf('love');if(j>=0){r.setStart(nd,j);r.setEnd(nd,j+4);lv=r.getBoundingClientRect()}}
+    if(!lv||!lv.width)return null;
+    var hr=h.getBoundingClientRect(),st=s.getBoundingClientRect().top;
+    var o={x:lv.left+lv.width*.15,y:hr.bottom-st+Math.max(46,H*.088)*.38};
+    /* then it runs on, thinning, to "first" at the end of the line below (Joe, 10 Dec) */
+    var lp=document.querySelector('#safe>p.lede');
+    if(lp){var w2=document.createTreeWalker(lp,NodeFilter.SHOW_TEXT),fr=null;while((nd=w2.nextNode())){var k=nd.data.lastIndexOf('first');if(k>=0){r.setStart(nd,k);r.setEnd(nd,k+5);fr=r.getBoundingClientRect()}}
+      if(fr&&fr.width){o.fx=fr.left+fr.width*.6;o.fy=fr.bottom-st+Math.max(46,H*.088)*.12}}
+    return o;
+  }
+  /* the tail turns from deep water to the shallow end of the SevenChat wordmark */
+  function shade(c){if(!TG)return;var g=c.createLinearGradient(TG[0],TG[1],TG[2],TG[3]);g.addColorStop(0,'rgba(31,176,201,0)');g.addColorStop(.55,'rgba(31,176,201,.7)');g.addColorStop(1,'rgba(31,176,201,1)');c.save();c.globalCompositeOperation='source-atop';c.fillStyle=g;var m=BW*1.6,xs=[TG[2]],ys=[TG[1],TG[3]];if(TG.length>4){xs.push(TG[4]);ys.push(TG[5])}var x0=Math.min.apply(null,xs)-m,x1=Math.max(TG[0],TG.length>4?TG[4]+m:-1e9),y0=Math.min.apply(null,ys)-m,y1=Math.max.apply(null,ys)+m;c.fillRect(x0,y0,x1-x0,y1-y0);c.restore()}
   function rnd(seed){var s=seed;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
   function noise1(seed){var r=rnd(seed),g=[];for(var i=0;i<512;i++)g.push(r());return function(x){var i=Math.floor(x),f=x-i,a=g[i&511],b=g[(i+1)&511];f=f*f*(3-2*f);return a+(b-a)*f}}
   function build(){
     W=innerWidth;H=innerHeight;SC=Math.min(window.devicePixelRatio||1,1.5);
     cv.width=cv2.width=art.width=Math.round(W*SC);cv.height=cv2.height=art.height=Math.round(H*SC);
     function P(x,y){return (x*W).toFixed(1)+' '+(y*H).toFixed(1)}
-    pathD='M'+P(-.06,.90)+'C'+P(.10,.84)+' '+P(.24,.965)+' '+P(.42,.90)+'S'+P(.60,.875)+' '+P(.70,.96)
+    /* first page: the stroke starts beside the SevenChat wordmark, runs down and under the hero (Joe, 10 Dec) */
+    /* now it enters from the left margin, level with the middle of the hero film, then trails down (Joe, 10 Dec) */
+    var hs=(function(){if(W<900)return null;var f=document.querySelector('#top .pf-hfilm');if(!f)return null;var r=f.getBoundingClientRect();if(!r.height)return null;var y=r.top+(window.scrollY||0)+r.height/2;if(y>H*.85)return null;return {x:-.06*W,y:y}})();
+    pathD=(hs?'M'+hs.x.toFixed(1)+' '+hs.y.toFixed(1)+'C'+(.08*W).toFixed(1)+' '+hs.y.toFixed(1)+' '+P(.14,.98)+' '+P(.30,.915)+'C'+P(.36,.90)+' '+P(.38,.93)+' '+P(.42,.90)
+      :'M'+P(-.06,.90)+'C'+P(.10,.84)+' '+P(.24,.965)+' '+P(.42,.90))+'S'+P(.60,.875)+' '+P(.70,.96)
       +'C'+P(.74,.995)+' '+P(.80,1.07)+' '+P(.92,1.09)+'C'+P(1.06,1.11)+' '+P(1.10,.86)+' '+P(1.04,.66)
       +'C'+P(.995,.47)+' '+P(.94,.31)+' '+P(.845,.24)+'C'+P(.75,.17)+' '+P(.68,.262)+' '+P(.60,.225)+'C'+P(.565,.208)+' '+P(.53,.196)+' '+P(.495,.204);
     var el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',pathD);
-    LEN=el.getTotalLength();PTS=[];
+    var LEN0=el.getTotalLength();TG=null;THIN=null;
+    var tg=tail();
+    if(tg){var ex0=.495*W,ey0=.204*H;pathD+='C'+(ex0-60).toFixed(1)+' '+(ey0+12).toFixed(1)+' '+(tg.x+(ex0-tg.x)*.45).toFixed(1)+' '+tg.y.toFixed(1)+' '+tg.x.toFixed(1)+' '+tg.y.toFixed(1);el.setAttribute('d',pathD);TG=[ex0,ey0,tg.x,tg.y];
+      if(tg.fx!=null){var LT=el.getTotalLength(),dx2=Math.abs(tg.fx-tg.x);pathD+='C'+(tg.x-Math.max(30,dx2*.4)).toFixed(1)+' '+(tg.y+(tg.fy-tg.y)*.3).toFixed(1)+' '+(tg.fx+(tg.x-tg.fx)*.3).toFixed(1)+' '+tg.fy.toFixed(1)+' '+tg.fx.toFixed(1)+' '+tg.fy.toFixed(1);el.setAttribute('d',pathD);THIN=[LT,0];TG.push(tg.fx,tg.fy)}}
+    LEN=el.getTotalLength();PTS=[];if(THIN)THIN[1]=LEN;
     var n=Math.ceil(LEN/STEP);
     for(var i=0;i<=n;i++){var p=el.getPointAtLength(i*STEP),q=el.getPointAtLength(Math.min(LEN,i*STEP+1));var dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;PTS.push([p.x,p.y,-dy/d,dx/d])}
     if(n>1){PTS[n][2]=PTS[n-1][2];PTS[n][3]=PTS[n-1][3]}
     BW=Math.max(46,H*.088);
     var iMax=0;for(i=0;i<=n;i++){if(PTS[i][0]>PTS[iMax][0])iMax=i}
     function fx(f,from,to){for(var k=from;k<=to;k++){if(f(PTS[k]))return k}return to}
-    var i1=fx(function(p){return p[0]>.30*W},0,n), i2=fx(function(p){return p[0]>.50*W},0,n), i3=fx(function(p){return p[0]>.68*W},0,n);
+    var i1=fx(function(p){return p[0]>.30*W&&p[1]>.8*H},0,n), i2=fx(function(p){return p[0]>.50*W&&p[1]>.8*H},0,n), i3=fx(function(p){return p[0]>.68*W&&p[1]>.8*H},0,n);
     var i5=fx(function(p){return p[1]<.47*H},iMax,n), i6=fx(function(p){return p[0]<.70*W&&p[1]<.4*H},iMax,n), i7=fx(function(p){return p[0]<.59*W&&p[1]<.4*H},iMax,n);
-    STOPS=[i1/n,i2/n,i3/n,iMax/n,i5/n,i6/n,i7/n,.995,1,1,1];
+    var e0=Math.min(n,Math.round(LEN0/STEP))/n;
+    STOPS=[i1/n,i2/n,i3/n,iMax/n,i5/n,i6/n,i7/n,.995*e0,e0,1,1];
     var NB=Math.round(BW/1.05), r=rnd(90210), press=noise1(77);
     BR=[];
     for(var j=0;j<NB;j++){
@@ -1643,6 +1669,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     }
     ax.setTransform(SC,0,0,SC,0,0);ax.clearRect(0,0,W,H);ax.lineCap='round';ax.lineJoin='round';
     for(j=0;j<NB;j++) drawBristle(ax,BR[j],0,n,press,0);
+    shade(ax);
     cv._press=press;
     last=-1;draw();
   }
@@ -1651,6 +1678,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     for(var i=i0;i<=i1;i++){
       var s=i*STEP,p=PTS[i];
       var taper=Math.min(1,s/(BW*1.6),(LEN-s)/(BW*2.2));              /* thin at both ends */
+      if(THIN&&s>THIN[0]&&THIN[1]>THIN[0])taper=Math.min(taper,1-.6*(s-THIN[0])/(THIN[1]-THIN[0]));
       var w=BW*(.72+.42*press(s/260))*(.35+.65*taper);
       var off=b.u*w+(b.wob(s/190)-.5)*5;
       var show=b.gap(s/(90+Math.abs(b.u)*60))>b.thr*(taper<1?1.5-taper*.5:1);
@@ -1674,6 +1702,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     hx.setTransform(SC,0,0,SC,0,0);hx.globalCompositeOperation='source-over';hx.clearRect(0,0,W,H);hx.lineCap='round';hx.lineJoin='round';
     var i0=Math.max(0,Math.floor(solid/STEP)-4);
     for(var j=0;j<BR.length;j++){var b=BR[j],i1=Math.floor((head-b.lag*.9)/STEP);if(i1>i0)drawBristle(hx,b,i0,Math.min(PTS.length-1,i1),cv._press,0)}
+    shade(hx);
     if(solid>0){hx.globalCompositeOperation='destination-out';hx.lineWidth=BW*2.2;hx.lineCap='butt';hx.strokeStyle='#000';hx.setLineDash([solid,LEN*2]);hx.stroke(new Path2D(pathD));hx.setLineDash([])}
   }
 
@@ -1732,7 +1761,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
   }
   var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){build();place();frame()},120)});
   build();place();frame();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place();frame()});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){build();place();frame()});
   addEventListener('load',function(){place();frame()});
 
   /* four ways: a card and its place on the phone light up together */
