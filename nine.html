@@ -1293,7 +1293,7 @@ html .pf-hero h1 em{background:none!important;color:#045A7C!important;-webkit-te
 </div></section>
 
 <div class="pf-stage" id="intro">
-  <i class="pf-snap" style="top:0"></i><i class="pf-snap" id="help" style="top:100vh"></i><i class="pf-snap" id="modes" style="top:200vh"></i><i class="pf-snap" id="consent" style="top:300vh"></i><i class="pf-snap" id="verified" style="top:400vh"></i>
+  <i class="pf-snap" style="top:0"></i><i class="pf-snap" id="help" style="top:100vh"></i><i class="pf-snap" id="modes" style="top:200vh"></i><i class="pf-snap" id="consent" style="top:0"></i><i class="pf-snap" id="verified" style="top:300vh"></i>
   <div class="pf-pin">
 
     <!-- scene 1: Introducing SevenChat -->
@@ -1302,6 +1302,33 @@ html .pf-hero h1 em{background:none!important;color:#045A7C!important;-webkit-te
       <h2 class="sc-wm">Seven<b>Chat</b>.</h2>
       <p class="lede">A messenger with no phone number. Only the people you chose can reach you.</p>
       <div class="cta"><a class="btn" href="#get">Get SevenChat</a><span class="pf-prom-line">Free to use · No ads · End-to-end encrypted</span></div>
+      <div class="pf-d pf-cin">
+      <h3 class="pf-cin-h">Consent is <u>absolute.</u></h3>
+      <p class="pf-cin-l">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
+      <style id="pf-ask-grid">
+html body #intro .pf-pin .pf-panel.pf-c>h2{font-size:clamp(28px,3.3vw,58px)!important}
+.pf-d ul.pf-ask{list-style:none;padding:0;margin:clamp(22px,5vh,64px) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.8vh,20px)}
+.pf-d ul.pf-ask li{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:clamp(14px,2.6vh,30px) clamp(14px,1.8vw,26px);margin:0;color:var(--body);font-size:clamp(14px,1.15vw,17px);line-height:1.4;box-shadow:0 18px 40px -28px rgba(var(--rgb-main),.35)}
+.pf-d ul.pf-ask li::before,.pf-d ul.pf-ask li::after{content:none}
+.pf-d ul.pf-ask .pf-hi{flex:none;width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);border-radius:18px;background:var(--teal-100);display:grid;place-items:center}
+.pf-d ul.pf-ask .pf-hi svg{width:54%;height:54%;fill:none;stroke:var(--teal-deep);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pf-d ul.pf-ask li b{display:block;color:var(--ink);font-weight:600;font-size:clamp(16px,1.5vw,22px);letter-spacing:-.015em;line-height:1.25;margin-bottom:3px}
+.pf-d ul.pf-ask li.bye{background:var(--dark);border-color:var(--dark);color:#D3E0E4}
+.pf-d ul.pf-ask li.bye b{color:#fff}
+.pf-d ul.pf-ask li.bye .pf-hi{background:rgba(255,255,255,.1)}
+.pf-d ul.pf-ask li.bye .pf-hi svg{stroke:var(--cyan)}
+@media(max-height:820px){.pf-d ul.pf-ask li span.d{display:none}.pf-d ul.pf-ask li b{margin:0}}
+@media(max-width:640px){.pf-d ul.pf-ask{grid-template-columns:1fr}}
+@media(min-width:900px){.pf-panel.pf-d:not(.pf-e){bottom:19vh;display:flex;flex-direction:column}.pf-panel.pf-d:not(.pf-e) .lede.bye{margin-bottom:22px}.pf-panel.pf-d:not(.pf-e) ul.pf-ask{margin:auto 0}}
+@media(min-width:900px) and (min-height:1000px){.pf-d ul.pf-ask{gap:clamp(14px,1.6vh,24px)}.pf-d ul.pf-ask li{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:clamp(170px,15vh,240px);padding:clamp(20px,2.2vh,32px);font-size:clamp(15px,1.25vh,19px)}.pf-d ul.pf-ask .pf-hi{width:clamp(52px,4.6vh,72px);height:clamp(52px,4.6vh,72px)}.pf-d ul.pf-ask li b{font-size:clamp(20px,1.9vh,28px);margin-bottom:5px}}
+</style>
+      <ul class="pf-ask">
+        <li><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 7h22v15H14l-6 5v-5H5z"/></svg></span><div><b>A message</b><span class="d">Only after you say yes.</span></div></li>
+        <li><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="12" cy="12" r="4"/><circle cx="22.5" cy="13" r="3"/><path d="M4 26a8 8 0 0 1 16 0M21 20a6 6 0 0 1 7 6"/></svg></span><div><b>A group</b><span class="d">Nobody adds you. You are asked first.</span></div></li>
+        <li><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="9" cy="16" r="4"/><circle cx="23" cy="16" r="4"/><path d="M13 16h6"/></svg></span><div><b>A new connection</b><span class="d">It starts when you accept the hello.</span></div></li>
+        <li class="bye"><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M8.5 8.5l15 15"/></svg></span><div><b>say.bye</b><span class="d">One tap. Ended for both of you, for good.</span></div></li>
+      </ul>
+    </div>
       <style id="pf-prom-style">
 .pf-a .cta{align-items:center}
 #intro .pf-a .kicker.intro-k{color:var(--ink)}
@@ -1392,39 +1419,8 @@ html .pf-hero h1 em{background:none!important;color:#045A7C!important;-webkit-te
     </div>
 
 
-    <!-- scene 7: consent is absolute -->
-    <div class="pf-panel pf-d" data-pf="3">
-      <h2>Consent is <u>absolute.</u></h2>
-      <p class="lede">Nobody messages you, adds you to a group or connects to you unless you say yes.</p>
-      <p class="lede bye">And you can take it back. <b>say.bye</b> is our block. One tap ends it for both of you, for good. They can't come back under a new name.</p>
-      <style id="pf-ask-grid">
-html body #intro .pf-pin .pf-panel.pf-c>h2{font-size:clamp(28px,3.3vw,58px)!important}
-.pf-d ul.pf-ask{list-style:none;padding:0;margin:clamp(22px,5vh,64px) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.8vh,20px)}
-.pf-d ul.pf-ask li{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:clamp(14px,2.6vh,30px) clamp(14px,1.8vw,26px);margin:0;color:var(--body);font-size:clamp(14px,1.15vw,17px);line-height:1.4;box-shadow:0 18px 40px -28px rgba(var(--rgb-main),.35)}
-.pf-d ul.pf-ask li::before,.pf-d ul.pf-ask li::after{content:none}
-.pf-d ul.pf-ask .pf-hi{flex:none;width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);border-radius:18px;background:var(--teal-100);display:grid;place-items:center}
-.pf-d ul.pf-ask .pf-hi svg{width:54%;height:54%;fill:none;stroke:var(--teal-deep);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.pf-d ul.pf-ask li b{display:block;color:var(--ink);font-weight:600;font-size:clamp(16px,1.5vw,22px);letter-spacing:-.015em;line-height:1.25;margin-bottom:3px}
-.pf-d ul.pf-ask li.bye{background:var(--dark);border-color:var(--dark);color:#D3E0E4}
-.pf-d ul.pf-ask li.bye b{color:#fff}
-.pf-d ul.pf-ask li.bye .pf-hi{background:rgba(255,255,255,.1)}
-.pf-d ul.pf-ask li.bye .pf-hi svg{stroke:var(--cyan)}
-@media(max-height:820px){.pf-d ul.pf-ask li span.d{display:none}.pf-d ul.pf-ask li b{margin:0}}
-@media(max-width:640px){.pf-d ul.pf-ask{grid-template-columns:1fr}}
-@media(min-width:900px){.pf-panel.pf-d:not(.pf-e){bottom:19vh;display:flex;flex-direction:column}.pf-panel.pf-d:not(.pf-e) .lede.bye{margin-bottom:22px}.pf-panel.pf-d:not(.pf-e) ul.pf-ask{margin:auto 0}}
-@media(min-width:900px) and (min-height:1000px){.pf-d ul.pf-ask{gap:clamp(14px,1.6vh,24px)}.pf-d ul.pf-ask li{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:clamp(170px,15vh,240px);padding:clamp(20px,2.2vh,32px);font-size:clamp(15px,1.25vh,19px)}.pf-d ul.pf-ask .pf-hi{width:clamp(52px,4.6vh,72px);height:clamp(52px,4.6vh,72px)}.pf-d ul.pf-ask li b{font-size:clamp(20px,1.9vh,28px);margin-bottom:5px}}
-</style>
-      <ul class="pf-ask">
-        <li><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 7h22v15H14l-6 5v-5H5z"/></svg></span><div><b>A message</b><span class="d">Only after you say yes.</span></div></li>
-        <li><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="12" cy="12" r="4"/><circle cx="22.5" cy="13" r="3"/><path d="M4 26a8 8 0 0 1 16 0M21 20a6 6 0 0 1 7 6"/></svg></span><div><b>A group</b><span class="d">Nobody adds you. You are asked first.</span></div></li>
-        <li><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="9" cy="16" r="4"/><circle cx="23" cy="16" r="4"/><path d="M13 16h6"/></svg></span><div><b>A new connection</b><span class="d">It starts when you accept the hello.</span></div></li>
-        <li class="bye"><span class="pf-hi" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M8.5 8.5l15 15"/></svg></span><div><b>say.bye</b><span class="d">One tap. Ended for both of you, for good.</span></div></li>
-      </ul>
-    </div>
-
-
     <!-- scene 8: every person is verified -->
-    <div class="pf-panel pf-d pf-e" data-pf="4">
+    <div class="pf-panel pf-d pf-e" data-pf="3">
       <p class="kicker">Verified</p>
       <h2>Every account is <u>one real person.</u></h2>
       <p class="lede">A new number does not make a new person. Here, nobody gets a second account.</p>
@@ -1447,7 +1443,7 @@ html body #intro .pf-pin .pf-panel.pf-c>h2{font-size:clamp(28px,3.3vw,58px)!impo
       </ul>
     </div>
 
-    <div class="pf-vband" id="pf-vband" data-pf="4" data-k="1.5">
+    <div class="pf-vband" id="pf-vband" data-pf="3" data-k="1.5">
       <h3>Three ways back in. <span class="t">All closed.</span></h3>
       <div class="pf-vrow">
         <div><b>A new number</b><span>It does not make a new person.</span></div>
@@ -1717,7 +1713,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var t=(y-top)/vh;                                                  /* 0 intro, 1 ways, 2 modes */
     for(var i=0;i<parts.length;i++){
       var el=parts[i], n=+el.getAttribute('data-pf'), k=+(el.getAttribute('data-k')||1), d=t-n;
-      if(n===0&&d<0)d=0; if(n===4&&d>0)d=0;                            /* first and last scenes hold while the stage enters and leaves */
+      if(n===0&&d<0)d=0; if(n===3&&d>0)d=0;                            /* first and last scenes hold while the stage enters and leaves */
       var o=cl(1-Math.max(0,Math.abs(d)-.12)*3);
       el.style.opacity=o.toFixed(3);
       el.style.transform='translate3d(0,'+(-d*k*9).toFixed(2)+'vh,0)';
@@ -1727,9 +1723,9 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var tg=cl(1-Math.abs(t-1)*2.6); tags.style.opacity=tg.toFixed(3);
     var ch=cl((t-1.45)/.4); chat.style.opacity=ch.toFixed(3); chat.style.visibility=ch<.01?'hidden':'visible';
     var uo=cl(1-(t-1.15)/.3); u1.style.opacity=uo.toFixed(3); u1.style.visibility=uo<.01?'hidden':'visible'; tryBtn.tabIndex=uo>.5?0:-1;
-    var by=cl((t-2.45)/.4); bye.style.opacity=by.toFixed(3); bye.style.visibility=by<.01?'hidden':'visible'; bye.style.pointerEvents=by>.6?'auto':'none';
-    var vr=cl((t-3.45)/.4); ver.style.opacity=vr.toFixed(3); ver.style.visibility=vr<.01?'hidden':'visible'; ver.style.pointerEvents=vr>.6?'auto':'none'; if(vr>.6)bye.style.pointerEvents='none';
-    u2.style.opacity=(ch*(1-by)).toFixed(3); u3.style.opacity=(by*(1-vr)).toFixed(3); u4.style.opacity=vr.toFixed(3);
+    var by=cl((t-99)/.4); bye.style.opacity=by.toFixed(3); bye.style.visibility=by<.01?'hidden':'visible'; bye.style.pointerEvents=by>.6?'auto':'none';
+    var vr=cl((t-2.45)/.4); ver.style.opacity=vr.toFixed(3); ver.style.visibility=vr<.01?'hidden':'visible'; ver.style.pointerEvents=vr>.6?'auto':'none'; if(vr>.6)bye.style.pointerEvents='none';
+    u2.style.opacity=(ch*(1-by)*(1-vr)).toFixed(3); u3.style.opacity=(by*(1-vr)).toFixed(3); u4.style.opacity=vr.toFixed(3);
     var st=sec.offsetTop-y; nav.classList.toggle('dark',st<40&&st>40-vh);
     if(ch>.2&&scd){[].forEach.call(scd.querySelectorAll('.scd-s.on'),function(e){e.classList.remove('on')})}
     nav.classList.toggle('on',y>8);
@@ -1739,10 +1735,12 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
   function place(){
     var ways=document.getElementById('pf-ways'),film=document.getElementById('pf-film2'),low=document.getElementById('pf-low2');if(!ways||!film)return;
     var vh=innerHeight,pan=ways.closest('.pf-panel');
-    var top=pan.offsetTop+ways.offsetTop+ways.offsetHeight+vh*.022,ph=document.querySelector('.pf-phone'),sc=document.getElementById('scph'),room=vh*.81-top,lowL=parseFloat(getComputedStyle(low).left)||0,capW=Math.max(190,Math.min(300,innerWidth*.2)),clear=!!(ph&&sc&&ph.offsetTop+sc.offsetHeight*.7+18<top),hgt=Math.max(90,Math.min(room,clear?vh*.38:vh*.26,clear?(ph.offsetLeft-14-lowL-capW-24)*9/16:innerWidth*.15)),wid=hgt*16/9,cxm=clear?Math.min(innerWidth/2,ph.offsetLeft-14-wid/2):innerWidth/2;
+    var top=pan.offsetTop+ways.offsetTop+ways.offsetHeight+vh*.022,ph=document.querySelector('.pf-phone'),sc=document.getElementById('scph'),room=vh*.81-top,lowL=parseFloat(getComputedStyle(low).left)||0,capW=Math.max(190,Math.min(300,innerWidth*.2)),clear=!!(ph&&sc&&ph.offsetTop+sc.offsetHeight*.7+18<top),
+      /* the film fills the gap between "Chat." and the phone, centred in it (Joe, 10 Dec) */
+      fL=lowL+capW+28,fR=ph?ph.offsetLeft-24:innerWidth-lowL,hgt=Math.max(90,Math.min(room,vh*.42,(fR-fL)*9/16)),wid=hgt*16/9,cxm=(fL+fR)/2;
     if(clear)top+=Math.max(0,(room-hgt)*.8); /* tall window: the film grows and sits midway between the cards and the stroke */
     film.style.top=top+'px';film.style.height=hgt+'px';film.style.width=wid+'px';film.style.marginLeft=(cxm-innerWidth/2-wid/2)+'px';
-    low.style.width=Math.max(160,cxm-wid/2-28-lowL)+'px';
+    low.style.width=Math.max(160,Math.min(capW,cxm-wid/2-28-lowL))+'px';
     low.style.top=(top+(hgt-low.offsetHeight)/2)+'px';
     /* intro: the words sit at the mid point of the film */
     var f1=document.getElementById('pf-film1'),l1=document.getElementById('pf-low1');
@@ -1841,6 +1839,17 @@ main>section#security{background:linear-gradient(180deg,rgba(4,28,44,.58),rgba(4
 <style id="pf-short">
 /* short windows: the measured-problem scene fits without clipping */
 @media (max-height:800px) and (min-width:900px){#evidence .pf-mgrid{margin-top:8px!important}#evidence .pf-bars .bar{padding:3px 0!important}#evidence .pf-sv,#evidence .pf-stat{padding-top:10px!important;padding-bottom:10px!important}#evidence .pf-svb{margin-top:8px!important}#evidence .pf-svb>div{padding-top:8px!important;padding-bottom:8px!important}}
+</style>
+<style id="pf-merge">
+/* Merge test, 10 Dec: Introducing SevenChat and Consent in one scene */
+.pf-stage{height:400vh!important}
+.pf-a ul.pf-prom{display:none!important}
+.pf-a .pf-cin{margin-top:clamp(18px,3.4vh,40px)}
+.pf-a .pf-cin-h{font-size:clamp(22px,min(2.4vw,3.2vh),32px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:0;color:var(--ink)}
+.pf-a .pf-cin-h u{text-decoration:underline;text-decoration-color:#19C3DA;text-decoration-thickness:.08em;text-underline-offset:.14em}
+.pf-a .pf-cin-l{margin:8px 0 0;color:var(--body);font-size:clamp(14px,1.1vw,16px);line-height:1.45;max-width:30em}
+.pf-a .pf-cin ul.pf-ask{margin-top:clamp(12px,2vh,22px)!important}
+@media (max-height:820px){.pf-a .pf-cin-l{display:none}}
 </style>
 </body>
 </html>
