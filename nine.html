@@ -1749,7 +1749,7 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
     var vh=innerHeight,pan=ways.closest('.pf-panel');
     var top=pan.offsetTop+ways.offsetTop+ways.offsetHeight+vh*.022,ph=document.querySelector('.pf-phone'),sc=document.getElementById('scph'),room=vh*.81-top,lowL=parseFloat(getComputedStyle(low).left)||0,capW=Math.max(190,Math.min(300,innerWidth*.2)),clear=!!(ph&&sc&&ph.offsetTop+sc.offsetHeight*.7+18<top),
       /* the film fills the gap between "Chat." and the phone, centred in it (Joe, 10 Dec) */
-      fL=(low.style.width=Math.max(160,capW)+'px',capR(low,lowL,capW))+28,fR=ph?ph.offsetLeft-24:innerWidth-lowL,hgt=Math.max(90,Math.min(room,vh*.42,(fR-fL)*9/16)),wid=hgt*16/9,cxm=(fL+fR)/2;
+      fL=(low.style.width=Math.max(160,capW)+'px',capR(low,lowL,capW))+28,fR=ph?ph.offsetLeft-24:innerWidth-lowL,hgt=Math.max(90,Math.min(room,vh*.42,(fR-fL)*9/16,Math.min(ways.offsetWidth*.8,600)*9/16)),wid=hgt*16/9,cxm=Math.min((fL+fR)/2,fL+wid/2+200);
     top+=Math.max(0,vh*.75-top-hgt); /* the film sits low but clear of the stroke's top edge (Joe, 10 Dec) */
     film.style.top=top+'px';film.style.height=hgt+'px';film.style.width=wid+'px';film.style.marginLeft=(cxm-innerWidth/2-wid/2)+'px';
     
