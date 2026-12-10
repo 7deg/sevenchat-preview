@@ -1732,16 +1732,17 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(
   }
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
   addEventListener('scroll',req,{passive:true});
+  function capR(l,x,w){var b=l.getBoundingClientRect(),rg=document.createRange(),m=0;[].forEach.call(l.children,function(c){rg.selectNodeContents(c);[].forEach.call(rg.getClientRects(),function(q){if(q.width)m=Math.max(m,q.right-b.left)})});return x+(m||w)}
   function place(){
     var ways=document.getElementById('pf-ways'),film=document.getElementById('pf-film2'),low=document.getElementById('pf-low2');if(!ways||!film)return;
     var vh=innerHeight,pan=ways.closest('.pf-panel');
     var top=pan.offsetTop+ways.offsetTop+ways.offsetHeight+vh*.022,ph=document.querySelector('.pf-phone'),sc=document.getElementById('scph'),room=vh*.81-top,lowL=parseFloat(getComputedStyle(low).left)||0,capW=Math.max(190,Math.min(300,innerWidth*.2)),clear=!!(ph&&sc&&ph.offsetTop+sc.offsetHeight*.7+18<top),
       /* the film fills the gap between "Chat." and the phone, centred in it (Joe, 10 Dec) */
-      fL=lowL+capW+28,fR=ph?ph.offsetLeft-24:innerWidth-lowL,hgt=Math.max(90,Math.min(room,vh*.42,(fR-fL)*9/16)),wid=hgt*16/9,cxm=(fL+fR)/2;
-    if(clear)top+=Math.max(0,(room-hgt)*.8); /* tall window: the film grows and sits midway between the cards and the stroke */
+      fL=(low.style.width=Math.max(160,capW)+'px',capR(low,lowL,capW))+28,fR=ph?ph.offsetLeft-24:innerWidth-lowL,hgt=Math.max(90,Math.min(room,vh*.42,(fR-fL)*9/16)),wid=hgt*16/9,cxm=(fL+fR)/2;
+    if(clear)top+=Math.max(0,room-hgt); /* tall window: the film grows and sits midway between the cards and the stroke */
     film.style.top=top+'px';film.style.height=hgt+'px';film.style.width=wid+'px';film.style.marginLeft=(cxm-innerWidth/2-wid/2)+'px';
-    low.style.width=Math.max(160,Math.min(capW,cxm-wid/2-28-lowL))+'px';
-    low.style.top=(top+(hgt-low.offsetHeight)/2)+'px';
+    
+    var cs=low.querySelector('.t'),co=low.offsetHeight/2;if(cs){var ca=cs.getBoundingClientRect(),cb=low.getBoundingClientRect();co=ca.top+ca.height/2-cb.top}low.style.top=(top+hgt/2-co)+'px'; /* the middle of the film is level with "Chat." (Joe, 10 Dec) */
     /* intro: the words sit at the mid point of the film */
     var f1=document.getElementById('pf-film1'),l1=document.getElementById('pf-low1');
     
