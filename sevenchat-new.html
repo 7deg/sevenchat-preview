@@ -1340,7 +1340,7 @@ main>section#security{background:linear-gradient(180deg,rgba(4,28,44,.58),rgba(4
 /* ===== Phone page, rebuilt 10 Dec from the nine-scene computer page ===== */
 html{scroll-snap-type:none!important}
 body.mph{background:#FBFBFA;overflow-x:clip}
-#m-stroke{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+#m-stroke-old{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 #m-stroke{opacity:.85}
 #m-stroke2{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:5;pointer-events:none;opacity:.9}
 body.mph main,body.mph footer{position:relative;z-index:1}
@@ -1493,31 +1493,71 @@ body.mph .m-modes .pf-mode>div{opacity:0!important;pointer-events:none}
 body.mph .m-modes .pf-mode[data-mode="open"]>.o,body.mph .m-modes .pf-mode[data-mode="pro"]>.p{opacity:1!important;pointer-events:auto}
 
 
-/* round 5 (10 Dec): no snapping. Each scene is held in view while the next rises over it and the old one fades (Joe: smooth, like a Google page) */
-body.mph .m-card{position:sticky;top:0;scroll-snap-align:none!important;scroll-snap-stop:normal!important;will-change:opacity,transform;transform-origin:50% 35%}
-/* first screen: the hero and the film together */
-body.mph .m-hero{justify-content:flex-start;padding-top:74px;padding-bottom:4svh}
-body.mph .m-hero h1{font-size:clamp(38px,11vw,48px)!important;white-space:nowrap}
-body.mph .m-hero .m-wm{font-size:clamp(36px,10.5vw,46px)!important;margin-top:6px!important}
-body.mph .m-hero .m-pbd{font-size:19px;margin-top:8px}
-body.mph .m-hero .m-sq{width:min(100%,38svh);align-self:flex-start;margin:16px 0 0;border-radius:22px}
-body.mph .m-cap2{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin:14px 0 0}
-body.mph .m-cap2 .t{color:var(--teal)}
-body.mph .m-hero .m-fine{font-size:10.5px;margin-top:6px}
-body.mph .m-hero .m-cta{margin-top:14px}
-body.mph .m-hero .m-cta .btn{padding:13px 22px;font-size:15px}
-/* the problem: the phones get room; the 55,050 box sits low */
-body.mph .m-card.m-prob{justify-content:flex-start;padding-top:80px;padding-bottom:3svh}
-body.mph .m-prob h2{font-size:clamp(27px,7.8vw,34px)!important}
-body.mph .m-swipe .pphone{height:clamp(240px,37svh,380px)!important}
-body.mph .m-prob .pf-burn{margin-top:auto!important}
-/* each scene is a solid sheet that slides over the held one; the stroke shows through the foot and the right edge */
-body.mph .m-card{background:linear-gradient(#FBFBFA,#FBFBFA) no-repeat 0 0/100% 84%}
-body.mph .m-card.m-hero{background:none}
+
+/* round 6 (16 Dec): natural scroll, one idea per block, room to breathe (after Apple, Signal, Linear, Stripe on a phone) */
+html{scroll-snap-type:none!important;scroll-behavior:auto}
+body.mph .m-card{position:relative;min-height:0!important;height:auto;padding:104px 24px 40px;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:none!important;background:none;opacity:1;transform:none}
+body.mph .m-card>*{position:relative;z-index:1}
+body.mph .m-card+.m-card{padding-top:72px}
+/* fade-up on arrival */
+body.mph .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+body.mph .rv.in{opacity:1;transform:none}
+body.mph .m-swipe>.rv:nth-child(2),body.mph .pf-ask>.rv:nth-child(2),body.mph .pf-ways>.rv:nth-child(2),body.mph .pf-hard>.rv:nth-child(2){transition-delay:.08s}
+body.mph .m-swipe>.rv:nth-child(3),body.mph .pf-ask>.rv:nth-child(3),body.mph .pf-ways>.rv:nth-child(3),body.mph .pf-hard>.rv:nth-child(3){transition-delay:.16s}
+body.mph .pf-ask>.rv:nth-child(4),body.mph .pf-ways>.rv:nth-child(4){transition-delay:.24s}
+/* the stroke, in the page */
+body.mph .m-brush{position:relative;z-index:0!important;pointer-events:none;margin:0 -24px}
+body.mph .m-brush canvas{position:absolute;inset:0;width:100%;height:100%}
+body.mph .m-brush-hero{height:150px;margin-top:-6px;margin-bottom:-18px;opacity:.95}
+body.mph .m-brush-safe{position:absolute!important;left:0;right:0;margin:0;top:-130px;opacity:.9}
+/* headings: bigger, tighter, more air below */
+body.mph .m-card h2{font-size:clamp(32px,9vw,40px)!important;line-height:1.04!important;letter-spacing:-.035em!important;margin-bottom:14px}
+body.mph .m-card .kicker{margin-bottom:12px}
+/* hero */
+body.mph .m-hero{padding-top:96px;padding-bottom:56px}
+body.mph .m-hero h1{font-size:clamp(46px,13.5vw,58px)!important;line-height:.98!important;white-space:normal}
+body.mph .m-hero .m-wm{font-size:clamp(44px,13vw,56px)!important;margin-top:4px!important}
+body.mph .m-hero .m-pbd{font-size:20px;margin-top:12px;color:var(--ink-2,#3a4a50)}
+body.mph .m-hero .m-cta{margin-top:26px}
+body.mph .m-hero .m-sq{width:100%;max-width:420px;margin:0;border-radius:26px;box-shadow:0 30px 60px -30px rgba(6,40,56,.35)}
+body.mph .m-cap2{font-size:26px;margin-top:22px}
+body.mph .m-hero .m-fine{font-size:11px;margin-top:8px;max-width:30em}
+/* the problem: phones full-bleed swipe, the number big and low */
+body.mph .m-card.m-prob{padding-bottom:40px}
+body.mph .m-swipe .pphone{height:min(440px,58svh)!important}
+body.mph .m-prob .m-swipe{margin-top:20px}
+body.mph .m-prob .pf-burn{margin-top:36px!important;padding:22px 22px 20px!important;border-radius:24px}
+body.mph .m-prob .pf-burn b{font-size:clamp(36px,10.5vw,44px)!important;letter-spacing:-.03em;display:block;line-height:1}
+body.mph .m-prob .pf-burn>span{font-size:14px!important;display:block;margin-top:8px}
+/* numbers, AirPods style: huge figure, small label, thin rule between */
+body.mph .m-nat .pf-stat{padding:22px 0;border-top:1px solid rgba(10,40,50,.12)}
+body.mph .m-nat .pf-stat b{font-size:clamp(44px,13vw,58px)!important;letter-spacing:-.04em;line-height:1}
+body.mph .m-meas .pf-sv{margin-top:8px}
+/* introducing: centred, the phone as the hero */
+body.mph .m-intro{align-items:center;text-align:center}
+body.mph .m-intro .m-phone{width:min(72%,300px)!important;margin-top:28px}
+/* cards: more padding, softer corners */
+body.mph .pf-ask{gap:12px!important}
+body.mph .pf-ask>li{padding:20px 18px!important;border-radius:22px!important}
+body.mph .m-ways .pf-way{padding:18px 18px!important;border-radius:22px!important}
+body.mph .m-ways .pf-ways{gap:12px!important}
+/* film: full width */
+body.mph .m-film2 .m-cap b{font-size:clamp(40px,12vw,52px)}
+body.mph .m-film2 .m-clink{margin:22px -8px 0;border-radius:22px;overflow:hidden}
+/* modes */
+body.mph .m-modephone{width:min(56%,230px)!important;--pw:min(56vw,230px);margin:26px auto 0!important}
+body.mph .m-modes .pf-mode{margin-top:22px!important}
+/* security: full-bleed dark */
+body.mph .m-card.m-sec{padding:96px 24px 72px;margin-top:56px}
+/* safe */
+body.mph .m-card.m-safe{padding-top:120px}
+/* get */
+body.mph .m-card.m-get{padding-bottom:64px}
+@media (prefers-reduced-motion:reduce){body.mph .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body class="mph">
-<canvas id="m-stroke" aria-hidden="true"></canvas><canvas id="m-stroke2" aria-hidden="true"></canvas>
+
 <nav id="nav"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="SevenChat home"><span class="m">7<sup>°</sup></span>SevenDegrees</a>
   <a class="btn m-navbtn" href="#get">Get the app</a>
@@ -1528,10 +1568,11 @@ body.mph .m-card.m-hero{background:none}
   <h1>Stop <em>the noise.</em></h1>
   <p class="sc-wm m-wm">Seven<b>Chat</b>.</p>
   <p class="m-pbd">Private by design.</p>
+  <div class="m-cta"><a class="btn" href="#get">Get SevenChat</a><a class="link" href="#why">See why it matters <span aria-hidden="true">↓</span></a></div>
+  <div class="m-brush m-brush-hero" aria-hidden="true"><canvas></canvas></div>
   <div class="m-sq" id="noise"><video controls playsinline preload="metadata" poster="assets/stop-the-noise-poster.jpg" aria-label="Stop the noise: a phone is flooded with loan offers, sales messages and scam calls. Then silence, and one message from family."><source src="assets/stop-the-noise.mp4?v=3" type="video/mp4"></video></div>
   <p class="m-cap2">Space for the voices <span class="t">that matter.</span></p>
   <p class="m-fine">Turn the sound on. The messages shown are invented examples. Music: ‘First Snow’ by Scott Buckley, CC-BY 4.0. <a href="https://www.scottbuckley.com.au" rel="noopener" target="_blank">scottbuckley.com.au</a></p>
-  <div class="m-cta"><a class="btn" href="#get">Get SevenChat</a><a class="link" href="#why">See why it matters <span aria-hidden="true">↓</span></a></div>
 </section>
 
 <section class="m-card m-prob" id="why">
@@ -1672,6 +1713,7 @@ body.mph .m-card.m-hero{background:none}
 </section>
 
 <section class="m-card m-safe" id="safe">
+  <div class="m-brush m-brush-safe" aria-hidden="true"><canvas></canvas></div>
   <h2>Safe for <span class="t">the people you love.</span></h2>
   <p class="m-lede">Some people get targeted more than others. SevenChat is built for them first.</p>
   <div class="m-pplw"><div class="pf-ppl">
@@ -1704,96 +1746,74 @@ body.mph .m-card.m-hero{background:none}
 <script>
 /*phone-stroke*/
 (function(){
-  /* one stroke, as on the computer: in from the left under "Get SevenChat", down and out to the right along the foot;
-     then back in from the top right to underline "Safe for the people you love." (Joe, 10 Dec) */
-  var cv=document.getElementById('m-stroke'),cx=cv.getContext('2d'),cv2=document.getElementById('m-stroke2'),cx2=cv2.getContext('2d'),art=document.createElement('canvas'),ax=art.getContext('2d'),art2=document.createElement('canvas'),ax2=art2.getContext('2d');
-  var FD=.3,E1=null,E2=null,W=0,H=0,SC=1,BW=0,STEP=3,P1=null,P2=null,L1=0,L2=0,TY=.2,TX=.62;
+  /* The stroke lives in the page, so it moves with the scroll exactly (Joe, 16 Dec, after Apple, Signal, Linear):
+     screen 1: thick and dark from under "Get SevenChat", down and out to the right;
+     Safe: back in from the top right, then an underline under the heading. Each paints as you reach it. */
+  var SC=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
   function rnd(seed){var s=seed;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
   function noise1(seed){var r=rnd(seed),g=[];for(var i=0;i<512;i++)g.push(r());return function(x){var i=Math.floor(x),f=x-i,a=g[i&511],b=g[(i+1)&511];f=f*f*(3-2*f);return a+(b-a)*f}}
-  function pts(d){var el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',d);var L=el.getTotalLength(),n=Math.ceil(L/STEP),o=[];
-    for(var i=0;i<=n;i++){var p=el.getPointAtLength(Math.min(L,i*STEP)),q=el.getPointAtLength(Math.min(L,i*STEP+1));var dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||1;o.push([p.x,p.y,-dy/dd,dx/dd])}
-    if(n>1){o[n][2]=o[n-1][2];o[n][3]=o[n-1][3]}return {p:o,L:L,el:el}}
-  function build(){
-    W=innerWidth;H=innerHeight;SC=Math.min(window.devicePixelRatio||1,2);
-    [cv,cv2,art,art2].forEach(function(c){c.width=Math.round(W*SC);c.height=Math.round(H*SC)});
-    BW=Math.max(32,H*.052);
-    var bt=document.querySelector('#top .m-cta .btn'),q=.62;
-    if(bt){var r0=bt.getBoundingClientRect();q=Math.min(.70,(r0.bottom+(window.scrollY||0)+BW*.9)/H)}
-    var sh=document.querySelector('#safe>h2'),ss=document.getElementById('safe');
-    if(sh&&ss){var kids=[ss].concat([].slice.call(ss.children));kids.forEach(function(k){k.style.transform='none'});
-      var hr=sh.getBoundingClientRect(),st=ss.getBoundingClientRect().top,rg=document.createRange(),mx=0;rg.selectNodeContents(sh);
-      [].forEach.call(rg.getClientRects(),function(c){mx=Math.max(mx,c.right)});
-      var lp=ss.querySelector('p.m-lede'),lt=lp?lp.getBoundingClientRect().top:hr.bottom+28;TY=Math.min(.42,((hr.bottom+lt)/2-st+2)/H);kids.forEach(function(k){k.style.transform=''});if(mx)TX=Math.min(.95,(mx+14)/W)}
-    function P(x,y){return (x*W).toFixed(1)+' '+(y*H).toFixed(1)}
-    var d1='M'+P(-.10,q)+'C'+P(.10,q+.005)+' '+P(.20,.85)+' '+P(.42,.885)+'C'+P(.64,.92)+' '+P(.86,.90)+' '+P(1.16,.86);
-    var d2='M'+P(1.04,-.08)+'C'+P(.99,.02)+' '+P(.985,TY-.07)+' '+P(.90,TY-.004)+'C'+P(.70,TY+.006)+' '+P(.35,TY-.002)+' '+P(.05,TY-.004);
-    var a1=pts(d1),a2=pts(d2);(function(){var e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d','M'+P(1.04,-.08)+'C'+P(.99,.02)+' '+P(.985,TY-.07)+' '+P(.90,TY-.004));FD=e.getTotalLength();})();L1=a1.L;L2=a2.L;E1=a1.el;E2=a2.el;FD=Math.min(.9,FD/L2);P1=new Path2D(d1);P2=new Path2D(d2);
-    [ax,ax2].forEach(function(c){c.setTransform(SC,0,0,SC,0,0);c.clearRect(0,0,W,H);c.lineCap=c.lineJoin='round'});
-    paintArt(ax,a1,{dark:true,t0:BW*.4,t1:BW*.4,dry:0,seed:77});
-    paintArt(ax2,a2,{dark:false,t0:BW*.4,t1:BW*2,dry:.6,seed:91,w:.42});
-    ax=ax2;
-    var g=ax.createLinearGradient((TX+.05)*W,0,.05*W,TY*H);g.addColorStop(0,'rgba(31,176,201,0)');g.addColorStop(.55,'rgba(31,176,201,.55)');g.addColorStop(1,'rgba(31,176,201,1)');
-    ax.save();ax.globalCompositeOperation='source-atop';ax.fillStyle=g;ax.fillRect(0,0,W,(TY+.08)*H);ax.restore();ax=art.getContext('2d');
-    s1=s2=-1;paint();
+  function make(host,o){
+    var cv=host.querySelector('canvas'),cx=cv.getContext('2d'),art=document.createElement('canvas'),ax=art.getContext('2d'),st={cur:-1,tgt:0,shown:-1};
+    function build(){
+      if(o.size)o.size(host);
+      var w=host.offsetWidth,h=host.offsetHeight;if(!w||!h)return;st.w=w;st.h=h;
+      [cv,art].forEach(function(c){c.width=Math.round(w*SC);c.height=Math.round(h*SC)});
+      var d=o.path(w,h),el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',d);
+      var L=el.getTotalLength(),STEP=3,n=Math.ceil(L/STEP),PT=[];
+      for(var i=0;i<=n;i++){var p=el.getPointAtLength(Math.min(L,i*STEP)),q=el.getPointAtLength(Math.min(L,i*STEP+1)),dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||1;PT.push([p.x,p.y,-dy/dd,dx/dd])}
+      if(n>1){PT[n][2]=PT[n-1][2];PT[n][3]=PT[n-1][3]}
+      st.L=L;st.el=el;st.P=new Path2D(d);var BW=o.bw;st.BW=BW;
+      ax.setTransform(SC,0,0,SC,0,0);ax.clearRect(0,0,w,h);ax.lineCap=ax.lineJoin='round';
+      var NB=Math.round(BW*1.1),r=rnd(90210),press=noise1(o.seed);
+      for(var j=0;j<NB;j++){var u=j/(NB-1)-.5,edge=Math.abs(u)*2,tone=r(),a=(.55+.45*r())*(1-.3*edge),lw=1+r()*1.6,
+        col=o.dark?(tone<.45?'3,60,88':tone<.8?'6,82,116':'10,107,148'):(tone<.55?'10,107,148':tone<.82?'4,90,124':'46,140,178'),
+        gap=noise1(1000+j*7),wob=noise1(5000+j*3),thr=.05+.34*edge*edge*edge+.08*r(),on=false;
+        ax.beginPath();
+        for(var i2=0;i2<=n;i2++){var s=i2*STEP,p2=PT[i2],taper=Math.min(1,s/o.t0,(L-s)/o.t1),dry=o.dry?1-o.dry*Math.pow(s/L,1.1):1;
+          var wd=BW*(.78+.34*press(s/240))*(.4+.6*taper)*dry,off=u*wd+(wob(s/170)-.5)*3;
+          if(gap(s/(90+Math.abs(u)*60))>thr*(taper<1?1.5-taper*.5:1)){var x=p2[0]+p2[2]*off,y=p2[1]+p2[3]*off;if(on)ax.lineTo(x,y);else{ax.moveTo(x,y);on=true}}else on=false}
+        ax.lineWidth=lw;ax.strokeStyle='rgba('+col+','+a.toFixed(3)+')';ax.stroke()}
+      if(o.shade){var g=ax.createLinearGradient(w,0,0,h);g.addColorStop(0,'rgba(31,176,201,0)');g.addColorStop(.6,'rgba(31,176,201,.5)');g.addColorStop(1,'rgba(31,176,201,1)');
+        ax.save();ax.globalCompositeOperation='source-atop';ax.fillStyle=g;ax.fillRect(0,0,w,h);ax.restore()}
+      st.shown=-1;paint();
+    }
+    function paint(){if(st.cur<0||!st.P)return;var len=st.cur*st.L;if(Math.abs(len-st.shown)<.5)return;st.shown=len;
+      cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(len<=0)return;
+      cx.save();cx.setTransform(SC,0,0,SC,0,0);cx.lineWidth=st.BW*2.6;cx.lineCap='butt';cx.strokeStyle='#000';
+      cx.setLineDash([len,st.L*3]);cx.stroke(st.P);
+      if(len<st.L){var F=st.BW*1.8,hp=st.el.getPointAtLength(len),tp=st.el.getPointAtLength(Math.min(st.L,len+F)),g=cx.createLinearGradient(hp.x,hp.y,tp.x,tp.y);
+        g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.strokeStyle=g;cx.setLineDash([0,Math.max(0,len-1.5),F+1.5,st.L*3]);cx.stroke(st.P)}
+      cx.restore();cx.save();cx.globalCompositeOperation='source-in';cx.drawImage(art,0,0);cx.restore()}
+    st.build=build;st.paint=paint;st.target=function(){st.tgt=o.prog(host.getBoundingClientRect(),innerHeight)};
+    return st;
   }
-  function paintArt(ax,A,o){
-    var PT=A.p,L=A.L,n=PT.length-1,NB=Math.round(BW*1.1),r=rnd(90210),press=noise1(o.seed);
-    for(var j=0;j<NB;j++){var u=j/(NB-1)-.5,edge=Math.abs(u)*2,tone=r(),a=(.55+.45*r())*(1-.3*edge),lw=1+r()*1.6,
-      col=o.dark?(tone<.45?'3,60,88':tone<.8?'6,82,116':'10,107,148'):(tone<.55?'10,107,148':tone<.82?'4,90,124':'46,140,178'),
-      gap=noise1(1000+j*7),wob=noise1(5000+j*3),thr=.05+.34*edge*edge*edge+.08*r(),on=false;
-      ax.beginPath();
-      for(var i=0;i<=n;i++){var s=i*STEP,p=PT[i],taper=Math.min(1,s/o.t0,(L-s)/o.t1),dry=1;
-        if(o.dry){var rf=s/L;dry=1-o.dry*Math.pow(rf,1.1);}
-        var w=BW*(o.w||1)*(.78+.34*press(s/240))*(.4+.6*taper)*dry,off=u*w+(wob(s/170)-.5)*3;
-        if(gap(s/(90+Math.abs(u)*60))>thr*(taper<1?1.5-taper*.5:1)){var x=p[0]+p[2]*off,y=p[1]+p[3]*off;if(on)ax.lineTo(x,y);else{ax.moveTo(x,y);on=true}}else on=false}
-      ax.lineWidth=lw;ax.strokeStyle='rgba('+col+','+a.toFixed(3)+')';ax.stroke()}
-  }
-  /* pace: the first run grows over the opening scenes and leaves on the right by Introducing;
-     the return comes in from the top as the Safe scene arrives */
-  var c1=0,c2=0,t1=0,t2=0,raf=0,shown=-1;
-  function targets(){var y=window.scrollY||0,vh=innerHeight,T=window.__tops?window.__tops():[],ids=[].map.call(document.querySelectorAll('.m-card'),function(c){return c.id});
-    function at(id,d){var i=ids.indexOf(id);return i>=0&&T[i]!=null?T[i]:d}
-    var e1=at('intro',vh*5),s2=at('help',vh*7),m2=at('security',vh*10),e2=at('safe',vh*11);
-    t1=.40+.60*Math.min(1,Math.max(0,y/e1));
-    /* the return: down the right edge across the middle scenes, then the underline as Safe arrives */
-    var fd=FD||.3;var u0=e2-vh*.15;t2=y<=s2?0:y<=u0?fd*Math.min(1,(y-s2)/Math.max(1,u0-s2)):Math.min(1,fd+(1-fd)*(y-u0)/Math.max(1,e2-u0))}
-  function ease(f){return f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2}
-  function seg(c,P,E,len,L){var F=BW*1.8;c.lineCap='butt';c.setLineDash([Math.max(.01,len),L*3]);c.stroke(P);
-    if(len<L){var h=E.getPointAtLength(len),t=E.getPointAtLength(Math.min(L,len+F)),g=c.createLinearGradient(h.x,h.y,t.x,t.y);
-      g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');c.strokeStyle=g;c.setLineDash([0,Math.max(0,len-1.5),F+1.5,L*3]);c.stroke(P);c.strokeStyle='#000'}}
-  function layer(c,cvs,a,P,E,f,L){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvs.width,cvs.height);if(f<=0)return;
-    c.save();c.setTransform(SC,0,0,SC,0,0);c.lineWidth=BW*2.6;c.strokeStyle='#000';seg(c,P,E,f*L,L);c.restore();
-    c.save();c.globalCompositeOperation='source-in';c.drawImage(a,0,0);c.restore()}
-  var s1=-1,s2=-1;
-  function paint(){if(Math.abs(c1-s1)>.0003){s1=c1;layer(cx,cv,art,P1,E1,c1,L1)}if(Math.abs(c2-s2)>.0003||(c2===0&&s2!==0)){s2=c2;layer(cx2,cv2,art2,P2,E2,c2,L2)}}
-  function tick(){var d1=t1-c1,d2=t2-c2;c1=Math.abs(d1)<.0005?t1:c1+d1*.1;c2=Math.abs(d2)<.0005?t2:c2+d2*.08;paint();raf=(c1===t1&&c2===t2)?0:requestAnimationFrame(tick)}
-  function frame(){targets();if(!raf)raf=requestAnimationFrame(tick)}
+  var cl=function(v){return Math.max(0,Math.min(1,v))};
+  var list=[],hh=document.querySelector('.m-brush-hero'),hs=document.querySelector('.m-brush-safe');
+  if(hh)list.push(make(hh,{dark:true,seed:77,bw:Math.max(30,Math.min(48,H*.05)),t0:20,t1:20,
+    path:function(w,h){return 'M'+(-.10*w)+' '+(h*.20)+'C'+(.22*w)+' '+(h*.16)+' '+(.42*w)+' '+(h*.50)+' '+(.62*w)+' '+(h*.70)+'S'+(.95*w)+' '+(h*.86)+' '+(1.14*w)+' '+(h*.80)},
+    /* a third is already painted on arrival; the rest paints as the film rises into view */
+    prog:function(r,vh){return .34+.66*cl((vh-r.bottom)/(vh*.45))}}));
+  if(hs)list.push(make(hs,{size:function(el){var h2=el.parentNode.querySelector('h2');var hb=h2?h2.offsetTop+h2.offsetHeight:200;el.style.height=Math.round((130+hb+4)/.87)+'px'},dark:false,seed:91,bw:Math.max(22,Math.min(34,H*.036)),t0:16,t1:60,dry:.55,shade:true,
+    path:function(w,h){return 'M'+(1.02*w)+' 0C'+(.985*w)+' '+(h*.35)+' '+(.99*w)+' '+(h*.80)+' '+(.88*w)+' '+(h*.86)+'C'+(.62*w)+' '+(h*.90)+' '+(.30*w)+' '+(h*.87)+' '+(.02*w)+' '+(h*.88)},
+    /* paints in as the heading travels up the screen, done when it reaches the upper third */
+    prog:function(r,vh){return cl((vh*1.02-r.bottom)/(vh*.42))}}));
+  var raf=0;
+  function tick(){var busy=false;list.forEach(function(st){var d=st.tgt-st.cur;st.cur=Math.abs(d)<.0008?st.tgt:st.cur+d*.12;if(st.cur!==st.tgt)busy=true;st.paint()});raf=busy?requestAnimationFrame(tick):0}
+  function frame(){list.forEach(function(st){st.target()});if(!raf)raf=requestAnimationFrame(tick)}
+  function all(){list.forEach(function(st){st.build();st.target();st.cur=st.tgt;st.shown=-1;st.paint()})}
   addEventListener('scroll',frame,{passive:true});
-  var rz,lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(function(){build();frame()},150)});
-  function start(){targets();c1=t1;c2=t2;build()}
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);else start();
+  var lw=innerWidth,rz;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(all,150)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);else all();
 
-  /* scenes are held in view: each sticks at the top while the next rises over it; the held one sinks back and fades.
-     Everything follows the finger directly, so the page moves with the scroll, never in steps (Joe, 10 Dec) */
-  var cards=[].slice.call(document.querySelectorAll('.m-card')),TOPS=[],bq=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function layout(){var y=0,vh=innerHeight;cards.forEach(function(c,i){c.style.zIndex=i+1;var h=c.offsetHeight;c.style.top=Math.min(0,vh-h)+'px';TOPS[i]=y;y+=h});}
-  window.__tops=function(){return TOPS};
-  function flow(){bq=0;var y=window.scrollY||0,vh=innerHeight;
-    cards.forEach(function(c,i){var h=c.offsetHeight,p=(y-TOPS[i]-Math.max(0,h-vh))/vh,o=1,sc=1,ty=0;
-      if(p>0){o=Math.max(0,1-p*1.15);sc=1-Math.min(.07,p*.07);ty=-p*24}
-      if(calm){o=p>0?Math.max(0,1-p*2):1;sc=1;ty=0}
-      c.style.opacity=o.toFixed(3);c.style.transform=(sc!==1||ty)?'translate3d(0,'+ty.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')':'';
-      c.style.visibility=o<.01?'hidden':'';
-      if(c.id==='safe'){var k2=document.getElementById('m-stroke2');if(k2)k2.style.opacity=(.9*(p>0?Math.max(0,1-p*2.4):1)).toFixed(3)}
-      /* a film stops when its scene leaves */
-      if(o<.35)[].forEach.call(c.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})})}
-  layout();flow();
-  addEventListener('scroll',function(){if(!bq)bq=requestAnimationFrame(flow)},{passive:true});
-  addEventListener('resize',function(){layout();flow()});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();flow();frame()});
-  /* and if a film scrolls fully out of view by any route, it stops too */
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!e.target.paused)e.target.pause()})},{threshold:0});
-    [].forEach.call(document.querySelectorAll('video'),function(v){io.observe(v)})}
+  /* blocks fade up once as they enter, the way Apple's phone pages do; the scroll itself stays native and free */
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rv=[].slice.call(document.querySelectorAll('.m-card>*:not(.m-brush),.m-swipe>*,.pf-ask>li,.pf-ways>*,.pf-hard>li'));
+  if(!calm&&'IntersectionObserver' in window){rv.forEach(function(e){e.classList.add('rv')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(e){io.observe(e)})}
+  /* a film stops when it leaves the screen */
+  if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!e.target.paused)e.target.pause()})},{threshold:0});
+    [].forEach.call(document.querySelectorAll('video'),function(v){vo.observe(v)})}
 
   /* two modes: the switch changes the words and the chat */
   var sw=document.getElementById('msw'),md=document.getElementById('pf-mode'),chat=document.getElementById('pf-chat');
