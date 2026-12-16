@@ -1587,6 +1587,11 @@ body.mph .m-prob .m-swipe{margin-top:12px}
 body.mph .m-ways .pf-way .kicker{display:none}
 body.mph .m-ways .pf-ways{gap:8px!important;margin-top:12px!important}
 body.mph .m-swipe .pphone{height:min(360px,28svh)!important}body.mph .m-prob .m-fine{margin-top:6px!important;font-size:11px}
+/* round 9: natural height, even spacing; media stay scaled so nothing is taller than the screen */
+body.mph .m-card{min-height:0!important;padding:56px 24px 24px!important;justify-content:flex-start!important}
+body.mph .m-hero{padding-top:76px!important;padding-bottom:32px!important}
+body.mph .m-card.m-sec{padding:56px 24px 48px!important;margin-top:32px!important}
+body.mph .m-card.m-get{padding-bottom:56px!important}
 </style>
 </head>
 <body class="mph">
@@ -1805,7 +1810,7 @@ body.mph .m-swipe .pphone{height:min(360px,28svh)!important}body.mph .m-prob .m-
         PARTS.push(d+'L'+f(R)+' '+f(ht-170));UH=h2;
         d+='L'+f(R)+' '+f(ht-170)+'C'+f(R)+' '+f(ht+(mid-ht)*.6)+' '+f(W+20)+' '+f(mid)+' '+f(.80*W)+' '+f(mid)+'C'+f(.58*W)+' '+f(mid)+' '+f(.30*W)+' '+f(mid+1)+' '+f(.04*W)+' '+f(mid+1);break}
       if(!cross[i])continue;
-      var ya=t-18,yb=t+pad*.5+46,ym=(ya+yb)/2,xe=side>0?Lx:R;
+      var ya=t-30,yb=t+pad*.3+14,ym=(ya+yb)/2,xe=side>0?Lx:R;
       d+='L'+f(x)+' '+f(ya)+'C'+f(x)+' '+f(ym)+' '+f(xe)+' '+f(ym)+' '+f(xe)+' '+f(yb);x=xe;side=-side}
     return d}
   function build(){
