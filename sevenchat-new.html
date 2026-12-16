@@ -1791,7 +1791,7 @@ body.mph .m-brush-safe{display:none}
       var art=document.createElement('canvas');art.width=cv.width;art.height=cv.height;tiles.push({y:y,h:h,cv:cv,cx:cv.getContext('2d'),art:art,shown:-1});paintArt(tiles[tiles.length-1])}
     var ya=(PT[Math.min(PT.length-1,Math.round(LA/STEP))]||[0,0])[1],yb=(PT[Math.min(PT.length-1,Math.round(LB/STEP))]||[0,0])[1];
     tiles.forEach(function(T){T.live=(T.y<ya+BW*3)||(T.y<yb+400&&T.y+T.h>yb-400)});
-    paintAll();if(!startA&&document.readyState==='complete'){startA=performance.now()+350}kick();watchB();
+    paintAll();if(!startA){startA=performance.now()+500}kick();watchB();
   }
   /* width along the stroke: full and dark at the start, slimmer on the edges, a dry light tail at the end */
   function wf(s){var a=Math.min(1,s/30),st=s<900?1:Math.max(.62,1-(s-900)/700*.38),tail=s>L-520?Math.max(.22,.35+.65*(L-s)/520):1;return a*st*tail}
