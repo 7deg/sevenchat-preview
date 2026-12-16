@@ -1754,7 +1754,7 @@ body.mph .m-brush-safe{display:none}
   /* One stroke through the whole page (Joe, 16 Dec): thick and dark from under "Get SevenChat", down the screen edges,
      across the open space between sections like a river, and in from the right in one sweep to underline Safe.
      It is part of the page, so it moves with the finger; it paints just ahead of the scroll. */
-  var SC=Math.min(window.devicePixelRatio||1,2),TILE=1500,layer,tiles=[],PT=[],L=0,STEP=3,el=null,P2=null,W=0,DOC=0,BW=40,cur=-1,tgt=0,raf=0;
+  var PARTS=[],UH=null,LA=0,LB=0,pA=0,pB=0,startA=0,startB=0,SC=Math.min(window.devicePixelRatio||1,2),TILE=1500,layer,tiles=[],PT=[],L=0,STEP=3,el=null,P2=null,W=0,DOC=0,BW=40,cur=-1,tgt=0,raf=0;
   function rnd(seed){var s=seed;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
   function noise1(seed){var r=rnd(seed),g=[];for(var i=0;i<512;i++)g.push(r());return function(x){var i=Math.floor(x),f=x-i,a=g[i&511],b=g[(i+1)&511];f=f*f*(3-2*f);return a+(b-a)*f}}
   function top(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
@@ -1768,12 +1768,13 @@ body.mph .m-brush-safe{display:none}
     var btn=document.querySelector('#top .m-cta'),film=document.getElementById('noise');
     var y0=btn?top(btn)+btn.offsetHeight+30:420,yf=film?top(film):y0+150;
     /* screen 1: in from the left under the buttons, one long sweep to the right edge */
-    d='M'+f(-.16*W)+' '+f(y0)+'C'+f(.40*W)+' '+f(y0-4)+' '+f(R)+' '+f(y0+(yf-y0)*.35)+' '+f(R)+' '+f(yf+60);
+    d='M'+f(-.16*W)+' '+f(y0)+'C'+f(.40*W)+' '+f(y0-4)+' '+f(R)+' '+f(y0+(yf-y0)*.35)+' '+f(R)+' '+f(yf+60);PARTS=[d];
     var side=1,x=R,safe=document.getElementById('safe'),si=cards.indexOf(safe);
     var cross={};for(var k=2;k<si;k+=3)cross[k]=1;var ks=Object.keys(cross);if(ks.length%2===1)delete cross[ks[ks.length-1]];
     for(var i=1;i<=si;i++){var c=cards[i],t=top(c),pad=parseFloat(getComputedStyle(c).paddingTop)||72;
       if(i===si){var h2=c.querySelector('h2'),hb=h2?top(h2)+h2.offsetHeight:t+200,ht=h2?top(h2):t+100,lp=h2?h2.nextElementSibling:null,lt=lp?top(lp):hb+24,mid=hb+Math.max(6,(lt-hb)*.42);
         /* the last sweep: down the right edge, turning just past it, then one soft line in under the heading */
+        PARTS.push(d+'L'+f(R)+' '+f(ht-170));UH=h2;
         d+='L'+f(R)+' '+f(ht-170)+'C'+f(R)+' '+f(ht+(mid-ht)*.6)+' '+f(W+20)+' '+f(mid)+' '+f(.80*W)+' '+f(mid)+'C'+f(.58*W)+' '+f(mid)+' '+f(.30*W)+' '+f(mid+1)+' '+f(.04*W)+' '+f(mid+1);break}
       if(!cross[i])continue;
       var ya=t-18,yb=t+pad*.5+46,ym=(ya+yb)/2,xe=side>0?Lx:R;
@@ -1781,13 +1782,14 @@ body.mph .m-brush-safe{display:none}
     return d}
   function build(){
     var d=route();if(!d)return;el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',d);L=el.getTotalLength();P2=new Path2D(d);
+    var tmp=document.createElementNS('http://www.w3.org/2000/svg','path');tmp.setAttribute('d',PARTS[0]);LA=tmp.getTotalLength();LB=L;if(PARTS[1]){tmp.setAttribute('d',PARTS[1]);LB=tmp.getTotalLength()}
     DOC=document.documentElement.scrollHeight;BW=Math.max(30,Math.min(46,innerHeight*.05));
     var n=Math.ceil(L/STEP);PT=[];for(var i=0;i<=n;i++){var p=el.getPointAtLength(Math.min(L,i*STEP)),q=el.getPointAtLength(Math.min(L,i*STEP+1)),dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||1;PT.push([p.x,p.y,-dy/dd,dx/dd])}
     if(!layer){layer=document.createElement('div');layer.className='m-river';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer)}
     layer.style.height=DOC+'px';layer.innerHTML='';tiles=[];
     for(var y=0;y<DOC;y+=TILE){var h=Math.min(TILE,DOC-y),cv=document.createElement('canvas');cv.style.top=y+'px';cv.style.height=h+'px';cv.width=Math.round(W*SC);cv.height=Math.round(h*SC);layer.appendChild(cv);
       var art=document.createElement('canvas');art.width=cv.width;art.height=cv.height;tiles.push({y:y,h:h,cv:cv,cx:cv.getContext('2d'),art:art,shown:-1});paintArt(tiles[tiles.length-1])}
-    cur=-1;frame();
+    paintAll();if(!startA&&document.readyState==='complete'){startA=performance.now()+350}kick();watchB();
   }
   /* width along the stroke: full and dark at the start, slimmer on the edges, a dry light tail at the end */
   function wf(s){var a=Math.min(1,s/30),st=s<900?1:Math.max(.62,1-(s-900)/700*.38),tail=s>L-520?Math.max(.22,.35+.65*(L-s)/520):1;return a*st*tail}
@@ -1809,22 +1811,38 @@ body.mph .m-brush-safe{display:none}
     var g=ax.createLinearGradient(0,0,0,DOC);g.addColorStop(0,'rgba(10,107,148,0)');g.addColorStop(.12,'rgba(10,107,148,.35)');g.addColorStop(.86,'rgba(14,124,160,.45)');g.addColorStop(1,'rgba(31,176,201,.9)');
     ax.globalCompositeOperation='source-atop';ax.fillStyle=g;ax.fillRect(-10,T.y,W+20,T.h);ax.globalCompositeOperation='source-over';
   }
-  /* the head of the paint sits about three-quarters down the screen */
-  function headAt(y){var lo=0,hi=PT.length-1,best=0;for(var i=0;i<PT.length;i++){if(PT[i][1]<=y)best=i;else if(PT[i][1]>y+400)break}return best*STEP}
-  function paintTile(T,len){if(Math.abs(len-T.shown)<.5)return;T.shown=len;var cx=T.cx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,T.cv.width,T.cv.height);if(len<=0)return;
-    cx.save();cx.setTransform(SC,0,0,SC,0,-T.y*SC);cx.lineWidth=BW*2.6;cx.lineCap='butt';cx.strokeStyle='#000';cx.setLineDash([len,L*3]);cx.stroke(P2);
-    if(len<L){var F=BW*2.2,hp=el.getPointAtLength(len),tp=el.getPointAtLength(Math.min(L,len+F)),g=cx.createLinearGradient(hp.x,hp.y,tp.x,tp.y);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.strokeStyle=g;cx.setLineDash([0,Math.max(0,len-1.5),F+1.5,L*3]);cx.stroke(P2)}
-    cx.restore();cx.save();cx.globalCompositeOperation='source-in';cx.drawImage(T.art,0,0);cx.restore()}
-  function paint(){var y=window.scrollY||0,vh=innerHeight,len=cur*L;tiles.forEach(function(T){if(T.y+T.h<y-200||T.y>y+vh+200)return;paintTile(T,len)})}
-  function tick(){var d=tgt-cur;cur=Math.abs(d)<.0001?tgt:cur+d*.045;paint();raf=cur===tgt?0:requestAnimationFrame(tick)}
-  function frame(){if(!PT.length)return;var y=window.scrollY||0;tgt=Math.min(1,headAt(y+innerHeight*.62)/L);if(cur<0){cur=tgt;tiles.forEach(function(T){T.shown=-1})}
-    /* tiles that come into view get the current paint at once */
-    if(!raf)raf=requestAnimationFrame(tick)}
-  addEventListener('scroll',function(){frame();paint()},{passive:true});
+  /* The stroke is still. Nothing follows the scroll (Joe: "not a snake chasing the user").
+     Only two moments are painted, each once and slowly on a timer: the opening arc when the page opens,
+     and the underline under Safe when it comes into view. */
+  var DUR_A=3600,DUR_B=3000,raf=0;
+  function ease(t){return .5-.5*Math.cos(Math.PI*t)}
+  function mask(c){c.lineWidth=BW*2.6;c.lineCap='butt';c.strokeStyle='#000';
+    var a=ease(pA)*LA,b=LB+ease(pB)*(L-LB);
+    if(a>0){c.lineDashOffset=0;c.setLineDash([a,L*3]);c.stroke(P2);if(a<LA)feather(c,a)}
+    c.lineDashOffset=-(LA-1);c.setLineDash([LB-LA+1,L*3]);c.stroke(P2);
+    if(b>LB){c.lineDashOffset=-(LB-1);c.setLineDash([b-LB+1,L*3]);c.stroke(P2);if(b<L)feather(c,b)}c.lineDashOffset=0}
+  function feather(c,len){if(len>=L)return;var F=BW*2.4,hp=el.getPointAtLength(len),tp=el.getPointAtLength(Math.min(L,len+F)),g=c.createLinearGradient(hp.x,hp.y,tp.x,tp.y);
+    g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.strokeStyle=g;c.lineDashOffset=-Math.max(0,len-1.5);c.setLineDash([F+1.5,L*3]);c.stroke(P2);c.restore()}
+  function paintTile(T){var cx=T.cx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,T.cv.width,T.cv.height);
+    cx.save();cx.setTransform(SC,0,0,SC,0,-T.y*SC);mask(cx);cx.restore();
+    cx.save();cx.globalCompositeOperation='source-in';cx.drawImage(T.art,0,0);cx.restore()}
+  function paintAll(){tiles.forEach(paintTile)}
+  function near(y0,y1){var y=window.scrollY||0,vh=innerHeight;return tiles.filter(function(T){return T.y<y1&&T.y+T.h>y0})}
+  function tick(){var now=performance.now(),busy=false;
+    if(startA&&pA<1){pA=Math.max(0,Math.min(1,(now-startA)/DUR_A));busy=true}
+    if(startB&&pB<1){pB=Math.min(1,(now-startB)/DUR_B);busy=true}
+    /* only the tiles that hold a moving part are redrawn */
+    tiles.forEach(function(T){if((pA<1||busy)&&T.y<(PT[Math.min(PT.length-1,Math.round(LA/STEP))]||[0,800])[1]+200)paintTile(T)});
+    if(startB){var ub=PT[Math.min(PT.length-1,Math.round(LB/STEP))];if(ub)near(ub[1]-300,ub[1]+300).forEach(paintTile)}
+    raf=busy?requestAnimationFrame(tick):0}
+  function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+  function watchB(){if(startB||!UH)return;var r=UH.getBoundingClientRect();if(r.top<innerHeight*.7){startB=performance.now();kick()}}
+  function frame(){}
+  addEventListener('scroll',watchB,{passive:true});
   var lw=innerWidth,rz;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(build,200)});
   function go(){build()}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(go,60)});else setTimeout(go,60);
-  addEventListener('load',function(){setTimeout(build,100)});
+  addEventListener('load',function(){setTimeout(function(){build();if(!startA){startA=performance.now()+350;kick()}},100)});
   /* images and films settle after load and move the sections; redraw the route whenever the page height changes */
   if('ResizeObserver' in window){var lastH=0,ro_t;new ResizeObserver(function(){var h=document.documentElement.scrollHeight;if(Math.abs(h-lastH)<2)return;lastH=h;clearTimeout(ro_t);ro_t=setTimeout(build,120)}).observe(document.querySelector('main')||document.body)}
 
