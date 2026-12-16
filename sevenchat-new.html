@@ -1344,7 +1344,7 @@ body.mph{background:#FBFBFA;overflow-x:clip}
 #m-stroke{opacity:.85}
 #m-stroke2{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:5;pointer-events:none;opacity:.9}
 body.mph main,body.mph footer{position:relative;z-index:1}
-body.mph nav#nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(251,251,250,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.mph nav#nav{position:absolute;top:0;left:0;right:0;z-index:20;background:rgba(251,251,250,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.mph nav .nav{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px}
 body.mph .m-navbtn{padding:10px 16px!important;font-size:14px!important;margin:0!important}
 body.mph .m-card{position:relative;box-sizing:border-box;min-height:100svh;padding:76px 22px 15svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;background:transparent;text-align:left}
@@ -1754,7 +1754,7 @@ body.mph .m-brush-safe{display:none}
   /* One stroke through the whole page (Joe, 16 Dec): thick and dark from under "Get SevenChat", down the screen edges,
      across the open space between sections like a river, and in from the right in one sweep to underline Safe.
      It is part of the page, so it moves with the finger; it paints just ahead of the scroll. */
-  var PARTS=[],UH=null,LA=0,LB=0,pA=0,pB=0,startA=0,startB=0,SC=Math.min(window.devicePixelRatio||1,2),TILE=1500,layer,tiles=[],PT=[],L=0,STEP=3,el=null,P2=null,W=0,DOC=0,BW=40,cur=-1,tgt=0,raf=0;
+  var PARTS=[],UH=null,LA=0,LB=0,pA=0,pB=0,startA=0,startB=0,SC=Math.min(window.devicePixelRatio||1,1.5),TILE=1500,layer,tiles=[],PT=[],L=0,STEP=3,el=null,P2=null,W=0,DOC=0,BW=40,cur=-1,tgt=0,raf=0;
   function rnd(seed){var s=seed;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
   function noise1(seed){var r=rnd(seed),g=[];for(var i=0;i<512;i++)g.push(r());return function(x){var i=Math.floor(x),f=x-i,a=g[i&511],b=g[(i+1)&511];f=f*f*(3-2*f);return a+(b-a)*f}}
   function top(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
@@ -1789,6 +1789,8 @@ body.mph .m-brush-safe{display:none}
     layer.style.height=DOC+'px';layer.innerHTML='';tiles=[];
     for(var y=0;y<DOC;y+=TILE){var h=Math.min(TILE,DOC-y),cv=document.createElement('canvas');cv.style.top=y+'px';cv.style.height=h+'px';cv.width=Math.round(W*SC);cv.height=Math.round(h*SC);layer.appendChild(cv);
       var art=document.createElement('canvas');art.width=cv.width;art.height=cv.height;tiles.push({y:y,h:h,cv:cv,cx:cv.getContext('2d'),art:art,shown:-1});paintArt(tiles[tiles.length-1])}
+    var ya=(PT[Math.min(PT.length-1,Math.round(LA/STEP))]||[0,0])[1],yb=(PT[Math.min(PT.length-1,Math.round(LB/STEP))]||[0,0])[1];
+    tiles.forEach(function(T){T.live=(T.y<ya+BW*3)||(T.y<yb+400&&T.y+T.h>yb-400)});
     paintAll();if(!startA&&document.readyState==='complete'){startA=performance.now()+350}kick();watchB();
   }
   /* width along the stroke: full and dark at the start, slimmer on the edges, a dry light tail at the end */
@@ -1823,10 +1825,10 @@ body.mph .m-brush-safe{display:none}
     if(b>LB){c.lineDashOffset=-(LB-1);c.setLineDash([b-LB+1,L*3]);c.stroke(P2);if(b<L)feather(c,b)}c.lineDashOffset=0}
   function feather(c,len){if(len>=L)return;var F=BW*2.4,hp=el.getPointAtLength(len),tp=el.getPointAtLength(Math.min(L,len+F)),g=c.createLinearGradient(hp.x,hp.y,tp.x,tp.y);
     g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.strokeStyle=g;c.lineDashOffset=-Math.max(0,len-1.5);c.setLineDash([F+1.5,L*3]);c.stroke(P2);c.restore()}
-  function paintTile(T){var cx=T.cx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,T.cv.width,T.cv.height);
+  function paintTile(T){if(T.freed)return;var cx=T.cx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,T.cv.width,T.cv.height);
     cx.save();cx.setTransform(SC,0,0,SC,0,-T.y*SC);mask(cx);cx.restore();
     cx.save();cx.globalCompositeOperation='source-in';cx.drawImage(T.art,0,0);cx.restore()}
-  function paintAll(){tiles.forEach(paintTile)}
+  function paintAll(){tiles.forEach(function(T){paintTile(T);if(!T.live&&!T.freed){T.art.width=T.art.height=0;T.freed=true}})}
   function near(y0,y1){var y=window.scrollY||0,vh=innerHeight;return tiles.filter(function(T){return T.y<y1&&T.y+T.h>y0})}
   function tick(){var now=performance.now(),busy=false;
     if(startA&&pA<1){pA=Math.max(0,Math.min(1,(now-startA)/DUR_A));busy=true}
